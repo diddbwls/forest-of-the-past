@@ -51,7 +51,7 @@ function transcript(chat){
 function chatView(){
   const p=active
   if(!chats.has(p.id)){
-    const first={messages:[],draft:''}
+    const first={messages:[],context:[],draft:''}
     reveal(first,p.greeting,performance.now(),p.invitation)
     chats.set(p.id,first)
   }
@@ -73,14 +73,26 @@ function chatView(){
     const sent=performance.now()
     const content=input.value.trim()
     chat.loading=true;chat.error='';chat.draft=input.value=''
-    chat.messages.push({role:'user',content})
+    const question={role:'user',content}
+    const messages=[...chat.context,question]
+    chat.messages.push(question)
     transcript(chat)
     try{
       const response=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},
-        body:JSON.stringify({personaId:p.id,messages:chat.messages.slice(-7)}),signal:AbortSignal.timeout(32000)})
+        body:JSON.stringify({personaId:p.id,messages,proof:chat.proof,identityFollowUp:chat.identityFollowUp}),signal:AbortSignal.timeout(32000)})
       const data=await response.json()
       if(!response.ok||!data.reply){chat.error=data.error;throw Error()}
-      chat.messages.push({role:'assistant',content:data.reply})
+      const answer={role:'assistant',content:data.reply}
+      chat.messages.push(answer)
+      chat.identityFollowUp=!!data.identity
+      // Display redirects but never send them (or the blocked text) back.
+      if(data.proof&&data.historySize){
+        chat.context=[...messages,answer].slice(-data.historySize)
+        chat.proof=data.proof
+      }else if(data.safety){
+        chat.context=[]
+        chat.proof=undefined
+      }
       if(!data.safety)reveal(chat,data.reply,sent)
     }catch{
       chat.messages.pop()
