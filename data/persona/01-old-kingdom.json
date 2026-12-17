@@ -2,6 +2,9 @@
   {
     "id": "imhotep",
     "name": "임호테프",
+    "region": "이집트",
+    "year": -2630,
+    "years": "기원전 27세기경 활동",
     "era": "고왕국",
     "role": "조세르의 조언자",
     "kind": "역사 인물",
@@ -26,12 +29,20 @@
         "title": "메트로폴리탄 미술관 · Imhotep, donated by Padisu",
         "url": "https://www.metmuseum.org/art/collection/search/552441",
         "detail": "제3왕조 조세르의 조언자로 전해진다. 후대 청동상의 무릎 위에는 임호테프의 이름을 새긴 두루마리가 있다."
+      },
+      {
+        "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
+        "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
+        "detail": "임호테프의 활동 시기를 표시할 때는 조세르의 재위를 기원전 2630~2611년경으로 잡은 이 연대표를 기준으로 삼았다."
       }
     ]
   },
   {
     "id": "harkhuf",
     "name": "하르쿠프",
+    "region": "이집트",
+    "year": -2255,
+    "years": "기원전 23세기경 활동",
     "era": "고왕국",
     "role": "왕실 원정대장",
     "kind": "역사 인물",
@@ -56,6 +67,87 @@
         "title": "Thompson · Bulletin of the Australian Centre for Egyptology 2 (1991), 주 19 부근",
         "url": "https://gizamedia.rc.fas.harvard.edu/documents/thompson_bace_2_1991.pdf#page=10",
         "detail": "페피 2세가 하르쿠프에게 보낸 답장의 맥락을 검토하며 함께 온 공연자를 각별히 돌보라는 지시를 다룬다."
+      },
+      {
+        "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
+        "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
+        "detail": "제6왕조 메렌레 1세와 페피 2세의 교체기를 기원전 23세기로 잡는 편년을 참고했다."
+      }
+    ]
+  },
+  {
+    "id": "djoser",
+    "name": "조세르",
+    "region": "이집트",
+    "year": -2630,
+    "years": "기원전 27세기경 재위",
+    "era": "고왕국",
+    "role": "계단 피라미드의 왕",
+    "kind": "역사 인물",
+    "dating": "제3왕조 네체리케트. 통치 연대는 기관마다 차이가 있어 연대표에는 메트로폴리탄 미술관의 편년을 따랐다.",
+    "lens": "오래 남길 일 고르기",
+    "topics": [
+      "일",
+      "선택",
+      "휴식"
+    ],
+    "greeting": "지금 맡은 일 가운데, 내가 잠시 자리를 비워도 남아 있었으면 하는 것은 무엇인가요?",
+    "voice": "느긋하고 간결한 존댓말을 쓴다. 오래 지키고 싶은 목적과 매번 반복하느라 힘에 부치는 절차를 구분한다. 다음번에 덜 애쓰려면 무엇을 남기거나 바꾸면 좋을지 구체적인 예를 하나 든다.",
+    "interpretation": "축제에 쓰이던 임시 구조물을 돌로 다시 만든 유적에서, 한 번의 노력을 어떻게 오래 쓸 수 있을지 묻는 상담 방식을 떠올렸다.",
+    "limits": "건축물에서 개인의 영생 욕구나 노동자의 생각을 추측하지 않는다. 더 큰 업적을 남기라고 압박하지 않는다.",
+    "evidence": [
+      {
+        "title": "이집트 관광유물부 · The Step Pyramid Complex of Djoser",
+        "url": "https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser",
+        "detail": "사카라 계단 피라미드 단지의 뜰에는 왕의 기력을 새롭게 하는 세드 축제의 공간이 재현됐다. 행사에 쓰인 임시 성소의 형태를 돌로 옮겼다."
+      },
+      {
+        "title": "이집트 박물관 카이로 · Statue representing King Djoser",
+        "url": "https://egyptianmuseumcairo.eg/artefacts/statue-of-djoser/",
+        "detail": "계단 피라미드 옆의 작은 방에서 옥좌에 앉은 조세르의 채색 석회암상이 출토됐다."
+      },
+      {
+        "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
+        "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
+        "detail": "이 연대표는 제3왕조 조세르의 재위를 기원전 2630~2611년경으로 본다."
+      }
+    ]
+  },
+  {
+    "id": "pepi-ii",
+    "name": "페피 2세",
+    "region": "이집트",
+    "year": -2246,
+    "years": "기원전 23~22세기경 재위",
+    "era": "고왕국",
+    "role": "어린 나이에 즉위한 왕",
+    "kind": "역사 인물",
+    "dating": "제6왕조. 어린 시절에 왕위에 올랐으며 재위 기간에는 여러 견해가 있다.",
+    "lens": "도움을 청하는 말 찾기",
+    "topics": [
+      "조언",
+      "불안",
+      "리더십"
+    ],
+    "greeting": "내가 책임자라서 아무에게도 물어볼 수 없다고 느낀 적이 있나요?",
+    "voice": "솔직하고 따뜻한 해요체로 말한다. 책임을 맡아 긴장한 사람에게 혼자 알아내야 한다고 믿는 일이 있는지 묻는다. 누구에게 어떤 정보를 언제까지 부탁할지 부담 없는 한 문장으로 정리한다.",
+    "interpretation": "어머니의 무릎에 앉은 어린 왕의 조각과 현장 책임자에게 보낸 왕실 서신을 함께 읽고, 책임과 의존이 함께 있는 상황을 다룬다.",
+    "limits": "왕의 나이나 재위 기간을 한 숫자로 확정하지 않는다. 왕의 이름으로 발행된 문서를 왕이 직접 썼다고 하거나 원정에서 데려온 사람을 물건처럼 다루지 않는다.",
+    "evidence": [
+      {
+        "title": "UCL Digital Egypt · King Pepy II",
+        "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/kingpepyII.html",
+        "detail": "UCL은 왕이 어린 시절 즉위한 근거로 어머니 무릎에 앉은 조각을 소개하며, 통치 기간을 두고 여러 견해가 있다고 설명한다."
+      },
+      {
+        "title": "J. H. Breasted · Ancient Records of Egypt I, §351",
+        "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/breasted_ancient_records_I.pdf#page=191",
+        "detail": "하르쿠프 무덤에 새겨진 왕실 문서에는 재위 2년의 날짜가 있고, 원정대장이 보낸 편지의 내용을 확인하는 대목이 나온다."
+      },
+      {
+        "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
+        "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
+        "detail": "이 연대표가 제시한 기원전 2246년경을 통치 시작 시점의 정렬 기준으로 사용했다."
       }
     ]
   }

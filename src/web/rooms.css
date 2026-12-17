@@ -1,0 +1,104 @@
+/* The book stays closed until the reader deliberately turns its cover. */
+.ritual{width:min(510px,94vw);text-align:center}
+.ritual article{padding:20px 0 10px;background:radial-gradient(ellipse at 50% 28%,#f9d79566,transparent 58%)}
+.ritual h3{font-size:clamp(23px,3.5vh,32px);line-height:1.55;margin:30px 0 12px}
+.ritual p{font-size:14px;color:#694b32;margin-bottom:24px}
+.ritual .solid{min-height:50px;padding:0 26px;border-radius:4px}
+.cover{width:clamp(92px,16vh,142px);aspect-ratio:.78;margin:4px auto;position:relative;perspective:660px;rotate:5deg;background:repeating-linear-gradient(#e5bd80,#fae9c6 2px,#bc975c 3px);box-shadow:2px 4px #794222,0 13px 20px #512a1333;border-radius:4px 8px 6px 4px;transition:translate .52s}
+.cover div{position:absolute;inset:-6px 0 7px -3px;background:linear-gradient(90deg,#12291f 0,#335746 6%,#1d392d 7%,#37614d 9%,#193e33);border-radius:5px 8px 5px 6px;transform-origin:left;transition:transform .56s ease-in-out;box-shadow:inset 0 0 0 2px #174334,inset 0 0 0 3px #dcba7c}
+.cover div:before{content:'';position:absolute;inset:10px 9px 10px 15%;border:1px solid #dbb675}
+.cover img{position:absolute;top:36%;left:29%;width:48%}
+.cover svg{position:absolute;left:47%;top:70%;width:12%;color:#ffe5a4}
+.cover i{position:absolute;background:#a43421;width:9%;height:25%;bottom:-13%;right:21%;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.cover.turning{translate:44% 0}
+.cover.turning div{transform:rotateY(-169deg)}
+.right h3{font-size:clamp(18px,2vw,23px);margin:28px 0 10px}
+.sourceDetail{padding-top:16px;margin:18px 0 0;border-top:1px solid #c9a878;color:#73451c;font-size:13px;line-height:2}
+.reader .text{font-family:var(--serif)}
+@media(prefers-reduced-motion:no-preference){
+.reader .spread{animation:open-book .4s ease-out}
+@keyframes open-book{from{opacity:.1;transform:perspective(1000px) rotateX(15deg) scale(.85)}}
+}
+@media(max-width:620px){
+.right h3{margin:8px 0 5px}.sourceDetail{margin-top:10px;padding-top:9px}
+.ritual article{padding-top:5px}
+}
+/* Scrollable chronology and the selected person's immediate network */
+.gallery{width:min(1100px,96vw)}
+.gallery .body{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.atlas{display:grid;grid-template-columns:40% 60%;height:min(680px,77dvh);min-height:0}
+.register,.panel{display:flex;flex-direction:column;min-height:0;min-width:0}
+.register{border-right:1px solid var(--faint);background:#f9f1e0}
+#regions,.actions,.graphTitle{display:flex;align-items:center;justify-content:space-between}
+#regions{padding:8px 12px;border-bottom:1px solid var(--faint);gap:4px;flex-wrap:wrap;justify-content:space-around}
+#regions button{padding:0 7px;font-size:14px;gap:4px}
+#regions small{font-size:11px;color:inherit}
+#regions [aria-pressed=true]{background:#304f41;color:#fffdf4;border-radius:4px}
+#roll,#detail{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;scrollbar-color:#ceb690 transparent;scrollbar-width:thin}
+#roll{padding:0 14px 14px}
+#roll h4{font:600 13px/1.7 sans-serif;color:#805827;letter-spacing:.055em;margin:18px 6px 6px}
+#roll .person{display:flex;flex-direction:row;align-items:center;width:100%;text-align:left;gap:14px;padding:12px;border-radius:5px}
+#roll .person .face{width:51px;margin:0}
+#roll .person small{display:block}
+#roll .person svg{margin-left:auto;width:16px;opacity:.45}
+#roll .person[aria-pressed=true]{background:#edddbd}
+#roll .person:hover{background:#f1e3c9}
+#detail{padding:24px 36px 36px}
+.who{display:flex;align-items:center;gap:20px}
+.who h3{font-size:24px;margin:0}
+.who p{margin:0;color:var(--tea);font-size:14px}
+.who .face{width:90px}
+.quote{font:18px/1.8 var(--serif);margin:21px 0 13px}
+.actions .solid{border-radius:4px}
+#network{border-top:1px solid var(--faint);margin-top:22px}
+.graphTitle{margin:16px 0}
+.graphTitle h4{margin:0}
+.tree{position:relative;min-height:115px;height:calc(var(--rows)*68px);margin:0 0 16px}
+.root,.other{display:flex;flex-direction:column;gap:6px;align-items:center;position:absolute;transform:translateY(-50%);width:28%;font-size:14px;text-align:center}
+.root{top:50%;left:0}
+.root .face{width:68px}
+.branch{position:absolute;inset:0;pointer-events:none}
+.branch button{pointer-events:auto}
+.other{right:0;top:var(--row);gap:2px;font-size:13px}
+.other .face{width:39px;box-shadow:0 0 0 2px var(--sheet),0 0 0 3px #cda369}
+.other:hover .face{box-shadow:0 0 0 3px #38644f}
+.other b{font-weight:500}
+.edge{position:absolute;top:var(--row);left:36%;width:39%;transform:translateY(-50%);font-size:13px}
+.edge span{position:relative;padding:3px 8px;border-radius:20px;background:var(--sheet);border:1px solid #bd995c;line-height:1.4}
+.edge[aria-pressed=true] span,.edge:hover span{background:#355848;border-color:#355848;color:white}
+.branch svg{position:absolute;left:calc(14% + 35px);width:calc(72% - 56px);height:100%;stroke:#bf9d68;stroke-width:1.5;overflow:visible}
+.branch:has([aria-pressed=true]) svg{stroke:#355848;stroke-width:2}
+.relationSource{padding:13px 16px;font-size:14px;background:#f5ecda;border-left:2px solid #c49155}
+.relationSource strong{display:block;margin-bottom:5px}
+.relationSource a{display:block;font-size:13px;margin-top:4px}
+.gallery .caption{margin:0;padding:10px 15px;border-top:1px solid var(--faint);font-size:12px}
+#toList{display:none}
+@media(max-width:960px){#detail{padding:20px}#regions button{padding:0 4px;font-size:13px}#regions small{display:none}}
+@media(max-width:760px){
+.atlas{display:block;height:77dvh}
+.register,.panel{height:100%;border:none}
+.atlas:not(.focused) .panel,.atlas.focused .register{display:none}
+#toList{display:flex;width:max-content;padding:0 18px;font-size:14px}
+#detail{padding:10px 17px 26px}
+.who .face{width:68px}.who h3{font-size:21px}.who p{font-size:12px}
+.quote{font-size:16px}
+.root .face{width:54px}.root,.other{font-size:12px}
+.edge{font-size:12px;left:33%;width:42%}
+.graphTitle small{font-size:11px}
+.branch svg{left:calc(14% + 27px);width:calc(72% - 48px)}
+#regions{padding:4px}.gallery .caption{font-size:11px;padding:6px}
+}
+.branch svg{top:0}
+.indirect path{stroke-dasharray:4 4}
+.key{display:block;text-align:right;margin:4px 0 10px;font-size:12px}
+#detail .face{flex-shrink:0}
+@media(min-width:961px){
+#detail{padding:19px 30px 15px}
+#network{margin-top:14px}
+.graphTitle{margin:11px 0}
+.quote{margin:12px 0 6px}
+.who .face{width:75px}
+.tree{margin-bottom:8px}
+.relationSource{padding:9px 13px}
+.relationSource strong{display:inline;margin-right:6px}
+}

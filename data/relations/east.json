@@ -1,0 +1,98 @@
+[
+  {
+    "from": "confucius",
+    "to": "yan-hui",
+    "label": "스승과 제자",
+    "detail": "공자는 배움을 좋아한 제자로 안회를 들었다.",
+    "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E9%9B%8D%E4%B9%9F%E7%AC%AC%E5%85%AD",
+    "title": "『논어』 「옹야」"
+  },
+  {
+    "from": "confucius",
+    "to": "zilu",
+    "label": "스승과 제자",
+    "detail": "자로가 곧바로 행동할지 묻자 스승 공자가 먼저 상의해 보라며 속도를 늦춰 준다.",
+    "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E5%85%88%E9%80%B2%E7%AC%AC%E5%8D%81%E4%B8%80",
+    "title": "『논어』 「선진」"
+  },
+  {
+    "from": "confucius",
+    "to": "zigong",
+    "label": "스승과 제자",
+    "detail": "자공이 평생 실천할 한마디를 묻고 공자가 대답하는 문답이 전한다.",
+    "url": "https://zh.wikisource.org/wiki/%E8%AB%96%E8%AA%9E/%E8%A1%9E%E9%9D%88%E5%85%AC%E7%AC%AC%E5%8D%81%E4%BA%94",
+    "title": "『논어』 「위령공」"
+  },
+  {
+    "from": "zigong",
+    "to": "yan-hui",
+    "label": "같은 문하",
+    "detail": "공자가 자공에게 안회와 자신을 견줘 보라고 묻자 자공은 안회의 이해력을 높이 평가한다.",
+    "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7067",
+    "title": "사마천 『사기』 권67 「중니제자열전」"
+  },
+  {
+    "from": "confucius",
+    "to": "mencius",
+    "label": "사상 계승",
+    "detail": "후대의 맹자가 공자를 따랐다. 두 사람은 활동 시기가 다르다.",
+    "url": "https://plato.stanford.edu/entries/mencius/",
+    "title": "스탠퍼드 철학백과 · Mencius"
+  },
+  {
+    "from": "mencius",
+    "to": "xunzi",
+    "label": "학설 비판",
+    "detail": "순자는 「성악」에서 맹자의 인간 본성론을 비판했다. 서로 마주 앉아 벌인 논쟁으로 볼 근거는 없다.",
+    "url": "https://plato.stanford.edu/entries/xunzi/",
+    "title": "스탠퍼드 철학백과 · Xunzi"
+  },
+  {
+    "from": "xunzi",
+    "to": "han-fei",
+    "label": "사제 전승",
+    "detail": "『사기』에 한비가 이사와 함께 순경에게 배웠다고 전한다. 순경은 순자를 이른다.",
+    "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7063",
+    "title": "사마천 『사기』 권63 「노자한비열전」"
+  },
+  {
+    "from": "xunzi",
+    "to": "li-si",
+    "label": "사제 전승",
+    "detail": "「이사열전」은 이사가 진으로 떠나기 전 순경에게 제왕의 통치술을 배웠다고 적는다.",
+    "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7087",
+    "title": "사마천 『사기』 권87 「이사열전」"
+  },
+  {
+    "from": "han-fei",
+    "to": "li-si",
+    "label": "동문과 경쟁",
+    "detail": "『사기』는 두 사람이 순자에게 함께 배웠으며 이후 이사가 진왕 앞에서 한비를 비방했다고 서술한다.",
+    "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7063",
+    "title": "사마천 『사기』 권63 「노자한비열전」"
+  },
+  {
+    "from": "han-fei",
+    "to": "qin-shi-huang",
+    "label": "사신과 진왕",
+    "detail": "한비는 한나라의 사신으로 진에 갔다. 『사기』는 당시 진왕이 한비의 글을 읽고 그를 만나고 싶어 했다고 전한다.",
+    "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7063",
+    "title": "사마천 『사기』 권63 「노자한비열전」"
+  },
+  {
+    "from": "li-si",
+    "to": "qin-shi-huang",
+    "label": "승상과 황제",
+    "detail": "진왕은 이사의 상소를 받아 외국 출신 인재를 내쫓는 명령을 거뒀다. 이사는 후에 승상이 되었다.",
+    "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7087",
+    "title": "사마천 『사기』 권87 「이사열전」"
+  },
+  {
+    "from": "sima-qian",
+    "to": "qin-shi-huang",
+    "label": "후대의 기록",
+    "detail": "사마천은 진시황의 통치와 진의 몰락을 『사기』에 기록했다. 두 사람은 같은 시대에 살지 않았다.",
+    "url": "https://pages.ucsd.edu/~dkjordan/chin/Symaa/Symaa.html",
+    "title": "UC 샌디에이고 · Sīmǎ Qiān: The First Emperor of Qín, 서론"
+  }
+]

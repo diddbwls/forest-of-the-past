@@ -2,6 +2,9 @@
   {
     "id": "amenemope",
     "name": "아메네모페",
+    "region": "이집트",
+    "year": -640,
+    "years": "기원전 7세기경 사본 추정",
     "era": "후기 왕조",
     "role": "마음을 살피는 교훈서 화자",
     "kind": "교훈문학 화자",
@@ -26,6 +29,11 @@
         "title": "Thesaurus Linguae Aegyptiae · Rto: Die Lehre des Amenemope, 사본 연대 주석",
         "url": "https://thesaurus-linguae-aegyptiae.de/text/5JO44VJZERAB3HQUHMFSMNXH6I?lang=de",
         "detail": "문헌 목록은 이 사본의 필체에 대한 U. Verhoeven의 연구(2001, 290–303쪽)를 인용해 사이스 시대 초 프삼티크 1세 치세로 편년한다."
+      },
+      {
+        "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
+        "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
+        "detail": "프삼티크 1세의 치세는 기원전 664~610년이다. 런던 사본을 이때로 보는 견해에 따라 사본의 세기를 표기했다."
       }
     ]
   }

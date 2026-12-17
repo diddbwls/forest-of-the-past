@@ -15,14 +15,94 @@ addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse')return
   tx=(.5-e.clientX/w)*14;ty=(.5-e.clientY/h)*10
 })
+// The path fills the screen at every depth. Sample only the visible portion
+// instead of creating a very large compositing layer at the end of the flight.
+const tunnel=new Image()
+const flight=gate.getContext('2d')
+let arriving=!reduced.matches, launch
+const forest=$('#forest')
+function finish(){
+  arriving=false
+  gate.hidden=true
+  forest.classList.add('arrived')
+}
+if(arriving){
+  tunnel.src='/assets/path.webp'
+  Promise.all([tunnel.decode(),$('#view').decode()]).then(()=>{
+    launch=performance.now()
+    gate.classList.add("ready")
+  }).catch(finish)
+  setTimeout(finish,6000)
+}else finish()
+reduced.addEventListener('change',finish)
+forest.addEventListener('pointerdown',finish,{once:true})
+forest.addEventListener('focusin',finish,{once:true})
+const ease=v=>Math.max(0,Math.min(1,v))
+const trails=Array.from({length:110},()=>[Math.random()*6.283,Math.random(),Math.random()*2+.4])
+function fly(now){
+  if(!launch)return
+  const u=ease((now-launch)/1850)
+  if(u>=1){finish();return}
+  const d=Math.min(1.5,devicePixelRatio)
+  if(gate.width!==Math.round(w*d)||gate.height!==Math.round(h*d)){
+    gate.width=Math.round(w*d);gate.height=Math.round(h*d)
+  }
+  flight.setTransform(d,0,0,d,0,0)
+  const W=tunnel.naturalWidth,H=tunnel.naturalHeight
+  const base=Math.max(w/W,h/H)
+  const power=Math.pow(u,2.35)
+  const zoom=1+.7*u+15.5*power
+  const ox=w*.50,oy=h*.55,R=Math.hypot(ox,oy)
+  const gust=Math.sin(Math.PI*ease((u-.08)/.84))
+  flight.globalCompositeOperation='source-over'
+  flight.globalAlpha=1
+  for(let i=0;i<5;i++){
+    const k=base*zoom/(1+i*.028*gust)
+    const move=Math.sin(u*7)*gust*.022
+    flight.globalAlpha=1/(i+1)
+    flight.drawImage(tunnel,W*.5-(ox+w*move)/k,H*.55-(oy+h*move*.45)/k,w/k,h/k,0,0,w,h)
+  }
+  flight.globalAlpha=1
+  flight.globalCompositeOperation='lighter'
+  for(const [a,b,r] of trails){
+    const z=(b+power*2.8)%1
+    const radius=R*(.06+.95*z*z)
+    const dx=Math.cos(a),dy=Math.sin(a)
+    flight.strokeStyle='rgba(255,209,107,'+(.44*gust*Math.sin(z*Math.PI))+')'
+    flight.lineWidth=r*z
+    flight.beginPath()
+    flight.moveTo(ox+dx*radius,oy+dy*radius)
+    flight.lineTo(ox+dx*radius*(1+gust*.25),oy+dy*radius*(1+gust*.25))
+    flight.stroke()
+  }
+  const v=ease((u-.42)/.58)
+  if(v>0){
+    const light=flight.createRadialGradient(ox,oy,0,ox,oy,R*(.12+v*1.4))
+    light.addColorStop(0,'#ffe9b8');light.addColorStop(.52,'#ffdc9966');light.addColorStop(1,'#ffdc9900')
+    flight.fillStyle=light;flight.fillRect(0,0,w,h)
+    const reveal=flight.createRadialGradient(ox,oy,0,ox,oy,R)
+    const edge=1.5*v*v
+    reveal.addColorStop(0,'rgba(0,0,0,'+ease(v*3)+')')
+    reveal.addColorStop(ease(edge-.4),'rgba(0,0,0,'+ease(v*3)+')')
+    reveal.addColorStop(ease(edge+.14),'#0000')
+    flight.globalCompositeOperation='destination-out'
+    flight.fillStyle=reveal;flight.fillRect(0,0,w,h)
+  }
+}
+export async function illuminate(target){
+  finish()
+  if(reduced.matches)return
+  forest.dataset.destination=target
+  await new Promise(resolve=>setTimeout(resolve,730))
+}
 function paint(time){
   const t=(time-start)/1000
   x+=(tx-x)*.055;y+=(ty-y)*.055
   camera.style.translate=x+'px '+y+'px'
-  gate.style.translate=x*2.3+'px '+y*2.3+'px'
+  if(arriving)fly(time)
   ctx.clearRect(0,0,w,h)
   for(const [a,b,phase,r] of dots){
-    const z=1+Math.max(0,1-t/2)**2*(r-1)*.6
+    const z=1
     const px=w*((a-.5)/z+.5)+18*Math.sin(t*.32+phase)+r*x
     const py=((b*h-t*(r*3)+h*100)%h)+9*Math.cos(t*.46+phase)+r*y
     const glow=ctx.createRadialGradient(px,py,0,px,py,r*5)
@@ -77,3 +157,20 @@ sound.onclick=async()=>{
     sound.querySelector('span').textContent=on?'소리 끄기':'소리 켜기'
   }catch{sound.textContent='소리 미지원';sound.disabled=true}
 }
+
+// Place the glints along the miniature roof, lanterns and paper edges.
+const tall=matchMedia('(max-aspect-ratio:9/10)')
+function placeLights(){
+  const roof=tall.matches?[[12,30],[34,29],[42,48],[16,49],[32,41],[23,56]]:[[12,29],[23,21],[36,38],[27,57],[16,61],[31,45]]
+  const book=tall.matches?[[61,61],[85,58],[93,63],[68,69],[78,65]]:[[71,51],[84,52],[90,63],[76,65],[80,60]]
+  for(const [where,coords] of [['.cottage',roof],['.volume',book]]){
+    $(where).querySelectorAll('i').forEach(el=>el.remove())
+    coords.forEach(([x,y],i)=>{
+      const star=document.createElement('i')
+      star.style.cssText='--x:'+x+'%;--y:'+y+'%;--delay:'+i*50+'ms'
+      $(where).append(star)
+    })
+  }
+}
+placeLights()
+tall.addEventListener('change',placeLights)

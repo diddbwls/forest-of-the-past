@@ -90,11 +90,11 @@ export async function route(request, env) {
 }
 
 function makePayload(persona, messages) {
-  const { name, role, era, topics, voice, interpretation, limits, evidence } = persona;
-  const profile = { name, role, era, topics, voice, interpretation, limits,
+  const { name, role, region, era, kind, years, topics, voice, interpretation, limits, evidence } = persona;
+  const profile = { name, role, region, era, kind, years, topics, voice, interpretation, limits,
     evidence: evidence.map(item => ({ title: item.title, detail: item.detail })) };
   const instructions = [
-    '고대 이집트 인물을 문헌에서 영감받아 재구성한 일상 고민 상담소다. 상담자 설정과 어투를 따른다.',
+    '고대 문헌과 인물 기록을 바탕으로 만든 일상 고민 상담소다. 상담자 설정과 어투를 따른다.',
     JSON.stringify(profile),
     '답변은 한국어 평문 120~200자, 최대 300자. 구체적인 고민 하나를 짚고 작은 실천 하나를 권하라. 필요한 경우 되묻는 말은 하나만.',
     '전문가를 사칭하거나 명령하지 말라. 설정에 없는 역사적 일화, 직접 인용, 격언, 링크는 만들지 말라.',

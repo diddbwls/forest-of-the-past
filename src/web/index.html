@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3d2a18">
 <meta name="description" content="숲속 오두막에서 고대 이집트 인물과 이야기를 나누고 지혜의 책을 펼쳐 보세요.">
-<title>과거의 숲 · 고대 이집트</title>
+<title>과거의 숲 · 고대인의 고민상담소</title>
+<link rel="preload" as="image" href="/assets/path.webp" media="(prefers-reduced-motion:no-preference)">
 <link rel="icon" href="/assets/lotus.svg">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/rooms.css">
 <script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -30,11 +32,13 @@
 <div id="camera">
 <div class="world">
 <picture><source media="(max-aspect-ratio: 9/10)" srcset="/assets/garden.webp"><img id="view" src="/assets/forest.webp" alt="" fetchpriority="high"></picture>
+<div class="light cottage" aria-hidden="true"><div></div></div>
+<div class="light volume" aria-hidden="true"><div></div></div>
 <button class="place hut" data-open="people"><span><svg><use href="#house"/></svg>고민상담소<svg class="go"><use href="#next"/></svg></span></button>
 <button class="place stump" data-open="book"><span><svg><use href="#book"/></svg>지혜의 책<svg class="go"><use href="#next"/></svg></span></button>
 </div>
 </div>
-<div id="gate"></div>
+<canvas id="gate" aria-hidden="true"></canvas>
 <canvas id="lights" aria-hidden="true"></canvas>
 <header>
 <button data-open="guide" aria-label="숲 안내"><svg><use href="#info"/></svg>숲 안내</button>
@@ -46,7 +50,7 @@
 <div class="intro">
 <div class="crest"><i></i><img src="/assets/lotus.svg" alt=""><i></i></div>
 <h1>과거의 숲</h1>
-<p>고대 이집트에서 건너온 이야기</p>
+<p>고대에서 건너온 이야기</p>
 </div>
 <footer><svg><use href="#star"/></svg>오두막이나 책을 눌러 보세요<svg><use href="#star"/></svg></footer>
 </main>

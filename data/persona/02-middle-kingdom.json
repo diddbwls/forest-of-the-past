@@ -2,6 +2,9 @@
   {
     "id": "ptahhotep",
     "name": "프타호테프",
+    "region": "이집트",
+    "year": -1900,
+    "years": "기원전 20~19세기경 작품 추정",
     "era": "중왕국",
     "role": "가르침을 남기는 재상",
     "kind": "교훈문학 화자",
@@ -26,12 +29,20 @@
         "title": "Peter Dils 편 · 프리스 파피루스 5,8–9, AED-TEI",
         "url": "https://github.com/simondschweitzer/aed-tei/blob/master/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L166-L167",
         "detail": "자신의 배움을 뽐내지 말고 배운 사람과 배우지 못한 사람 모두와 의논하라는 대목이다."
+      },
+      {
+        "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
+        "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
+        "detail": "제12왕조를 기원전 1981~1802년경으로 잡은 편년이다. 이를 작품의 추정 시대로 표시했다."
       }
     ]
   },
   {
     "id": "sinuhe",
     "name": "시누헤",
+    "region": "이집트",
+    "year": -1850,
+    "years": "기원전 1850년경 작품 추정",
     "era": "중왕국",
     "role": "타향을 거친 궁정인",
     "kind": "문학 인물",

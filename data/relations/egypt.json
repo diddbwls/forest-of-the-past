@@ -1,0 +1,58 @@
+[
+  {
+    "from": "djoser",
+    "to": "imhotep",
+    "label": "왕과 조언자",
+    "detail": "임호테프는 조세르의 조언자였다. 사카라 계단 피라미드의 설계도 그에게 귀속된다.",
+    "title": "메트로폴리탄 미술관 · Imhotep, donated by Padisu",
+    "url": "https://www.metmuseum.org/art/collection/search/552441"
+  },
+  {
+    "from": "pepi-ii",
+    "to": "harkhuf",
+    "label": "왕실 서신",
+    "detail": "페피 2세가 하르쿠프의 원정 보고에 보낸 답장이 하르쿠프의 무덤에 새겨졌다.",
+    "title": "J. H. Breasted · Ancient Records of Egypt I, §351",
+    "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/breasted_ancient_records_I.pdf#page=191"
+  },
+  {
+    "from": "hatshepsut",
+    "to": "thutmose-iii",
+    "label": "공동 통치",
+    "detail": "하트셉수트와 조카이자 의붓아들인 투트모세 3세는 일정 기간 함께 왕으로 통치했다.",
+    "title": "메트로폴리탄 미술관 · Scarab Inscribed Hatshepsut United with Amun",
+    "url": "https://www.metmuseum.org/art/collection/search/549717"
+  },
+  {
+    "from": "akhenaten",
+    "to": "nefertiti",
+    "label": "왕과 왕비",
+    "detail": "네페르티티는 아크나톤의 왕비였다. 아마르나 출토 제단에는 두 사람과 세 딸이 함께 등장한다.",
+    "title": "베를린 이집트 박물관 · The Queen – Who was Nefertiti?",
+    "url": "https://www.smb.museum/en/museums-institutions/aegyptisches-museum-und-papyrussammlung/collection-research/bust-of-nefertiti/the-queen/"
+  },
+  {
+    "from": "akhenaten",
+    "to": "tutankhamun",
+    "label": "정책 전환",
+    "detail": "아크나톤이 아텐 숭배를 중심에 놓은 뒤, 투탕카멘 치세에 아문라와 여러 신에 대한 제의가 다시 지원받았다. 두 통치기의 정책을 잇는 선이다.",
+    "title": "메트로폴리탄 미술관 · Tutankhamun’s World: A Self-Guided Tour",
+    "url": "https://www.metmuseum.org/perspectives/tutankhamuns-world"
+  },
+  {
+    "from": "nefertiti",
+    "to": "tutankhamun",
+    "label": "장모와 사위",
+    "detail": "베를린 이집트 박물관은 네페르티티와 아크나톤의 셋째 딸 안케센파아텐이 훗날 투탕카멘의 왕비가 됐다고 설명한다.",
+    "title": "베를린 이집트 박물관 · The Queen – Who was Nefertiti?",
+    "url": "https://www.smb.museum/en/museums-institutions/aegyptisches-museum-und-papyrussammlung/collection-research/bust-of-nefertiti/the-queen/"
+  },
+  {
+    "from": "ramesses-ii",
+    "to": "nefertari",
+    "label": "왕과 왕비",
+    "detail": "람세스 2세의 왕비 네페르타리는 아부 심벨 소신전 정면에 왕과 같은 크기의 거상으로 나타난다.",
+    "title": "이집트 관광유물부 · Abu Simbel",
+    "url": "https://egymonuments.gov.eg/en/archaeological-sites/abu-simbel"
+  }
+]
