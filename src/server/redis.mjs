@@ -1,4 +1,4 @@
-import { DAILY_CALLS, LIMIT, MINUTE_CALLS } from './budget.mjs'
+import { LIMIT } from './budget.mjs'
 
 // The first key must be initialized once by the operator, never by a request.
 // Hash tags keep every key in a transaction on the same Redis shard.
@@ -9,15 +9,9 @@ local spent = tonumber(redis.call('HGET', KEYS[1], 'spent'))
 local amount, cap = tonumber(ARGV[1]), tonumber(ARGV[2])
 if not spent or spent < 0 or spent ~= math.floor(spent) or redis.call('TTL', KEYS[1]) ~= -1 then return 'CONFIG' end
 if redis.call('HEXISTS', KEYS[1], 'halt') == 1 or spent + amount > cap then return 'BUDGET' end
-if redis.call('EXISTS', KEYS[4]) == 1 then return 'CONFIG' end
-if tonumber(redis.call('GET', KEYS[2]) or '0') >= tonumber(ARGV[3]) then return 'BUSY' end
-if tonumber(redis.call('GET', KEYS[3]) or '0') >= tonumber(ARGV[4]) then return 'RATE_LIMIT' end
+if redis.call('EXISTS', KEYS[2]) == 1 then return 'CONFIG' end
 redis.call('HINCRBY', KEYS[1], 'spent', amount)
-redis.call('INCR', KEYS[2])
-redis.call('EXPIRE', KEYS[2], 120)
-redis.call('INCR', KEYS[3])
-redis.call('EXPIRE', KEYS[3], 86400)
-redis.call('SET', KEYS[4], ARGV[1], 'EX', 180)
+redis.call('SET', KEYS[2], ARGV[1], 'EX', 180)
 return 'RESERVED'
 `
 
@@ -58,18 +52,11 @@ export function redisLedger(env, send = fetch) {
     return data.result
   }
   return {
-    async reserve(client, amount) {
+    async reserve(amount) {
       if (!Number.isSafeInteger(amount) || amount <= 0 || amount > LIMIT) return 'BUDGET'
-      const now = Date.now()
-      const minute = prefix + 'minute:' + Math.floor(now / 60000)
-      const visitor = prefix + 'day:' + Math.floor(now / 86400000) + ':' + client
-      const status = await execute(
-        reserveScript,
-        [budgetKey, minute, visitor, ticket],
-        [amount, LIMIT, MINUTE_CALLS, DAILY_CALLS],
-      )
+      const status = await execute(reserveScript, [budgetKey, ticket], [amount, LIMIT])
       if (status === 'RESERVED') return null
-      return ['BUSY', 'BUDGET', 'RATE_LIMIT'].includes(status) ? status : 'CONFIG'
+      return status === 'BUDGET' ? status : 'CONFIG'
     },
     async settle(amount, cost) {
       const status = await execute(settleScript, [budgetKey, ticket], [amount, cost, LIMIT])

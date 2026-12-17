@@ -1,10 +1,7 @@
 // Preserve the existing Wrangler development store. Never used by Vercel.
-import { LIMIT, DAILY_CALLS, MINUTE_CALLS } from './budget.mjs'
+import { LIMIT } from './budget.mjs'
 
-function reserve(storage, client, amount) {
-  const now = Date.now()
-  const minute = Math.floor(now / 60_000),
-    day = Math.floor(now / 86_400_000)
+function reserve(storage, amount) {
   return storage.transactionSync(() => {
     const kv = storage.kv
     const used = kv.get('spent') ?? 0
@@ -17,16 +14,6 @@ function reserve(storage, client, amount) {
       used + amount > LIMIT
     )
       return 'BUDGET'
-    const last = kv.get('minute')
-    const calls = last?.minute === minute ? last.calls : 0
-    if (calls >= MINUTE_CALLS) return 'BUSY'
-    const byIP = kv.get('visitors')
-    const visitors = byIP?.day === day ? byIP.visitors : {}
-    const count = visitors[client] ?? 0
-    if (count >= DAILY_CALLS) return 'RATE_LIMIT'
-    visitors[client] = count + 1
-    kv.put('visitors', { day, visitors })
-    kv.put('minute', { minute, calls: calls + 1 })
     kv.put('spent', used + amount)
     return null
   })
@@ -34,8 +21,8 @@ function reserve(storage, client, amount) {
 
 export function localLedger(storage) {
   return {
-    async reserve(client, amount) {
-      const block = reserve(storage, client, amount)
+    async reserve(amount) {
+      const block = reserve(storage, amount)
       if (!block) await storage.sync()
       return block
     },

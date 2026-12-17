@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { route, counsel } from './chat.mjs'
 import { localLedger } from './local-ledger.mjs'
-import { DAILY_CALLS, LIMIT, MINUTE_CALLS } from './budget.mjs'
+import { LIMIT } from './budget.mjs'
 
 const persona = {
   id: 'test',
@@ -49,8 +49,7 @@ const result = (reply = '괜찮아', decision = 'counsel') =>
     ],
     usage: { input_tokens: 111, output_tokens: 17 },
   })
-const call = (storage, transport, client = 'abc') =>
-  counsel(localLedger(storage), 'mock', client, persona, messages, transport)
+const call = (storage, transport) => counsel(localLedger(storage), 'mock', persona, messages, transport)
 
 test('blocks missing credentials, foreign origins, model-injected roles, oversized input and invalid personas', async () => {
   const env = { personas: mockPersonas }
@@ -87,18 +86,11 @@ test('server owns the persona, model, history length and output caps', async () 
     dispatch: (data) => {
       assert.equal(data.persona.name, persona.name)
       assert.deepEqual(data.messages, messages)
-      assert.equal(data.client.length, 32)
-      return counsel(
-        localLedger(storage),
-        'mock',
-        data.client,
-        data.persona,
-        data.messages,
-        (_, opts) => {
-          payload = JSON.parse(opts.body)
-          return result('🌙'.repeat(400))
-        },
-      )
+      assert.equal(data.client, undefined)
+      return counsel(localLedger(storage), 'mock', data.persona, data.messages, (_, opts) => {
+        payload = JSON.parse(opts.body)
+        return result('🌙'.repeat(400))
+      })
     },
   }
   const ret = await route(
@@ -132,15 +124,11 @@ test('exact shared limit: parallel callers cannot both reserve the remaining sin
   const store = memory(LIMIT - held)
   let sent = 0
   const outcomes = await Promise.all(
-    ['one', 'two', 'three'].map((client) =>
-      call(
-        store,
-        () => {
-          sent++
-          return new Response(null, { status: 503 })
-        },
-        client,
-      ),
+    Array.from({ length: 3 }, () =>
+      call(store, () => {
+        sent++
+        return new Response(null, { status: 503 })
+      }),
     ),
   )
   assert.equal(sent, 1)
@@ -161,21 +149,23 @@ test('unknown costs remain reserved, invalid settlement locks the budget', async
   assert.equal((await (await call(s, () => result())).json()).code, 'BUDGET')
 })
 
-test('daily quota is shared by IP and the minute cap covers all visitors', async () => {
-  const s = memory()
-  const responses = await Promise.all(
-    Array.from({ length: DAILY_CALLS + 1 }, () => call(s, () => result())),
-  )
-  assert.equal(responses.filter((r) => r.ok).length, DAILY_CALLS)
-  const blocked = await responses.at(-1).json()
-  assert.equal(blocked.code, 'RATE_LIMIT')
-  assert.ok(blocked.error.includes(DAILY_CALLS + '회'))
-  assert.equal(s.kv.get('spent'), DAILY_CALLS * (111 * 150 + 17 * 600))
-  const over = await Promise.all(
-    Array.from({ length: MINUTE_CALLS - DAILY_CALLS + 1 }, (_, i) => call(s, () => result(), 'net' + i)),
-  )
-  assert.ok(over[0].ok)
-  assert.equal((await over.at(-1).json()).code, 'BUSY')
+test('one visitor can keep talking beyond 100 calls while budget remains', async () => {
+  const store = memory()
+  const env = {
+    ip: '192.0.2.1',
+    OPENAI_API_KEY: 'mock',
+    personas: mockPersonas,
+    dispatch: ({ persona, messages }) =>
+      counsel(localLedger(store), 'mock', persona, messages, () => result()),
+  }
+  for (let i = 0; i < 101; i++) {
+    const answer = await route(request(), env)
+    assert.equal(answer.status, 200)
+    assert.ok((await answer.json()).proof)
+  }
+  assert.equal(store.kv.get('spent'), 101 * (111 * 150 + 17 * 600))
+  assert.equal(store.kv.get('visitors'), undefined)
+  assert.equal(store.kv.get('minute'), undefined)
 })
 
 const user = (content) => ({ role: 'user', content })
@@ -265,7 +255,7 @@ function mockWorker(send) {
     OPENAI_API_KEY: 'mock',
     dispatch: (data) => {
       seen.push(data.messages)
-      return counsel(localLedger(memory()), 'mock', data.client, data.persona, data.messages, send)
+      return counsel(localLedger(memory()), 'mock', data.persona, data.messages, send)
     },
   }
   return { env, seen }
@@ -361,7 +351,7 @@ test('a changed model or service tier halts dispatch even without usage and with
 test('an oversized prompt never makes a reservation or calls the provider', async () => {
   const storage = memory()
   const oversized = { ...persona, voice: '가'.repeat(9000) }
-  const response = await counsel(localLedger(storage), 'mock', 'visitor', oversized, messages, () =>
+  const response = await counsel(localLedger(storage), 'mock', oversized, messages, () =>
     assert.fail('unexpected send'),
   )
   assert.equal((await response.json()).code, 'INVALID')

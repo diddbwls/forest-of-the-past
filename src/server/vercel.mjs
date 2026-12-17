@@ -24,9 +24,9 @@ export async function handle(request, env, send = fetch) {
       OPENAI_API_KEY: key,
       personas,
       ip,
-      dispatch: ({ client, persona, messages }) => {
+      dispatch: ({ persona, messages }) => {
         if (!ip || !isIP(ip)) return failure('CONFIG')
-        return counsel(redisLedger(env, send), key, client, persona, messages, send)
+        return counsel(redisLedger(env, send), key, persona, messages, send)
       },
     })
   } catch {

@@ -31,14 +31,8 @@ export default {
 export class CounselBudget extends DurableObject {
   async fetch(request) {
     try {
-      const { client, persona, messages } = await request.json()
-      return await counsel(
-        localLedger(this.ctx.storage),
-        this.env.OPENAI_API_KEY,
-        client,
-        persona,
-        messages,
-      )
+      const { persona, messages } = await request.json()
+      return await counsel(localLedger(this.ctx.storage), this.env.OPENAI_API_KEY, persona, messages)
     } catch {
       return failure('CONFIG')
     }

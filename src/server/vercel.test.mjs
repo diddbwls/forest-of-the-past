@@ -76,17 +76,14 @@ test('preview, missing configuration and malformed Redis responses cannot reach 
     assert.equal((await r.json()).code, code)
     assert.equal(attempts, 0)
   }
-  for (const result of ['BUDGET', 'RATE_LIMIT', 'BUSY', 'CONFIG', undefined, 42, 'unexpected']) {
+  for (const result of ['BUDGET', 'CONFIG', undefined, 42, 'unexpected']) {
     const urls = []
     const r = await handle(request(), settings, async (url) => {
       urls.push(url)
       return Response.json({ result })
     })
     assert.deepEqual(urls, [settings.UPSTASH_REDIS_REST_URL])
-    assert.equal(
-      (await r.json()).code,
-      ['BUDGET', 'RATE_LIMIT', 'BUSY'].includes(result) ? result : 'CONFIG',
-    )
+    assert.equal((await r.json()).code, result === 'BUDGET' ? result : 'CONFIG')
   }
 })
 test('one backend call between reservation and settlement, no conversation in Redis', async () => {
@@ -127,11 +124,12 @@ test('one backend call between reservation and settlement, no conversation in Re
   assert.equal(model.auth, 'Bearer mock-model')
   assert.equal(model.body.max_output_tokens, 300)
   assert.match(model.body.instructions, /임호테프/)
-  assert.equal(reserve.body[3], settle.body[3])
-  assert.equal(reserve.body[6], settle.body[4])
-  assert.equal(reserve.body[7], settle.body[5])
+  assert.deepEqual(reserve.body.slice(2, 5), settle.body.slice(2, 5))
+  assert.equal(reserve.body[2], 2)
+  assert.equal(reserve.body[3], 'forest:{counsel}:budget')
+  assert.ok(reserve.body[4].startsWith('forest:{counsel}:hold:'))
+  assert.equal(reserve.body[5], settle.body[5])
   assert.equal(settle.body[6], 27000)
-  assert.equal(reserve.body[8], LIMIT)
-  assert.deepEqual(reserve.body.slice(9), [30, 20])
+  assert.deepEqual(reserve.body.slice(6), [LIMIT])
   assert.equal(LIMIT, 2_000_000_000)
 })
