@@ -1,12 +1,14 @@
-import { $, btn, frame } from './ui.js'
+import { pressFeedback } from './motion.js'
+import { $, btn, frame, anchor, closeSheet } from './ui.js'
 import { illuminate } from './forest.js'
 import { createCounselors } from './counselors.js'
 import { createLibrary, egyptCredit } from './library.js'
 
+pressFeedback()
 const sheet = $('#sheet')
 const screens = new Map([
   ['guide', guide],
-  ['close', () => sheet.close()],
+  ['close', closeSheet],
 ])
 
 async function load(name) {
@@ -57,36 +59,50 @@ let ticket = 0
 async function openPage(action) {
   const seq = ++ticket
   if (!sheet.open && ['people', 'book'].includes(action)) {
-    await illuminate(action)
-    if (seq !== ticket) return
+    illuminate(action)
   }
   const [key, id] = action.split(':')
 
   if (!screens.has(key)) {
     if (!['people', 'saved', 'book'].includes(key)) return
-    frame('wait', '과거의 숲', '<p role="status">기록을 불러오고 있어요…</p>')
+    // Don't flash a loading sheet for cached or fast responses.
+    const waiting = setTimeout(() => {
+      if (seq === ticket) frame('wait', '과거의 숲', '<p role="status">기록을 불러오고 있어요…</p>')
+    }, 180)
     try {
       const room = await loadRoom(key)
-      if (seq !== ticket || !sheet.open) return
+      if (seq !== ticket) return
       for (const [name, show] of Object.entries(room)) screens.set(name, show)
     } catch {
-      if (seq === ticket && sheet.open)
+      if (seq === ticket)
         frame(
           'wait',
           '과거의 숲',
           '<p role="alert">기록을 열지 못했어요.</p>' + btn(key, '다시 불러오기', 'solid'),
         )
       return
+    } finally {
+      clearTimeout(waiting)
     }
   }
   screens.get(key)(id)
 }
 document.addEventListener('click', (e) => {
   const target = e.target.closest('[data-open]')
-  if (target) openPage(target.dataset.open)
-  if (e.target === sheet) sheet.close()
+  if (target) {
+    anchor(target)
+    openPage(target.dataset.open)
+  }
+  if (e.target === sheet) closeSheet()
+})
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !sheet.open) {
+    ticket++
+    delete $('#forest').dataset.destination
+  }
 })
 sheet.addEventListener('close', () => {
+  if (sheet.open) return
   sheet.querySelector('.folio')?.remove()
   ticket++
   delete $('#forest').dataset.destination

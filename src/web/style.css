@@ -6,7 +6,7 @@
   --serif: 'Noto Serif KR', serif;
   color: var(--ink);
   font:
-    15px/1.65 -apple-system,
+    0.9375rem/1.65 -apple-system,
     BlinkMacSystemFont,
     'Apple SD Gothic Neo',
     'Malgun Gothic',
@@ -29,6 +29,10 @@ textarea {
 }
 button {
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
   border: 0;
   background: none;
   padding: 0;
@@ -138,18 +142,27 @@ header button {
   pointer-events: auto;
   font-weight: 600;
   font-size: 14px;
-  text-shadow: 0 1px 6px #241400;
+  text-shadow: 0 1px 4px #24140088;
+  background: #30200da6;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-shadow:
+    inset 0 1px 0 #fff9de52,
+    inset 0 0 0 1px #fff6da25,
+    0 3px 10px #29140021;
+  border-radius: 100px;
+  min-width: 44px;
+  padding: 0 16px;
 }
 header button:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  background: #30200dcc;
 }
 header svg {
   filter: drop-shadow(0 1px 4px #38220c);
 }
 .tools {
   display: flex;
-  gap: 26px;
+  gap: 9px;
 }
 #forest header button:focus-visible,
 #forest .place:focus-visible span {
@@ -197,7 +210,7 @@ h1 {
   margin: 0.04em 0 0.14em;
   line-height: 1.32;
   font-size: clamp(46px, min(5.7vw, 8.4vh), 110px);
-  letter-spacing: 0.015em;
+  letter-spacing: -0.02em;
   -webkit-text-stroke: 0.018em;
 }
 .intro p {
@@ -251,18 +264,20 @@ footer svg {
   gap: 12px;
   min-height: 52px;
   padding: 0.58em 1em;
-  border: 1px solid #ffe1a1;
-  border-radius: 5px;
-  background: linear-gradient(#fff8dd, #ffe6b4);
+  border-radius: 100px;
+  border: 1px solid #fff7dbbf;
+  color: #352111;
+  background: linear-gradient(160deg, #fff8e7f2, #ffe6b5e8);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
   box-shadow:
-    inset 0 0 0 3px #ffedc5,
-    inset 0 0 0 4px #bf955e,
-    0 3px #925523,
-    0 9px 20px #3217006e;
+    inset 0 1px white,
+    inset 0 -1px 2px #bd823650,
+    0 2px 3px #29140338,
+    0 8px 22px #29140345;
   font-weight: 600;
-  transition:
-    transform 0.32s,
-    box-shadow 0.3s;
+  letter-spacing: -0.015em;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 .place span:before {
   content: '';
@@ -289,17 +304,13 @@ footer svg {
 .place .go {
   width: 0.95em;
 }
-.place:hover span,
-.place:focus-visible span {
-  transform: translateY(-6px);
-  box-shadow:
-    inset 0 0 0 3px #ffedc5,
-    inset 0 0 0 4px #bf955e,
-    0 4px #925523,
-    0 0 30px #ffdf89;
+@media (hover: hover) {
+  .place:hover span {
+    transform: translateY(-3px);
+  }
 }
-.place:active span {
-  transform: translateY(2px);
+.place:focus-visible span {
+  transform: translateY(-3px);
 }
 @media (max-aspect-ratio: 9/10) {
   .world {
@@ -344,7 +355,8 @@ footer svg {
     top: max(1.2%, env(safe-area-inset-top));
   }
   header button {
-    width: 43px;
+    width: 44px;
+    padding: 0;
     overflow: hidden;
     font-size: 0;
     gap: 0;
@@ -354,7 +366,7 @@ footer svg {
     height: 24px;
   }
   .tools {
-    gap: 0;
+    gap: 8px;
   }
   footer {
     font-size: 13px;
@@ -407,7 +419,8 @@ footer svg {
   header button {
     font-size: 0;
     gap: 0;
-    min-width: 40px;
+    min-width: 44px;
+    padding: 0;
   }
   .crest,
   .intro p {
@@ -436,15 +449,24 @@ dialog {
   max-height: none;
   color: var(--ink);
   background: var(--sheet);
-  box-shadow: 0 24px 100px #1b110674;
-  border-radius: 8px;
-}
-dialog[open] {
-  animation: show 0.3s ease-out both;
+  box-shadow:
+    0 24px 90px #1b110657,
+    0 6px 22px #29170626;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fff9ebf5;
 }
 dialog::backdrop {
-  background: #2115058c;
-  backdrop-filter: blur(7px);
+  background: transparent;
+}
+#shade {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: #21150566;
+  backdrop-filter: blur(8px) saturate(113%);
+  -webkit-backdrop-filter: blur(8px) saturate(113%);
 }
 #shell {
   display: flex;
@@ -457,13 +479,28 @@ dialog::backdrop {
   align-items: center;
   min-height: 68px;
   padding: 0 12px;
-  border-bottom: 1px solid var(--faint);
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  flex-shrink: 0;
+  background: linear-gradient(#fffdf6eb, #fff9eb99);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 3px 12px #5d3b1009;
+}
+.bar button {
+  color: #473622;
+  border-radius: 50%;
+  width: 44px;
+  justify-self: center;
+  background: radial-gradient(closest-side, #674d2912 76%, transparent 80%);
 }
 .bar h2 {
   text-align: center;
   margin: 0;
   outline: none;
-  font-size: 21px;
+  font-size: 1.3125rem;
+  letter-spacing: -0.025em;
   font-weight: 600;
 }
 .bar button:hover,
@@ -619,7 +656,7 @@ small,
   padding: 14px 18px;
   align-self: start;
   background: #fffdf5;
-  border-radius: 0 16px 16px 16px;
+  border-radius: 6px 20px 20px 20px;
   white-space: pre-wrap;
   max-width: 84%;
   overflow-wrap: anywhere;
@@ -628,7 +665,7 @@ small,
   align-self: end;
   background: #2f5142;
   color: #fffdf7;
-  border-radius: 16px 0 16px 16px;
+  border-radius: 20px 6px 20px 20px;
 }
 .typing,
 .fail {
@@ -643,6 +680,7 @@ form {
   align-items: center;
   background: white;
   border: 1px solid var(--faint);
+  border-radius: 22px;
   padding: 9px;
   gap: 9px;
 }
@@ -674,9 +712,15 @@ textarea:focus {
 }
 #sendBtn {
   width: 44px;
+  border-radius: 50%;
 }
 .solid {
   padding: 0 18px;
+  border-radius: 100px;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    0 4px 10px #15312720;
 }
 .solid:hover,
 #sendBtn:enabled:hover {
@@ -929,7 +973,7 @@ textarea:focus {
 }
 .light {
   opacity: 0;
-  transition: opacity 0.35s;
+  transition: opacity 0.22s;
   filter: drop-shadow(0 0 12px #ffcf58) drop-shadow(0 0 26px #ffae26);
 }
 .light > div {
@@ -1019,25 +1063,22 @@ textarea:focus {
   }
 }
 #camera {
-  transition: transform 0.6s;
+  transition: transform 0.48s cubic-bezier(0.18, 0.8, 0.24, 1);
 }
 #forest[data-destination='people'] #camera {
   transform-origin: 27% 54%;
-  transform: scale(1.18);
+  transform: scale(1.09);
 }
 #forest[data-destination='book'] #camera {
   transform-origin: 74% 65%;
-  transform: scale(1.18);
+  transform: scale(1.09);
 }
 [data-destination='people'] .cottage,
 [data-destination='book'] .volume {
-  animation: kindle 0.8s both;
+  animation: kindle 0.48s both;
 }
 [data-destination] .light > div:before {
-  animation: glint 0.74s linear;
-}
-[data-destination] .place {
-  pointer-events: none;
+  animation: glint 0.45s linear;
 }
 @keyframes kindle {
   0% {

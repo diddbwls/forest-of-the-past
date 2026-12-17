@@ -110,6 +110,7 @@ npm run dev
 - 형식 차이는 `npm run format`으로 정리합니다. 인물과 관계 데이터 수정 후에는 `npm run eda`로 통계 문서를 갱신하고 변경 내용을 검토합니다.
 - `npm test`는 서버와 데이터 테스트만 실행합니다. 상담 요청은 모의 응답을 사용합니다.
 - Chrome을 설치하고 `npm run dev`로 로컬 서버를 시작한 뒤 별도 터미널에서 `npm run check-ui`를 실행합니다. 화면 크기 6종에서 상담, 관계도, 책장과 책갈피를 검사합니다. 테스트 브라우저가 상담 요청을 가로채므로 유료 호출이 발생하지 않습니다.
+- 로컬 서버를 켜고 `node src/check-touch.mjs`를 실행하면 Chrome에서 표지 넘기기, 끌어내리기, 도중에 다시 잡기, 동작 줄이기를 검사합니다.
 - 화면 캡처가 필요하면 `QA_DIR=qa npm run check-ui`를 사용합니다. 한 화면만 확인하려면 `CHECK_VIEWPORT=390x844 npm run check-ui`처럼 지정합니다. `qa/`는 Git에서 제외됩니다.
 - 로컬 서버를 켠 상태에서 `npx playwright-core install webkit`을 한 번 실행한 뒤 `npm run check-audio`로 WebKit의 첫 터치 재생과 음소거를 검사합니다. 음원은 직접 합성한 48초짜리 MP3입니다. 다시 만들려면 FFmpeg를 설치하고 `node src/render-forest-audio.mjs`를 실행합니다.
 - `npm run test:redis`는 `redis-server`와 `redis-cli`를 설치한 macOS 또는 Linux에서 실행합니다. 임시 Redis 인스턴스를 사용해 동시 요청과 중복 정산을 검증합니다. 운영 저장소에는 접근하지 않습니다.

@@ -139,11 +139,10 @@ function fly(now) {
     flight.fillRect(0, 0, w, h)
   }
 }
-export async function illuminate(target) {
+export function illuminate(target) {
   finish()
   if (reduced.matches) return
   forest.dataset.destination = target
-  await new Promise((resolve) => setTimeout(resolve, 730))
 }
 function paint(time) {
   const t = (time - start) / 1000

@@ -1,5 +1,5 @@
 import { $, btn, esc, frame, icon, link } from './ui.js'
-import { fanPages } from './folio.js'
+import { fanPages, bindCover } from './folio.js'
 
 export const egyptCredit =
   '이집트 문헌은 Peter Dils가 편집하고 Simon D. Schweitzer가 XML로 변환했어요.<br>' +
@@ -26,13 +26,14 @@ export function createLibrary(cards) {
     frame(
       'ritual',
       '지혜의 책',
-      '<article><div class="cover"><div><img src="/assets/lotus.svg" alt=""><i></i>' +
+      '<article><button type="button" class="cover" aria-label="표지를 열어 책장 넘기기"><div><img src="/assets/lotus.svg" alt=""><i></i>' +
         icon('star') +
-        '</div></div>' +
-        '<h3>고민을 마음속으로<br>떠올려 보세요.</h3><p>준비가 되면 지혜의 책을 넘겨 보세요.</p>' +
+        '</div></button>' +
+        '<h3>고민을 마음속으로<br>떠올려 보세요.</h3><p>준비가 되면 표지를 왼쪽으로 밀거나 아래 버튼을 누르세요.</p>' +
         btn('reveal', '책장 넘기기 ' + icon('next'), 'solid') +
         '</article>',
     )
+    bindCover($('.ritual .cover'), draw)
   }
   function draw() {
     const sheet = $('#sheet.ritual[open]')

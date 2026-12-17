@@ -20,9 +20,12 @@
 .ritual .solid {
   min-height: 50px;
   padding: 0 26px;
-  border-radius: 4px;
 }
 .cover {
+  touch-action: pan-y pinch-zoom;
+  display: block;
+  -webkit-touch-callout: none;
+
   width: clamp(92px, 16vh, 142px);
   aspect-ratio: 0.78;
   margin: 4px auto;
@@ -42,7 +45,7 @@
   background: linear-gradient(90deg, #12291f 0, #335746 6%, #1d392d 7%, #37614d 9%, #193e33);
   border-radius: 5px 8px 5px 6px;
   transform-origin: left;
-  transition: transform 0.56s ease-in-out;
+  pointer-events: none;
   box-shadow:
     inset 0 0 0 2px #174334,
     inset 0 0 0 3px #dcba7c;
@@ -560,7 +563,7 @@
   }
 }
 .chat .line:not(.user) {
-  border-radius: 1px 16px 16px 16px;
+  border-radius: 6px 20px 20px 20px;
 }
 .folio {
   position: absolute;
@@ -614,7 +617,8 @@
   background: url(/assets/lotus.svg) center / contain no-repeat;
   filter: brightness(0.65);
 }
-.coverFlight {
+.coverFlight:disabled {
+  opacity: 1;
   rotate: 0deg;
   margin: 0;
   perspective: none;
@@ -633,4 +637,173 @@
   box-shadow:
     inset 0 0 0 5px #264a39,
     inset 0 0 0 7px #c69554;
+}
+
+/* The drag area stays separate from the scrollable text and timeline. */
+#sheet[data-dragging] .bar {
+  cursor: grabbing;
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  #sheet {
+    width: 100%;
+    inset: auto 0 0;
+    margin: 0;
+    border-radius: 28px 28px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #sheet #shell {
+    max-height: calc(100dvh - max(env(safe-area-inset-top), 12px) - env(safe-area-inset-bottom));
+  }
+  #sheet .bar {
+    touch-action: none;
+    cursor: grab;
+    padding: 10px 7px 2px;
+    min-height: 58px;
+  }
+  .bar:before {
+    content: '';
+    position: absolute;
+    width: 36px;
+    height: 5px;
+    background: #6246264d;
+    border-radius: 99px;
+    top: 7px;
+    left: calc(50% - 18px);
+  }
+  #sheet[data-dragging] .bar:before {
+    background: #62462691;
+  }
+  .chat .body {
+    height: 84dvh;
+  }
+  .bar h2 {
+    font-size: 1.125rem;
+  }
+  .ritual p {
+    max-width: 22em;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .gallery .mapTools {
+    top: 10px;
+  }
+  .gallery .mapFoot {
+    min-height: 36px;
+  }
+  .gallery .inspect {
+    padding-block: 4px;
+    min-height: 44px;
+  }
+  .gallery .chart {
+    min-height: 394px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .gallery .bar {
+    padding-inline: max(12px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right));
+  }
+  .gallery .mapTools {
+    right: calc(54px + env(safe-area-inset-right));
+  }
+  .gallery .body {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+}
+
+/* Feedback starts at contact, even before a touch turns into a click. */
+button:not(.place, .person, .cover),
+.place span,
+.plot .person .face {
+  transition:
+    scale 0.26s cubic-bezier(0.2, 0.8, 0.2, 1.22),
+    transform 0.22s ease-out;
+}
+button:enabled:not(.place, .person, .cover):is(:active, [data-pressed]),
+.place:is(:active, [data-pressed]) span,
+.plot .person:is(:active, [data-pressed]) .face {
+  scale: 0.95;
+  transition-duration: 65ms;
+  filter: brightness(0.93);
+}
+.plot .person:is(:active, [data-pressed]) .face {
+  scale: 0.89;
+}
+.place:is(:active, [data-pressed]) span {
+  transform: translateY(1px);
+}
+.world:has(.hut:is(:active, [data-pressed])) .cottage,
+.world:has(.stump:is(:active, [data-pressed])) .volume {
+  opacity: 0.85;
+  transition-duration: 60ms;
+}
+.ritual .cover:is(:active, [data-pressed]) {
+  filter: brightness(0.96);
+}
+#mark[aria-pressed='true'] {
+  color: #205841;
+}
+#mark[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mark[aria-pressed='true'] svg {
+    animation: mark-in 0.29s ease-out;
+  }
+  @keyframes mark-in {
+    0% {
+      transform: scale(0.76);
+    }
+    55% {
+      transform: scale(1.12);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:enabled:not(.place, .person, .cover):is(:active, [data-pressed]),
+  .plot .person:is(:active, [data-pressed]) .face,
+  .place:is(:active, [data-pressed]) span,
+  .place:hover span,
+  .place:focus-visible span {
+    scale: 1;
+    transform: none;
+  }
+  #camera,
+  .plot .person .face {
+    transform: none !important;
+  }
+  dialog[open] {
+    opacity: 1 !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  #shade,
+  header button,
+  .place span {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #shade {
+    background: #1e160fd6;
+  }
+  header button {
+    background: #382914;
+  }
+  dialog,
+  .bar,
+  .place span {
+    background: var(--sheet);
+  }
+}
+@media (prefers-contrast: more) {
+  .bar,
+  .compose {
+    border-bottom: 1px solid currentColor;
+  }
+  .place span,
+  header button,
+  .bar button {
+    outline: 1px solid currentColor;
+  }
 }

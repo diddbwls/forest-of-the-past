@@ -1,3 +1,4 @@
+import { spring, track, projected, reducedMotion } from './motion.js'
 // Measure both states in the same dialog. Animate the spine from the closed
 // cover's left edge to the middle of the final spread.
 export function fanPages(sheet, origin, oldDialog, cover) {
@@ -11,6 +12,7 @@ export function fanPages(sheet, origin, oldDialog, cover) {
     sy = origin.height / box.height
   const stage = document.createElement('div')
   stage.className = 'folio'
+  stage.inert = true
   stage.setAttribute('aria-hidden', 'true')
   const count = 13
   stage.innerHTML =
@@ -19,6 +21,9 @@ export function fanPages(sheet, origin, oldDialog, cover) {
       { length: count },
       (_, i) => '<div class="paper" style="--offset:' + i + '"><i></i></div>',
     ).join('')
+  const initialTurn = cover.firstElementChild.style.transform || 'rotateY(0deg)'
+  cover.firstElementChild.style.transform = ''
+  cover.disabled = true
   cover.className = 'cover coverFlight'
   stage.append(cover)
   sheet.append(stage)
@@ -28,6 +33,7 @@ export function fanPages(sheet, origin, oldDialog, cover) {
     width: box.width + 'px',
     height: box.height + 'px',
   })
+  const radius = getComputedStyle(sheet).borderTopLeftRadius
   const ease = 'cubic-bezier(.22,.7,.21,1)'
   sheet.animate(
     [
@@ -37,9 +43,11 @@ export function fanPages(sheet, origin, oldDialog, cover) {
           Math.max(0, (end.height - oldDialog.height) / 2) +
           'px ' +
           Math.max(0, (end.width - oldDialog.width) / 2) +
-          'px round 8px)',
+          'px round ' +
+          radius +
+          ')',
       },
-      { clipPath: 'inset(0px 0px round 8px)' },
+      { clipPath: 'inset(0px 0px round ' + radius + ')' },
     ],
     { duration: 860, easing: ease },
   )
@@ -58,8 +66,8 @@ export function fanPages(sheet, origin, oldDialog, cover) {
     const duration = i === 0 ? 550 : 525
     leaf.animate(
       [
-        { transform: 'rotateY(0deg)', filter: 'brightness(1)' },
-        { transform: 'rotateY(-64deg) skewY(-4deg)', filter: 'brightness(1.05)', offset: 0.38 },
+        { transform: i === 0 ? initialTurn : 'rotateY(0deg)', filter: 'brightness(1)' },
+        { transform: 'rotateY(-78deg) skewY(-4deg)', filter: 'brightness(1.05)', offset: 0.38 },
         { transform: 'rotateY(-110deg) skewY(4deg)', filter: 'brightness(.85)', offset: 0.6 },
         { transform: 'rotateY(-179.7deg)', filter: 'brightness(1)' },
       ],
@@ -87,4 +95,33 @@ export function fanPages(sheet, origin, oldDialog, cover) {
     stage.remove()
   }
   fadeIn.finished.then(done, done)
+}
+
+// The front board can be pulled away from the pages, then let go or pushed back.
+export function bindCover(cover, open) {
+  const board = cover.firstElementChild
+  let origin, distance, offset, dragged
+  const turn = spring((x) => {
+    board.style.transform = reducedMotion() ? '' : 'rotateY(' + (-72 * x) / distance + 'deg)'
+  })
+  track(cover, 'x', {
+    start() {
+      dragged = false
+      origin = turn.stop()
+      distance = cover.offsetWidth
+    },
+    move(dx) {
+      offset = Math.min(distance, Math.max(0, origin - dx))
+      turn.set(offset)
+    },
+    end({ cancel, moved, velocity }) {
+      dragged = moved || cancel
+      if (!cancel && moved && offset > 6 && projected(offset, -velocity) > distance * 0.38) {
+        open()
+      } else turn.to(0, undefined, -velocity)
+    },
+  })
+  cover.addEventListener('click', (e) => {
+    if (!dragged || !e.detail) open()
+  })
 }
