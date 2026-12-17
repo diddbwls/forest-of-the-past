@@ -1,0 +1,2520 @@
+[
+  {
+    "id": "P030",
+    "work": "프타호테프의 가르침",
+    "location": "5,6",
+    "topic": "배움",
+    "text": "태어날 때부터 지혜로운 사람은 없다.",
+    "interpretation": "오늘 처음 해 본 일에 몇 년 치 솜씨를 요구하고 있진 않나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L163",
+    "original": "(Denn) es gibt keinen, der weise geboren wurde.",
+    "hieroglyphs": "𓂜𓈖 𓄟𓋴𓇋𓇋𓁓 𓋴𓐟𓄿𓏲𓀁",
+    "transliteration": "nn msi̯.y sꜣw",
+    "sourceIds": [
+      "P030"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd0dTqeSELU5crVOeD6UKJpI"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P033",
+    "work": "프타호테프의 가르침",
+    "location": "5,8–5,9",
+    "topic": "배움",
+    "text": "배웠다고 교만해지지 마라. 배운 이와 배우지 못한 이 모두에게 조언을 구하라.",
+    "interpretation": "회의가 끝나기 전에, 한 번도 의견을 묻지 않았던 사람에게 말을 건네 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L166-L167",
+    "original": "Sei nicht hochmütig (wörtl.: sei nicht groß, was dein Herz betrifft) wegen deiner Bildung! (Sondern) berate dich mit dem Ungebildeten wie mit dem Gebildeten.",
+    "hieroglyphs": "𓅓 𓉻𓂝𓄿𓏛 𓄣𓏤 𓎢 𓁷𓏤 𓂋𓐍𓏛 𓎢 𓈖𓆓𓈖𓆓𓐩𓀁 𓂋 𓎢 𓎛𓈖𓂝 𓐍𓅓𓂜𓀀 𓏇𓇋 𓂋𓐍𓏛𓂻",
+    "transliteration": "m ꜥꜣi̯ jb =k ḥr rḫ =k nḏnḏ r =k ḥnꜥ ḫm mj rḫ",
+    "sourceIds": [
+      "P033",
+      "P034"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd3yQLMhTlEn3uvwpUeqw1nw",
+      "tlaIBUBd40T2z09r0pVj8K58kHv8qk"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P035",
+    "work": "프타호테프의 가르침",
+    "location": "5,9",
+    "topic": "배움",
+    "text": "기예의 꼭대기에 이른 이는 없다. 제 기량을 온전히 다 익힌 장인도 없다.",
+    "interpretation": "아직 배울 게 남았다는 이유로 작품을 서랍에만 두기엔 아깝습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L168-L169",
+    "original": "(Denn) der Höhepunkt (wörtl.: die Grenze) der Kunstfertigkeit ist nicht erreicht. (Und) es gibt keinen Künstler, der seine (künstlerischen) Fähigkeiten (gänzlich) erworben hat (wörtl.: der ausgestattet ist in Bezug auf seine Fähigkeiten).",
+    "hieroglyphs": "𓂜 𓏎𓈖𓏏𓅱 𓇥𓂋𓅱𓈐 𓍍𓏏𓏤𓏛 𓂜𓈖 𓍍𓅱𓅱𓀀 𓂝𓊪𓂋𓐢𓏛 𓅜𓐍𓅱𓏛𓏥 𓆑",
+    "transliteration": "n jni̯.tw ḏr,w ḥmw,t nn ḥmw,w ꜥpr ꜣḫ,w =f",
+    "sourceIds": [
+      "P035",
+      "P036"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd7DHgh6Y3Elnrlq8edvbcQw",
+      "tlaIBUBdz3rHWa8t0Qzlxd1tffTmo0"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P037",
+    "work": "프타호테프의 가르침",
+    "location": "5,10",
+    "topic": "배움",
+    "text": "훌륭한 말은 녹색 돌보다 깊이 숨어 있다. 그래도 맷돌을 돌리는 시녀들 곁에서 찾을 수 있다.",
+    "interpretation": "막막할 때는 그 일을 매일 손으로 해내는 사람의 이야기를 들어 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L170-L171",
+    "original": "Vollkommene Rede ist besser verborgen als \"Grünstein\" (Malachit, Smaragd?). (Aber) sie kann gefunden werden bei den Dienerinnen über den Mahlsteinen.",
+    "hieroglyphs": null,
+    "transliteration": "dgw md,t nfr.t r wꜣḏ jw gmi̯.tw =s m-ꜥ ḥm,t.pl ḥr bnw,t.pl",
+    "sourceIds": [
+      "P037",
+      "P038"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd8whr6MdxUhan3ubO1tHlLM",
+      "tlaIBUBd7XJ9RjYfUCUoHJfHJmCBVQ"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P045",
+    "work": "프타호테프의 가르침",
+    "location": "5,13–5,14",
+    "topic": "갈등",
+    "text": "너와 대등한 논적이 험한 말을 할 때는 침묵으로 네 기량을 보여라.",
+    "interpretation": "상대가 던진 마지막 한마디에 오늘 저녁을 전부 내줄 필요가 있을까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L178",
+    "original": "Wenn du einen Diskussionsgegner in Aktion (wörtl.: in seinem Augenblick) triffst, deinesgleichen, der auf deiner Ebene ist, (dann) läßt du deine Überlegenheit (wörtl.: Fähigkeit) über ihn entstehen (und zwar) durch Schweigen, (wenn/solange) er dabei ist, Böses zu reden.",
+    "hieroglyphs": null,
+    "transliteration": "jr gmi̯ =k ḏꜣjs,w m ꜣ,t =f mj,tw =k n,tj m rmnw,t =k ḏḏ =k ḫpr jqr =k r =f m gr jw =f ḥr mdwi̯.t bjn,t",
+    "sourceIds": [
+      "P045"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWthDjzCsUKgo3oyiidnVhs"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P048",
+    "work": "프타호테프의 가르침",
+    "location": "6,1",
+    "topic": "갈등",
+    "text": "논쟁에서 너보다 약한 상대가 서툴더라도 그에게 분을 터뜨리지 마라.",
+    "interpretation": "말이 빠른 쪽이 조금 기다려 주면 두 사람 다 할 말을 할 수 있어요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L181",
+    "original": "Wenn du einen Diskussionsgegner in Aktion (wörtl.: in seinem Augenblick) triffst, einen (intellektuell oder sozial) Schwachen, nicht deinesgleichen, (dann) laß dein Herz nicht gegen ihn wüten, wenn (oder: in dem Maße, wie) er erbärmlich/unfähig ist.",
+    "hieroglyphs": "𓇋𓂋 𓅠𓅓 𓎢 𓍑𓄿𓇋𓋴𓅱𓀁𓀀 𓅓 𓄿𓏏𓏯𓇳 𓆑 𓅓 𓎛𓅨𓂋𓅱𓅨𓀀 𓂜 𓇋𓋴 𓏇𓏏𓅱𓀀 𓎢 𓅓 𓄿𓂧𓆊 𓄣𓏤 𓎢 𓂋 𓆑 𓐍𓏏𓆑 𓄡𓊃𓊃𓅪 𓆑",
+    "transliteration": "jr gmi̯ =k ḏꜣjs,w m ꜣ,t =f m ḥwr,w n js mj,tw =k m ꜣd jb =k r =f ḫtf ẖss =f",
+    "sourceIds": [
+      "P048"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd9z3IvHlb0cpnGgxYXljAzE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P055",
+    "work": "프타호테프의 가르침",
+    "location": "6,3–6,5",
+    "topic": "책임",
+    "text": "백성에게 규칙을 정해 줄 지도자라면 그 규칙에 허물이 없도록 온갖 이로운 방도를 찾아라.",
+    "interpretation": "새 규칙으로 가장 불편해질 사람에게 초안을 먼저 보여 주세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L188",
+    "original": "Wenn du ein Mann in leitender Stellung bist, der dabei ist, eine Richtlinie/Verhaltensregel für das Volk anzuordnen, dann suche für dich alles Wohltuende, bis deine Richtlinie gänzlich fehlerfrei sein wird.",
+    "hieroglyphs": "𓇋𓂋 𓃹𓈖𓈖 𓎢 𓅓 𓋴𓌮𓅓𓇋𓇋𓂻 𓁷𓏤 𓎗𓅱𓏛 𓊃𓐍𓂋𓏛 𓈖 𓆈𓄿𓏏𓀀𓁐𓏥 𓎛𓎛𓂻 𓈖 𓎢 𓊃𓊪𓊗 𓎟 𓏠𓈖𓐍𓍊𓏛 𓂋 𓃹𓈖𓏏 𓊃𓐍𓂋𓏛 𓎢 𓂜𓈖 𓃛𓅱𓅪 𓇋𓅓 𓆑",
+    "transliteration": "jr wnn =k m sšm,y ḥr wḏ sḫr n ꜥšꜣ,t ḥḥ n =k sp nb mnḫ r wn.t sḫr =k nn jw jm =f",
+    "sourceIds": [
+      "P055"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd4RlBIZrz0LVqQ3tI689m88"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P056",
+    "work": "프타호테프의 가르침",
+    "location": "6,5",
+    "topic": "공정",
+    "text": "마아트는 위대하며 그 힘은 오래간다.",
+    "interpretation": "작은 약속을 지킨 날들이 모여 다음에도 믿고 맡길 수 있는 사이가 됩니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L189-L190",
+    "original": "Groß ist die Maat. (Und) beständig ist (ihre) Wirkung.",
+    "hieroglyphs": "𓅨𓂋 𓌳𓐙𓂝𓏏𓏯𓏛 𓎝𓎛𓏛 𓇮𓏏𓏛",
+    "transliteration": "wr mꜣꜥ,t wꜣḥ spd,t",
+    "sourceIds": [
+      "P056",
+      "P057"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd5ItjROYcUmFrn4nOH8Osn8",
+      "tlaIBUBdyuGl5Jh2k9znwmTDfkET5E"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P061",
+    "work": "프타호테프의 가르침",
+    "location": "6,6",
+    "topic": "공정",
+    "text": "불의가 재물을 거머쥐기도 하지만 그릇된 행동이 제 뜻을 이룬 적은 없다.",
+    "interpretation": "그 일을 얻은 경위까지 사람들에게 기쁘게 들려줄 수 있을까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L194-L195",
+    "original": "(Freilich) ist es die Ungerechtigkeit, die (immer wieder) Reichtum (mit Gewalt) ergreift. (Aber) das Fehlverhalten hat noch niemals sein Ziel erreicht (wörtl.: die Bosheit hat in der Vergangenheit nicht ihre Angelegenheit an Land gebracht).",
+    "hieroglyphs": "𓇋𓈖 𓈖𓆓𓇋𓇋𓏏𓅪𓏥 𓎁𓏏𓏏𓀜 𓊢𓂝𓇤𓏛𓏥 𓂜 𓊪𓅯𓄿 𓍑𓄿𓇋𓇋𓏏𓅪𓏥 𓏠𓈖𓇋𓐪𓊛 𓊃𓊪𓊗 𓋴",
+    "transliteration": "jn nḏy,t jtt ꜥḥꜥ n pꜣu̯ ḏꜣy,t mnj sp =s",
+    "sourceIds": [
+      "P061",
+      "P062"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyUmw6D06kwBgZqIFQuOTEU",
+      "tlaIBUBd6RL9aeRWUcKur6DERyaL5g"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P065",
+    "work": "프타호테프의 가르침",
+    "location": "6,7",
+    "topic": "공정",
+    "text": "끝이 오면 오직 마아트만이 남는다.",
+    "interpretation": "승패를 다 잊고도 누가 공평하게 대해 주었는지는 오래 기억하곤 합니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L198",
+    "original": "(Wenn) das Ende da ist, (dann) dauert nur die Maat an.",
+    "hieroglyphs": "𓃹𓈖 𓄖𓅱𓏭 𓌳𓐙𓂝𓏏𓏯𓏛 𓎝𓎛𓏛 𓋴",
+    "transliteration": "wn pḥwj mꜣꜥ,t wꜣḥ =s",
+    "sourceIds": [
+      "P065"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd2in30cVqUWUjX99HTZSWDY"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P077",
+    "work": "프타호테프의 가르침",
+    "location": "6,10",
+    "topic": "마음",
+    "text": "신들이 주는 것은 저절로 오니 만족하며 살기를 마음에 새겨라.",
+    "interpretation": "먼 소식을 기다리는 동안에도 갓 지은 밥은 따뜻할 때 드세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L210",
+    "original": "Gedenke (daher), zu leben in Zufriedenheit, (indem/wobei) das, was sie (d.h. die Götter) geben, von selbst kommt.",
+    "hieroglyphs": null,
+    "transliteration": "kꜣi̯ ꜥnḫ m-ẖnw hr,t jyi̯.y ḏḏ.t =sn ḏs jr.j",
+    "sourceIds": [
+      "P077"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd4HEr0pAIEWUjNe06khA5SI"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P093",
+    "work": "프타호테프의 가르침",
+    "location": "7,3",
+    "topic": "말",
+    "text": "한 고관이 다른 고관에게 보내는 사자라면 더없이 정확하라. 그가 말한 그대로 전하라.",
+    "interpretation": "두 사람 사이에서 말을 옮길 때 내 짐작이 섞인 부분을 먼저 덜어 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L226-L227",
+    "original": "Wenn du ein Vertrauensmann bist (wörtl.: ein Mann von (freiem) Eintreten), den ein Großer zu einem (anderen) Großen schickt, (dann) sei überaus präzise, (wenn) er dich schickt. Verrichte für ihn die Botschaft, wie er (sie) sagt/gesagt hat!",
+    "hieroglyphs": null,
+    "transliteration": "jr wnn =k m z n ꜥq hꜣb.w wr n wr mtj ḥr-qd hꜣb =f tw jri̯ n =f wpw,t mj ḏd =f",
+    "sourceIds": [
+      "P093",
+      "P094"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdwFB1Gl0e0uPn1Vj2wzefF0",
+      "tlaIBUBd82JQYZfBEm6hjUHQy2c6f4"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P099",
+    "work": "프타호테프의 가르침",
+    "location": "7,4",
+    "topic": "말",
+    "text": "지위가 높든 낮든 어느 누구도 헐뜯지 마라.",
+    "interpretation": "당사자가 문을 열고 들어와도 그대로 마칠 수 있는 이야기인가요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L232",
+    "original": "Rede nicht (schlecht) über irgendeinen Menschen, (weder) einen Großen (noch) einen Kleinen!",
+    "hieroglyphs": null,
+    "transliteration": "m mdwy.w rmt.pl nb.t wr ktt",
+    "sourceIds": [
+      "P099"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxSdwpzWcUFUhyTTkss18VE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P101",
+    "work": "프타호테프의 가르침",
+    "location": "7,5",
+    "topic": "겸손",
+    "text": "밭을 갈아 곡식이 자라고 신이 네 손에 풍요를 안겨 주어도 이웃 앞에서 자랑을 늘어놓지 마라.",
+    "interpretation": "수확을 자랑하고 싶다면 함께 땀 흘린 사람의 이름부터 꺼내 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L234",
+    "original": "Wenn du pflügst und es Wachstum im Feld gibt, (indem/weil) Gott es reichlich in deine Hand gibt, (dann) nimm deinen Mund nicht (zu) voll (wörtl.: sei nicht gesättigt, was deinen Mund angeht) im Beisein deiner Umgebung.",
+    "hieroglyphs": null,
+    "transliteration": "jr skꜣ =k drd m sḫ,t ḏi̯ st nṯr wr m-ꜥ =k m sꜣi̯ rʾ =k r-gs hꜣw =k",
+    "sourceIds": [
+      "P101"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd6AviBwSfERNiY50tzZcUQo"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P104",
+    "work": "프타호테프의 가르침",
+    "location": "7,6",
+    "topic": "관계",
+    "text": "아이가 없는 사람 앞에서 거만하게 굴지 마라. 자식 없음을 헐뜯지도, 자식 있음을 뽐내지도 마라.",
+    "interpretation": "오랜만에 만난 사람에게는 요즘 무엇을 좋아하는지 먼저 물어도 좋겠어요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L237-L239",
+    "original": "Sei nicht überheblich gegenüber dem, der keine Kinder hat! Verleumde nicht (die Kinderlosigkeit)! (Und) prahle nicht deswegen (, daß du Kinder hast)!",
+    "hieroglyphs": "𓅓 𓏏𓍯𓄿𓀁 𓈖 𓂜𓏏𓅱𓅪 𓄟𓋴𓅱𓁓𓀀𓁐𓏥 𓆑 𓅓 𓎛𓅨𓂋𓅱𓀁 𓅓 𓂝𓃀𓂝𓀁 𓇋𓅓",
+    "transliteration": "m twꜣ n jw,tw ms.w.pl =f m ḥwrw m ꜥbꜥ jm",
+    "sourceIds": [
+      "P104",
+      "P105",
+      "P106"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd75kKMRmwUzlnZSWOo59vA4",
+      "tlaIBUBd5NcBpl280eruDUWEUn8NKI",
+      "tlaIBUBd72FwymSS0S1tg8jDeLY0aU"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P112",
+    "work": "프타호테프의 가르침",
+    "location": "7,7–7,8",
+    "topic": "관계",
+    "text": "예전에 그에 대해 알게 된 일을 빌미로 그에게 거만하게 굴지 마라.",
+    "interpretation": "오래 알고 지낸 사이라면, 그동안 그 사람이 달라질 시간도 그만큼 길었겠지요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L245",
+    "original": "Du sollst dich (aber) ihm gegenüber nicht überheblich verhalten, wegen dessen, was du über ihn von früher erfahren hast.",
+    "hieroglyphs": "𓏶𓅓𓂜 𓎢 𓉻𓂝𓄿𓏛 𓄣𓏤 𓎢 𓂋 𓆑 𓁷𓏤 𓂋𓐍𓏏𓏛𓈖 𓎢 𓇋𓅓 𓆑 𓏃𓈖𓏏𓅱𓏛",
+    "transliteration": "jmi̯ =k ꜥꜣi̯ jb =k r =f ḥr rḫ.t.n =k jm =f ḫntw",
+    "sourceIds": [
+      "P112"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd2VsCS4H40DwlQneo8rZuM4"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P119",
+    "work": "프타호테프의 가르침",
+    "location": "7,9",
+    "topic": "선택",
+    "text": "살아 있는 동안 네 마음을 따르라.",
+    "interpretation": "어느 쪽을 골라도 아무도 실망하지 않는다면 무엇을 택하겠어요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L252",
+    "original": "Folge deinem Herzen, solange du lebst!",
+    "hieroglyphs": "𓌞𓋴𓂻 𓄣𓏤 𓎢 𓏏𓂋𓆵𓇳 𓈖 𓃹𓈖𓈖 𓎢",
+    "transliteration": "šms jb =k tr n wnn =k",
+    "sourceIds": [
+      "P119"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd6igBJsadkxZlLrS8IvGzik"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P121",
+    "work": "프타호테프의 가르침",
+    "location": "7,9",
+    "topic": "쉼",
+    "text": "네 마음을 따르는 시간을 줄이지 마라.",
+    "interpretation": "바빠질 때마다 왜 좋아하는 일부터 달력에서 지워야 할까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L254",
+    "original": "Verringere nicht die Zeit des Folgens des Herzens!",
+    "hieroglyphs": "𓅓 𓐍𓃀𓏴 𓏏𓂋𓆵𓇳 𓈖 𓌞𓋴𓂻 𓄣𓏤",
+    "transliteration": "m ḫbi̯ tr n šms jb",
+    "sourceIds": [
+      "P121"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd3kXWTlarEMIhK1JWQk9ePg"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P138",
+    "work": "프타호테프의 가르침",
+    "location": "8,3",
+    "topic": "관계",
+    "text": "거절을 당하면 더 나아가지 마라.",
+    "interpretation": "문을 두드린 용기만큼 물러서는 용기도 귀합니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L271",
+    "original": "Gehe nicht weiter, (wenn/oder) es passiert, daß du zurückgewiesen wirst!",
+    "hieroglyphs": null,
+    "transliteration": "m swꜣ ḫpr šnꜥ.tw =k",
+    "sourceIds": [
+      "P138"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd44nn1mMPUVclJDV7GHm40A"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P145",
+    "work": "프타호테프의 가르침",
+    "location": "8,6–8,7",
+    "topic": "책임",
+    "text": "제 격정에 흔들리지 않는 심복은 스스로 지휘하는 자리에 오른다.",
+    "interpretation": "화가 난 채로 내린 지시를 누군가는 밤새 수행해야 할지도 모릅니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L278",
+    "original": "Ein Vertrauensmann, der sich nicht von seiner Leidenschaft beeinflussen läßt (wörtl.: der das Reden in seinem Bauch nicht umschlingt; oder: der das Reden nicht hin und her dreht), wird selbst zum Befehlshaber.",
+    "hieroglyphs": "𓄖𓏛𓄣𓏤𓀀 𓂜𓏏𓅱𓅪 𓊪𓄡𓂋𓄲𓂻 𓆑 𓆓𓂧 𓅓 𓄡𓏏𓏤 𓆑 𓆣𓂋 𓆑 𓅓 𓋭𓊃𓅱𓀀 𓆓𓊃 𓆑",
+    "transliteration": "kfꜣ-jb jw,tw pẖr =f ḏd m ẖ,t =f ḫpr =f m ṯsw ḏs =f",
+    "sourceIds": [
+      "P145"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdytzIdjWWUHkll2xbazhCtI"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P156",
+    "work": "프타호테프의 가르침",
+    "location": "8,11",
+    "topic": "책임",
+    "text": "네가 맡은 일을 소홀함 없이 보고하라.",
+    "interpretation": "잘된 일과 막힌 일을 한 줄씩 적어 보세요. 도움을 청할 곳도 보일 겁니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L289",
+    "original": "Berichte über deine Aufgabe, ohne nachlässig zu sein!",
+    "hieroglyphs": "𓋴𓏇𓇋𓀁 𓋴𓌮𓅓𓏛𓏥 𓎢 𓂜𓈖 𓂝𓅓𓀁𓄣𓏤",
+    "transliteration": "smj sšm =k nn ꜥm-jb",
+    "sourceIds": [
+      "P156"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd2nOWmIm80APgSR2sWLlM5E"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P162",
+    "work": "프타호테프의 가르침",
+    "location": "8,14–9,2",
+    "topic": "책임",
+    "text": "멀리 내다보고 일을 명하는 지도자라면 훌륭한 것을 이루어라. 그 뒤에 올 날들도 헤아려라.",
+    "interpretation": "새 일을 시작하기 전에, 다음 달에 누가 이 일을 돌보게 될지 생각해 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L295-L296",
+    "original": "Wenn du eine Führungskraft bist, mit weitreichenden Plänen bei dem, was du angeordnet hast, (dann) erschaffe du etwas Erhabenes! Bedenke diesbezüglich die Tage, die danach kommen!",
+    "hieroglyphs": "𓇋𓂋 𓃹𓈖𓈖 𓎢 𓅓 𓋴𓌮𓅓𓇋𓇋𓀀 𓅱𓋴𓏏𓈖𓂻 𓊃𓐍𓂋𓅱𓏛𓏥 𓅓 𓎗𓅱𓏏𓏛𓈖 𓎢 𓁹 𓂋 𓎢 𓐍𓏏𓏛𓏥 𓏏𓈖𓏌𓏲𓌙𓅯𓀁 𓋴𓆼𓄿𓀁 𓈖 𓆑 𓉔𓂋𓅱𓇳𓏥 𓇍𓇋𓂻 𓁷𓏤𓐟𓏤",
+    "transliteration": "jr wnn =k m sšm,y wstn sḫr.w m wḏ.t.n =k jri̯ r =k ḫ,t tnw sḫꜣ n =f hrw.pl jyi̯ ḥr-sꜣ",
+    "sourceIds": [
+      "P162",
+      "P163"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd9qQFCRXVEVZuy9Uo1hDgKc",
+      "tlaIBUBd5pNELzGgk5KmNjpL4qzsUU"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P166",
+    "work": "프타호테프의 가르침",
+    "location": "9,3–9,5",
+    "topic": "경청",
+    "text": "지도자라면 청원인의 말을 다정히 들어라. 준비해 온 말을 다 털어놓기 전에는 돌려보내지 마라.",
+    "interpretation": "어렵게 꺼낸 이야기일수록 맨 끝에 가장 중요한 말이 기다립니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L299-L300",
+    "original": "Wenn du eine Führungskraft bist, (dann) sei freundlich, (wenn) du die Worte des Bittstellers hörst. Weise ihn nicht ab, bis er sich das von der Seele geredet hat (wörtl.: bis sein Bauch ausgekehrt sein wird von dem), was er sich überlegt hatte, dir zu sagen.",
+    "hieroglyphs": null,
+    "transliteration": "jr wnn =k m sšm,y hru̯ sḏm =k mdw spr,w m gnf =f sw r sk.t ẖ,t =f m kꜣi̯.t.n =f ḏd n =k st",
+    "sourceIds": [
+      "P166",
+      "P167"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd0LsZxitpUKGg6qCf77RWIQ",
+      "tlaIBUBd4SfY5ri3kAxpgUKWRWQGuY"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P168",
+    "work": "프타호테프의 가르침",
+    "location": "9,5",
+    "topic": "경청",
+    "text": "근심에 짓눌린 이는 찾아온 용건이 이루어지는 것보다 가슴을 털어놓기를 더 좋아한다.",
+    "interpretation": "오늘은 함께 답을 찾을까요, 아니면 조금 더 들어 드릴까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L301",
+    "original": "Wer von Kummer erdrückt wird, liebt es mehr, sein Herz auszuschütten (wörtl.: zu waschen), als die Durchführung dessen, weshalb er gekommen ist.",
+    "hieroglyphs": null,
+    "transliteration": "mri̯ ẖr,j-jw jꜥi̯.t jb =f r jri̯.t jy.t.n =f ḥr =s",
+    "sourceIds": [
+      "P168"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd0PgXquek0Qwh573yIvI7Jw"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P170",
+    "work": "프타호테프의 가르침",
+    "location": "9,6–9,7",
+    "topic": "경청",
+    "text": "청원인이 부탁한 일이 하나도 이루어지지 않더라도 제대로 귀 기울이는 일은 마음을 기쁘게 한다.",
+    "interpretation": "도와줄 방법이 떠오르지 않는 날에도 한 사람의 말을 끝까지 들어 줄 수 있어요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L303",
+    "original": "(Auch wenn) nichts von dem, weshalb er (der Bittsteller) gebeten hat, etwas ist, was realisiert werden wird, (dann) ist ein richtiges Zuhören (immerhin) eine Herzenserfreuung.",
+    "hieroglyphs": null,
+    "transliteration": "nn spr.t.n =f nb.t ḥr =s m ḫpr.tj =sn snꜥꜥ jb pw sḏm nfr",
+    "sourceIds": [
+      "P170"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWLDmvehrkpitUUljSaUQL0"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P180",
+    "work": "프타호테프의 가르침",
+    "location": "10,1",
+    "topic": "욕심",
+    "text": "탐욕이 덮쳐 오는 순간을 경계하라.",
+    "interpretation": "갖고 싶던 걸 손에 넣고 나서야 눈에 들어온 다음 물건은 내일 다시 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L313",
+    "original": "Hab acht vor einem (An)fall von Habgier!",
+    "hieroglyphs": null,
+    "transliteration": "ꜥḥꜣ tw ḥr sp n ꜥwn-jb",
+    "sourceIds": [
+      "P180"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWoWF5RGHUDlupC3YEKwqHg"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P189",
+    "work": "프타호테프의 가르침",
+    "location": "10,5–10,6",
+    "topic": "공정",
+    "text": "나눌 때 욕심내지 마라. 네 몫을 넘어서는 것을 탐내지 마라.",
+    "interpretation": "누가 어느 몫을 가질지 모르는 상태에서도 같은 크기로 나누겠어요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L322-L323",
+    "original": "Sei nicht habgierig bei der Verteilung! Sei nicht gierig, außer nach deinem Anteil!",
+    "hieroglyphs": "𓅓 𓂝𓃹𓈖𓀜 𓄣𓏤 𓎢 𓁷𓏤 𓊪𓊃𓈙𓏏𓏴𓏛𓏥 𓅓 𓎛𓆰𓈖𓏏𓀜 𓂜𓇋𓋴 𓂋 𓌨𓂋𓏏𓏛𓏥 𓎢",
+    "transliteration": "m ꜥwn jb =k ḥr psš,t m ḥnt n-js r ẖr,t =k",
+    "sourceIds": [
+      "P189",
+      "P190"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWiSsUlqFkw5kQW8j7O1oYs",
+      "tlaIBUBd8KdhwwCFURunWczEzZDWks"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P191",
+    "work": "프타호테프의 가르침",
+    "location": "10,6",
+    "topic": "욕심",
+    "text": "친족에게 욕심을 부리지 마라.",
+    "interpretation": "가까운 사이일수록 돈 이야기를 꺼낼 때 서로의 몫을 분명히 해 두세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L324",
+    "original": "Sei nicht habgierig gegenüber deiner Verwandtschaft!",
+    "hieroglyphs": "𓅓 𓂝𓃹𓈖𓀜 𓄣𓏤 𓎢 𓂋 𓉔𓄿𓏲𓀀𓁐𓏥 𓎢",
+    "transliteration": "m ꜥwn jb =k r hꜣw =k",
+    "sourceIds": [
+      "P191"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWwbKoyrqUd6rnbapJoWunw"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P200",
+    "work": "프타호테프의 가르침",
+    "location": "10,10",
+    "topic": "관계",
+    "text": "네가 살아 있는 동안 아내의 마음을 기쁘게 하라.",
+    "interpretation": "함께한 시간이 길어도 요즘 어떤 날이 가장 즐거웠는지 새로 물어볼 수 있어요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L333",
+    "original": "Erfreue ihr Herz, solange du lebst!",
+    "hieroglyphs": null,
+    "transliteration": "sꜣwi̯ jb =s tr n wnn.t =k",
+    "sourceIds": [
+      "P200"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd79Q5Dx0dkZjonwXw8AZZpo"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P210",
+    "work": "프타호테프의 가르침",
+    "location": "11,1",
+    "topic": "나눔",
+    "text": "네게 돌아온 것으로 네가 신뢰하는 이들을 흡족하게 해 주어라.",
+    "interpretation": "좋은 소식을 가장 먼저 전하고 싶은 사람과 그 결실도 나눠 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L343",
+    "original": "Stelle deine Vertrauensleute zufrieden mit dem, was dir zuteil geworden ist!",
+    "hieroglyphs": "𓋴𓊵𓏏𓊪𓏛 𓅧𓈎𓀀𓁐𓏥 𓎢 𓅓 𓆣𓂋𓏏𓏛𓏥 𓈖 𓎢",
+    "transliteration": "sḥtp ꜥq =k m ḫpr.t n =k",
+    "sourceIds": [
+      "P210"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd6sFE9KGRU59nd6o5gMpAvA"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P221",
+    "work": "프타호테프의 가르침",
+    "location": "11,6",
+    "topic": "말",
+    "text": "직접 본 일만 옮겨라. 판단할 수 없다면 놓아두어라. 그 일에 관해 한마디도 하지 마라.",
+    "interpretation": "사실인지 가늠할 수 없는 이야기는 내 대화창에서 여행을 끝내게 해 주세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L354-L357",
+    "original": "Wiederhole (nur) eine beobachtete Sache! Man kann es nicht beurteilen (wörtl.: hören, richten)? (Dann) weg damit (wörtl.: auf dem Boden)! Rede überhaupt nicht (darüber)!",
+    "hieroglyphs": "𓄙𓅓𓀁 𓌃𓂧𓏏𓀁 𓌳𓁹𓄿 𓂜 𓄔𓅓𓈖 𓋴𓏏 𓂋 𓇾𓈇𓏤 𓅓 𓆓𓂧 𓂋𓋴𓋴𓏏𓈐",
+    "transliteration": "wḥm md,t mꜣ n sḏm.n st r tꜣ m ḏd rsst",
+    "sourceIds": [
+      "P221",
+      "P222",
+      "P223",
+      "P224"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxLtTl8K90vygv8bzqrRV1Y",
+      "tlaIBUBdxASEb9mUEvsiR1tpvFXumA",
+      "tlaIBUBd5sG1uRUo04bnv0mH1BLSvI",
+      "tlaIBUBd8lVOmyG1UGwgwW91Uj0Nac"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P233",
+    "work": "프타호테프의 가르침",
+    "location": "11,10",
+    "topic": "말",
+    "text": "말을 하려거든 네게 해결책이 있는지 확실히 하라.",
+    "interpretation": "조언을 건네기 전에 내가 직접 그 방법을 써 본 적이 있는지 돌아보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L366",
+    "original": "(Wenn) du reden wirst, (dann) sei dir sicher, daß du die Lösung hast.",
+    "hieroglyphs": null,
+    "transliteration": "mdwy =k rḫ n =k wḥꜥ =k",
+    "sourceIds": [
+      "P233"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd391Ka9ltUuLnbINI1K2egk"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P235",
+    "work": "프타호테프의 가르침",
+    "location": "11,11",
+    "topic": "말",
+    "text": "말하기는 어느 일보다도 어렵다. 말을 이해한 사람만이 그것을 부릴 수 있다.",
+    "interpretation": "하기 힘든 말이라면 한 번쯤 종이에 썼다가 읽어 보고 건네도 됩니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L368-L369",
+    "original": "(Denn) Reden ist schwieriger als irgendeine andere Arbeit. Es ist (nur) derjenige, der sie verstanden (wörtl.: gelöst) hat, der sie sich dienstbar machen kann.",
+    "hieroglyphs": null,
+    "transliteration": "qsn md,t r kꜣ,t nb.t jn wḥꜥ sj ḏḏ sj r-ḫt",
+    "sourceIds": [
+      "P235",
+      "P236"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdwYKV5l7YkZJmczLB1veQhc",
+      "tlaIBUBd5QnmrSxY0BMrimOzIsaLws"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P237",
+    "work": "프타호테프의 가르침",
+    "location": "11,12",
+    "topic": "책임",
+    "text": "권세가 있는 이라면 전문 지식과 차분한 말씨로 존경을 얻을 수 있다.",
+    "interpretation": "목소리를 낮추고 결정의 이유를 한 줄 더 들려주세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L370",
+    "original": "Wenn du mächtig bist, dann kannst du den Respekt vor dir verbreiten, und zwar durch Fachkenntnis und durch eine ruhige Art, zu reden.",
+    "hieroglyphs": "𓇋𓂋 𓄊𓋴𓂋𓂝 𓎢 𓂝𓂝 𓎢 𓅾𓀁 𓎢 𓅓 𓂋𓐍𓏛 𓅓 𓉔𓂋𓏏𓏛 𓆓𓂧",
+    "transliteration": "jr wsr =k ḏḏ =k snḏ =k m rḫ m hru̯.t ḏd",
+    "sourceIds": [
+      "P237"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxYWaOCip0Dvl5usHyWHNnE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P240",
+    "work": "프타호테프의 가르침",
+    "location": "12,1",
+    "topic": "겸손",
+    "text": "굴욕을 당하지 않도록 오만하게 굴지 마라.",
+    "interpretation": "모르는 대목에서 솔직히 고개를 갸웃하는 편이 다음 질문을 편하게 만듭니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L373",
+    "original": "Sei nicht hochmütig, damit du nicht gedemütigt wirst (wörtl.: sei nicht hoch, was dein Herz betrifft, damit es nicht gedemütigt wird)!",
+    "hieroglyphs": "𓅓 𓈎𓄿𓀠 𓄣𓏤 𓎢 𓍃𓅓 𓆑 𓂧𓎛𓇋𓅪",
+    "transliteration": "m qꜣi̯ jb =k tm =f dḥj",
+    "sourceIds": [
+      "P240"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyQNqu2PfU73q3fmVm4Zp10"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P243",
+    "work": "프타호테프의 가르침",
+    "location": "12,2",
+    "topic": "갈등",
+    "text": "얼굴을 돌려라. 그리고 자신을 다스려라.",
+    "interpretation": "바로 답장을 보내기 전에 창밖의 먼 곳을 한 번 보고 오세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L376-L377",
+    "original": "Wende dein Gesicht ab! (Und) beherrsche dich!",
+    "hieroglyphs": null,
+    "transliteration": "sḥri̯ ḥr =k ḥn tw",
+    "sourceIds": [
+      "P243",
+      "P244"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdwtm0dATn0NOuQvB6oDjvL8",
+      "tlaIBUBdQAhxEyKTki1kWJCcouIspU"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P271",
+    "work": "프타호테프의 가르침",
+    "location": "13,2",
+    "topic": "공정",
+    "text": "재판관으로서 말할 때 한쪽에 치우치지 마라.",
+    "interpretation": "두 사람의 이름을 바꿔 읽어도 내 판단이 같은지 살펴보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L404",
+    "original": "Wirst du (als Richter) reden, (dann) sei nicht parteiisch!",
+    "hieroglyphs": null,
+    "transliteration": "mdwy =k m rḏi̯ ḥr gs",
+    "sourceIds": [
+      "P271"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyHCWG2lv0tAiKJgQ2YHDps"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P287",
+    "work": "프타호테프의 가르침",
+    "location": "13,12–14,1",
+    "topic": "관계",
+    "text": "이웃의 집을 털지 마라. 가까운 이의 재물을 네 것으로 삼지 마라.",
+    "interpretation": "친구의 시간과 수고를 빌릴 때도 먼저 허락을 구하고 있나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L420-L421",
+    "original": "Beraube nicht das Haus der Nachbarn! Bemächtige dich nicht der Güter dessen, der dir nahe steht!",
+    "hieroglyphs": "𓅓 𓅷𓄿𓏲𓇋𓇋𓅱𓀜 𓉐 𓋴𓐟𓎛𓅱𓃅𓀀𓁐𓏥 𓅓 𓂧𓄿𓇋𓂋𓌗𓀜 𓐍𓏏𓏛𓏥 𓏏𓎢𓈖𓂻 𓇋𓅓 𓎢",
+    "transliteration": "m ṯꜣwy.w pr sꜣḥ.w m dꜣjr ḫ,t tkn jm =k",
+    "sourceIds": [
+      "P287",
+      "P288"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd6iIgOsclUy5q3oKbDOoznw",
+      "tlaIBUBdw2lsFFPy0LWuuQc0cjwtG8"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P297",
+    "work": "프타호테프의 가르침",
+    "location": "14,6–14,8",
+    "topic": "관계",
+    "text": "벗의 됨됨이를 살피려거든 그와 가까운 이에게 묻지 마라. 그의 태도로 괴롭지 않을 때까지 둘이서 그 일을 풀어라.",
+    "interpretation": "누군가에게 친구의 속을 짐작해 달라고 하기 전에 그 친구와 차 한잔 나눠 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L430-L431",
+    "original": "Wenn du den Charakter eines \"Freundes\" (untergeordneten Aufsichtsbeamten oder Vertrauten) untersuchst, dann befrage nicht den, der ihm nahe steht! Regele den Fall mit ihm alleine, bis du nicht mehr unter seinem Wesen leidest.",
+    "hieroglyphs": "𓇋𓂋 𓆓𓂝𓂋𓌙𓂻 𓎢 𓐪𓂧𓏌𓏛 𓈖 𓐍𓈖𓌰𓅓𓋴𓀉𓏛 𓅓 𓍲𓈖𓈖𓀁 𓂋 𓎢 𓏏𓎢𓈖𓂻 𓇋𓅓 𓆑 𓁹 𓊃𓊪𓊗 𓎛𓈖𓂝 𓆑 𓌡𓂝𓅱𓅪 𓂋 𓍃𓅓𓏏 𓎢 𓏠𓈖𓅪 𓐍𓂋𓏏𓏛𓏥 𓆑",
+    "transliteration": "jr ḏꜥr =k qd n ḫnms m šnn r =k tkn jm =f jri̯ sp ḥnꜥ =f wꜥ.w r tm.t =k mn ḫr,t =f",
+    "sourceIds": [
+      "P297",
+      "P298"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd4CcGIr5DkSWvFQaVsaLAH0",
+      "tlaIBUBd0pp6f1ri0lOt6Xnvy1Qn6I"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P304",
+    "work": "프타호테프의 가르침",
+    "location": "14,10–14,11",
+    "topic": "갈등",
+    "text": "공격적이거나 오만하게 대꾸하지 마라.",
+    "interpretation": "서운한 까닭은 남기고, 아프라고 쓴 말만 지워 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L437",
+    "original": "Antworte nicht mit (oder: in/bei) einem Fall von Aggressivität/Arroganz!",
+    "hieroglyphs": "𓅓 𓅱𓈙𓃀𓏴𓀁 𓅓 𓊃𓊪𓊗 𓈖 𓊃𓉔𓄿𓀜",
+    "transliteration": "m wšb m sp n shꜣ",
+    "sourceIds": [
+      "P304"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd5Di3EWQSEgWqC3gh9NOvpE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P305",
+    "work": "프타호테프의 가르침",
+    "location": "14,11",
+    "topic": "갈등",
+    "text": "그에게서 멀어지지 마라. 그렇다고 그를 짓밟지도 마라.",
+    "interpretation": "관계를 이어 가고 싶은 다툼이라면 다음 대화가 시작될 자리를 남겨 두세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L438-L439",
+    "original": "Entferne dich nicht von ihm! Trampele (aber auch) nicht auf ihm herum!",
+    "hieroglyphs": null,
+    "transliteration": "m wjꜣ tw r =f m hb.w sw",
+    "sourceIds": [
+      "P305",
+      "P306"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd8pJmKyhw032uwUH3RjTrkY",
+      "tlaIBUBd0RsMosfnUAmhBcOLrGCWEc"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P309",
+    "work": "프타호테프의 가르침",
+    "location": "14,12",
+    "topic": "나눔",
+    "text": "살아 있는 동안 너그럽게 베풀어라.",
+    "interpretation": "누군가 내게 자리를 내어 주었던 날을 떠올려 보세요. 오늘 내 옆에도 한 자리가 있을까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L442",
+    "original": "Sei freundlich/freigebig, solange du existierst!",
+    "hieroglyphs": "𓌉𓆓𓇳 𓁷𓏤 𓎢 𓏏𓂋𓆵𓇳 𓈖 𓃹𓈖𓈖 𓎢",
+    "transliteration": "ḥḏ ḥr =k tr n wnn =k",
+    "sourceIds": [
+      "P309"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdx16ZwvqVEU0s8f5zaTWyEg"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P315",
+    "work": "프타호테프의 가르침",
+    "location": "15,2",
+    "topic": "책임",
+    "text": "높은 사람이 직책을 내려놓은 뒤에도 사람들이 두고두고 기억하는 것은 그의 친절이다.",
+    "interpretation": "직함이 사라진 뒤에 동료들이 나를 어떤 일화로 소개해 주면 좋겠어요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L448",
+    "original": "Die Liebenswürdigkeit ist, woran man sich von einem Mann (von Rang) erinnert für die Jahre, die nach der Amtsausübung kommen.",
+    "hieroglyphs": null,
+    "transliteration": "sḫꜣ,w pw n z jmꜣ,t n rnp,t.pl jm,jt-ḫt wꜣs",
+    "sourceIds": [
+      "P315"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd673Qe7h102hv8CtYi6WeGA"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P334",
+    "work": "프타호테프의 가르침",
+    "location": "15,9–15,10",
+    "topic": "기억",
+    "text": "말은 거듭 쓰이면 이 땅에서 영원히 사라지지 않는다.",
+    "interpretation": "문득 떠오른 오래된 말이 있다면, 오늘 그 말을 누군가에게 건네 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L467",
+    "original": "Wird jedes Wort (immer wieder) verwendet (wörtl.: angeführt), so kann es in diesem Land in Ewigkeit nicht verlorengehen.",
+    "hieroglyphs": "𓏎𓈖𓈖𓏏𓅱 𓌃𓂧𓏏𓀁 𓎟𓏏 𓂜 𓋴𓎝𓎢𓅪𓈖 𓅓 𓇾𓈇𓏤 𓊪𓈖 𓆓𓏏𓇿",
+    "transliteration": "jnn.tw md,t nb.t n ski̯.n m tꜣ pn ḏ,t",
+    "sourceIds": [
+      "P334"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd5Ash20ZYEVXnhZEO9jqmDA"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P338",
+    "work": "프타호테프의 가르침",
+    "location": "15,11",
+    "topic": "기억",
+    "text": "뒷세대에 말을 건네는 일은 아름답다. 그들이 그 말을 들을 것이기 때문이다.",
+    "interpretation": "언젠가 나와 같은 자리에 설 사람을 위해 처음 막혔던 곳에 짧은 메모를 남겨 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L471-L472",
+    "original": "Schön ist es, zu der Nachwelt zu reden. (Denn) sie (d.h. die Nachwelt) ist es, die es hören wird.",
+    "hieroglyphs": "𓄤𓆑𓂋 𓆓𓂧 𓈖 𓅓𓆱𓐍𓏏𓂻 𓈖𓏏𓆑 𓄔𓅓 𓆑 𓋴𓏏",
+    "transliteration": "nfr ḏd n m-ḫt ntf sḏm =f st",
+    "sourceIds": [
+      "P338",
+      "P339"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd5kcuXfQWEoPmVN0bf0I06Q",
+      "tlaIBUBdWFnCL4aZk8DsrZEclhMK7U"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P350",
+    "work": "프타호테프의 가르침",
+    "location": "16,4",
+    "topic": "경청",
+    "text": "듣는 데 뛰어난 사람은 말하는 데도 뛰어나다.",
+    "interpretation": "좋은 대답이 떠오르지 않을 때는 방금 들은 말을 내 말로 다시 들려주세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L483",
+    "original": "Wer vollkommen beim Zuhören ist, ist vollkommen beim Reden.",
+    "hieroglyphs": "𓄤𓆑𓂋 𓄔𓅓 𓄤𓆑𓂋 𓌃𓂧𓏏𓀁",
+    "transliteration": "nfr sḏm nfr md,t",
+    "sourceIds": [
+      "P350"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd9WvHNg3MEfxlIOT1soqMW0"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P358",
+    "work": "프타호테프의 가르침",
+    "location": "16,7–16,8",
+    "topic": "경청",
+    "text": "사람을 귀 기울이는 이로도, 듣지 않는 이로도 만드는 것은 그 사람의 마음이다.",
+    "interpretation": "이미 대답을 정해 놓고 질문을 건넨 건 아닌지 잠깐 돌아보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L491",
+    "original": "Es ist das Herz, das seinen Herrn in einen Zuhörenden/Gehorchenden oder in einen Nichthörenden/Ungehorsamen verwandelt.",
+    "hieroglyphs": "𓇋𓈖 𓄣𓏤 𓋴𓆣𓂋𓏛 𓎟𓀀 𓆑 𓅓 𓄔𓅓 𓅓 𓍃𓅓 𓄔𓅓",
+    "transliteration": "jn jb sḫpr nb =f m sḏm m tm sḏm",
+    "sourceIds": [
+      "P358"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd0G1s7MA3kZihI5iuHQvAzs"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P384",
+    "work": "프타호테프의 가르침",
+    "location": "17,13",
+    "topic": "책임",
+    "text": "모범이 되어라.",
+    "interpretation": "다른 사람에게 권한 일을 오늘 내가 먼저 한 번 해 볼까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L517",
+    "original": "Sei ein Vorbild!",
+    "hieroglyphs": null,
+    "transliteration": "jri̯ bjꜣ",
+    "sourceIds": [
+      "P384"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd6pZVaoWfkMFjY3OgvDHcEA"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P386",
+    "work": "프타호테프의 가르침",
+    "location": "18,1–18,2",
+    "topic": "공정",
+    "text": "네 자녀들이 살아가도록 마아트를 굳건히 세워라.",
+    "interpretation": "다음 사람이 같은 부당함을 겪지 않도록 지금 고칠 수 있는 관행이 하나쯤 있을까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L519",
+    "original": "Festige die Maat, (damit) deine Kinder leben werden!",
+    "hieroglyphs": null,
+    "transliteration": "srwd mꜣꜥ,t ꜥnḫ ms.w.pl =k",
+    "sourceIds": [
+      "P386"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd8m6lxq5ekjykeKFj8oWwqg"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P390",
+    "work": "프타호테프의 가르침",
+    "location": "18,7–18,8",
+    "topic": "말",
+    "text": "이랬다저랬다 말하지 마라. 이 말을 저 말로 바꿔 놓지도 마라.",
+    "interpretation": "생각이 달라졌다면 예전에 한 약속을 기억하는 사람에게 먼저 그 까닭을 들려주세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L523-L524",
+    "original": "Rede nicht bald so, bald so (wörtl.: Nimm nicht (das eine Mal) ein Wort weg und bringe es nicht (ein anderes Mal) wieder zurück)! (Und) setze nicht das eine an die Stelle des anderen!",
+    "hieroglyphs": null,
+    "transliteration": "m jṯi̯ md,t m jni̯ sj m rḏi̯ k.t m s,t k.t",
+    "sourceIds": [
+      "P390",
+      "P391"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd2FoHWjfoENzpUxGauj1khk",
+      "tlaIBUBd1NmPWPrlU2mqSO6eMHe51k"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P397",
+    "work": "프타호테프의 가르침",
+    "location": "18,12",
+    "topic": "말",
+    "text": "네 생각을 감추고 네 입을 다스려라.",
+    "interpretation": "방금 떠오른 생각을 남에게 들려주기 전까지 얼마든지 고쳐 쓸 수 있습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L530-L531",
+    "original": "Verbirg deinen Gedanken (wörtl.: tauch dein Herz unter)! (Und) beherrsche deinen Mund!",
+    "hieroglyphs": "𓉔𓂋𓊪𓈗 𓄣𓏤 𓎢 𓎛𓆰𓈖𓎨𓅪 𓂋𓏤 𓎢",
+    "transliteration": "hrp jb =k ḥn rʾ =k",
+    "sourceIds": [
+      "P397",
+      "P398"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd6FhGLIR8Eg8r88cw4VUFb0",
+      "tlaIBUBd08qNozO50k6i9YHleTD7WI"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "P402",
+    "work": "프타호테프의 가르침",
+    "location": "19,1–19,2",
+    "topic": "말",
+    "text": "훌륭한 말을 할 수 있도록 말하는 동안에도 주의를 기울여라.",
+    "interpretation": "말을 이어 가는 중에도 듣는 이의 표정이 달라지는 순간을 놓치지 마세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L535",
+    "original": "Sei aufmerksam während der Zeit, in der du reden wirst, (damit) du etwas Erhabenes sagen wirst.",
+    "hieroglyphs": "𓎝𓎛𓏛 𓄣𓏤 𓎢 𓏏𓂋𓆵𓇳 𓈖 𓌃𓂧𓅱𓇋𓇋𓀁 𓎢 𓆓𓂧 𓎢 𓐍𓏏𓏛𓏥 𓏏𓈖𓏌𓏲𓌙𓅯𓀁",
+    "transliteration": "wꜣḥ jb =k tr n mdwy =k ḏd =k ḫ,t tni̯.w",
+    "sourceIds": [
+      "P402"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd5pPYdbWOE4vqV9FsX64Bhw"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A014",
+    "work": "아메네모페의 가르침",
+    "location": "4.4–4.5",
+    "topic": "공정",
+    "text": "곤궁한 사람의 것을 빼앗거나 약한 이에게 폭력을 쓰는 일을 경계하라.",
+    "interpretation": "내가 손쉽게 얻는 편의의 대가를 거절하기 어려운 누군가가 치르고 있진 않나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L184-L185",
+    "original": "Hüte dich davor, einen, dem es Elend geht, zu berauben\n(oder) einem Schwachen/Krüppel (wörtl.: einem mit gebrochenem Arm) Gewalt anzutun!",
+    "hieroglyphs": null,
+    "transliteration": "zꜣw tw r ḥwrꜥ jꜣd r nꜥš.jwḤr r zꜣw-ꜥ",
+    "sourceIds": [
+      "A014"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd7vIbNyZK0TusxwI2bi8k88"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A015",
+    "work": "아메네모페의 가르침",
+    "location": "4.6–4.7",
+    "topic": "경청",
+    "text": "노인에게 손을 들어 해치지 말고 어른의 말도 가로채지 마라.",
+    "interpretation": "한참 걸려 떠올린 단어를 그분의 목소리로 끝까지 들어 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L186-L187",
+    "original": "Strecke deine Hand nicht aus, um einem Greis zu nahe zu treten,\nund nimm einem Großen/Alten nicht das Wort!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ jꜣwi̯ ḏr,t =k r tkn jꜣw mtw =k ṯꜣi̯ rʾ n ꜥꜣ",
+    "sourceIds": [
+      "A015"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxuSrQnWxUuOo5V49mA4N2k"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A028",
+    "work": "아메네모페의 가르침",
+    "location": "5.1–5.2",
+    "topic": "갈등",
+    "text": "노를 저어 악한 자도 건너게 하자. 우리는 그가 했던 대로 하지는 말자.",
+    "interpretation": "상처를 준 사람이 내가 어떤 사람으로 행동할지까지 정하게 둘 필요는 없습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L202-L203",
+    "original": "Betätigt das Ruder, damit wir den Bösen übersetzen,\nwobei wir nicht nach seiner Art vorgehen werden (d.h. ohne daß wir wie er vorgehen werden).",
+    "hieroglyphs": null,
+    "transliteration": "j:jri̯ ḥm,w ḏꜣi̯.y =nn pꜣ bjn jw bn jri̯.y =nn m-mj-qd.ṱ =f",
+    "sourceIds": [
+      "A028"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxdgQxpTkUZypVyXVOoW70Y"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A033",
+    "work": "아메네모페의 가르침",
+    "location": "5.7–5.8",
+    "topic": "말",
+    "text": "입을 열기 전 잠시 멈추는 일도 신이 보기에 좋은 행실이다.",
+    "interpretation": "약속을 하기 전에 한숨 돌릴 틈을 두세요. 그 사이에 내가 지킬 수 있는 범위가 보입니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L209-L210",
+    "original": "Eine andere/weitere gute Tat in der Auffassung Gottes:\n(einen Augenblick) innezuhalten, bevor man spricht.",
+    "hieroglyphs": null,
+    "transliteration": "ky sp nfr m jb n pꜣ nṯr wsfꜣ r-ḥꜣ,t mdwi̯",
+    "sourceIds": [
+      "A033"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxzoaGFgAUTEheTfKstXwW8"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A035",
+    "work": "아메네모페의 가르침",
+    "location": "5.10–5.11",
+    "topic": "갈등",
+    "text": "입이 거친 자와 다툼을 일으키지 말고 말로 그를 찌르지도 마라.",
+    "interpretation": "묵은 상처를 정확히 찌를 말이 떠올랐을 때, 그 말을 삼키는 것도 다정함입니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L212-L213",
+    "original": "Zettele keinen Zank mit dem Heißmaul an\nund stichele ihn nicht mit Worten!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ nḥb ṯtṯt j~rʾ~mꜥ pꜣ tꜣ-rʾ mtw =k dbdb =f n mdw,t.pl",
+    "sourceIds": [
+      "A035"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd1grk7muQ0kNobj67HDMdXU"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A038",
+    "work": "아메네모페의 가르침",
+    "location": "5.13",
+    "topic": "갈등",
+    "text": "하룻밤 자고 나서 말하라.",
+    "interpretation": "밤에 쓴 편지는 아침의 나에게 먼저 읽혀 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L216",
+    "original": "schlafe eine Nacht darüber, bevor du sprichst!",
+    "hieroglyphs": null,
+    "transliteration": "sḏr r-ḥꜣ,t mdwi̯",
+    "sourceIds": [
+      "A038"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd2RAxJagbkako4lYd0WxDc8"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A039",
+    "work": "아메네모페의 가르침",
+    "location": "5.14–5.15",
+    "topic": "갈등",
+    "text": "폭풍은 짚에 붙은 불처럼 일어날 수 있다. 성급한 자가 열을 올릴 때도 이와 같다.",
+    "interpretation": "순식간에 번진 화에 오래 묵은 일까지 장작으로 보태고 있진 않나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L217-L218",
+    "original": "Der Sturm, er kann wie ein Feuer im Stroh aufkommen:\n(so) ist der Hitzkopf in seiner Stunde.",
+    "hieroglyphs": null,
+    "transliteration": "ḏꜥ pri̯ =f mj ḫ,t m rwy pꜣ šmm m wnw,t.ṱ =f",
+    "sourceIds": [
+      "A039"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd6odqOL1B0idvdvx1f0iVA4"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A040",
+    "work": "아메네모페의 가르침",
+    "location": "5.16",
+    "topic": "갈등",
+    "text": "성난 자에게서 물러나 그를 홀로 두어라.",
+    "interpretation": "대화가 자꾸 뜨거워진다면 다시 만날 시간을 정하고 서로 다른 길로 한 바퀴 걸어 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L219-L220",
+    "original": "Zieh dich vor ihm zurück; überlaß ihn sich selbst!",
+    "hieroglyphs": null,
+    "transliteration": "twꜣhꜣ tw =k r-ḥꜣ,t =f ḫꜣꜥ sw n-ḥr =f",
+    "sourceIds": [
+      "A040",
+      "A041"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWV6L2HsUEBKmCfsaQr0Tv0",
+      "tlaIBUBdxMU2Tnqi0lWv8abT81HeWs"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A050",
+    "work": "아메네모페의 가르침",
+    "location": "6.7–6.11",
+    "topic": "겸손",
+    "text": "참으로 겸손한 이는 한발 물러나 있다. 그는 과수원에서 자라는 나무와 같아 푸르게 자라고 두 배의 결실을 맺으며 주인의 눈에 든다. 열매는 달고 그늘은 기분 좋다.",
+    "interpretation": "어떤 사람의 곁에 가면 애써 말을 채우지 않아도 마음이 놓입니다. 오늘은 그 사람 생각이 나네요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L231-L236",
+    "original": "Der wahrhaft Bescheidener, er hält sich abseits; er ist wie ein Baum, der im (lichtdurchfluteten) Obstgarten (?) wächst. Er grünt (d.h. gedeiht), so daß er seinen Ernteertrag verdoppelt; er ist im Blickfeld seines Herrn. Seine Früchte sind süß, sein Schatten ist angenehm.",
+    "hieroglyphs": null,
+    "transliteration": "gr mꜣꜥ ḏi̯ =f sw m rwjꜣ sw mj šꜣ,t.pl rd m tjḥn,t sw ḥr ꜣḫꜣḫ qb =f šm,w =f sw n-ḫfd-ḥr-n nb =f dgꜣ =f bjnr ḫꜣyb,t =f nḏm",
+    "sourceIds": [
+      "A050",
+      "A051",
+      "A052",
+      "A053",
+      "A054",
+      "A055"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWNsnAxUf0XvtcyZauiAxYQ",
+      "tlaIBUBd3gxv3kPm0e3mOWsfk5ChDM",
+      "tlaIBUBd8UFHWI4dkdQnEf30Pjq194",
+      "tlaIBUBd7pIzyQnrUEckc2oP889Qa8",
+      "tlaIBUBd83c3M27Bk2iiYEcJJgN8Ak",
+      "tlaIBUBdwVpNWvUEkmrjz3WpLgEHRE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A059",
+    "work": "아메네모페의 가르침",
+    "location": "6.15",
+    "topic": "욕심",
+    "text": "풍족함을 만나려거든 끝없이 탐내지 마라.",
+    "interpretation": "이미 충분해진 것을 알아볼 수 있도록, 시작할 때 바랐던 양을 적어 두세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L240",
+    "original": "Sei nicht unersättlich/gierig, damit du den Überfluß finden wirst!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ ꜣꜥfj gmi̯ =k pꜣ ḥꜣww",
+    "sourceIds": [
+      "A059"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd84DD7uk8kOqq0LHbxewf4c"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A060",
+    "work": "아메네모페의 가르침",
+    "location": "6.16–6.17",
+    "topic": "공정",
+    "text": "다른 이에게 이익을 주려고 신을 섬기는 이를 밀어내지 마라.",
+    "interpretation": "내가 아끼는 사람을 한 칸 앞세우면 줄 뒤의 누군가는 한 칸 더 기다립니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L241-L242",
+    "original": "Schiebe keinen Diener des Gottes beiseite,\num einem anderen einen Vorteil zu verschaffen!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ rmn bꜣkj n nṯr r jri̯ ꜣḫ,t n ky",
+    "sourceIds": [
+      "A060"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyshJljDCUvCoHTZp1LAWGE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A061",
+    "work": "아메네모페의 가르침",
+    "location": "6.18",
+    "topic": "선택",
+    "text": "오늘이 내일과 같다고 말하지 마라.",
+    "interpretation": "오늘밖에 만날 수 없는 얼굴과 오늘만 건넬 수 있는 말이 있을까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L243",
+    "original": "Sage nicht: \"Heute ist wie Morgen\"!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ ḏd pꜣ-hrw n-mj dwꜣ,w",
+    "sourceIds": [
+      "A061"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdw0LJ0IQd0Ixj89ZlH8uaac"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A073",
+    "work": "아메네모페의 가르침",
+    "location": "7.9–7.10",
+    "topic": "관계",
+    "text": "삶을 좋게 여기고 이 땅에서 몸을 온전히 지키려거든 겸손한 이 곁에 머물러라.",
+    "interpretation": "만나고 돌아오는 길에 걸음이 편안해지는 친구에게 먼저 안부를 보내 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L256-L257",
+    "original": "Halte dich an den Bescheidenen, damit du das Leben (für gut) befindest,\nund damit dein Körper auf Erden wohlbehalten bleibt.",
+    "hieroglyphs": null,
+    "transliteration": "j:mḥ tw n gr gmi̯ =k pꜣ ꜥnḫ wḏꜣ ḥꜥ,t =k ḥr-tp tꜣ",
+    "sourceIds": [
+      "A073"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyuWIql7RUsUsq1PYM59tJk"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A075",
+    "work": "아메네모페의 가르침",
+    "location": "7.12–7.13",
+    "topic": "공정",
+    "text": "경작지의 경계석을 옮기지 말고 측량 줄을 매는 자리도 흐트러뜨리지 마라.",
+    "interpretation": "결과가 나온 뒤에야 평가 기준을 바꾸고 싶어진 까닭은 무엇일까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L259-L260",
+    "original": "Verschiebe keine (Grenz)stele auf den Grenzen des Fruchtlandes,\nund bringe den Standort der Messschnur nicht durcheinander (oder: reiße den Anbringungsort nicht heraus)!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ rmni̯ wḏ.y ḥr tšjw.pl n ꜣḫ,t mtw =k tfjw hꜣ~wꜣ n nwḥ",
+    "sourceIds": [
+      "A075"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd08yAnTc3E6fgtl8DQVKykc"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A076",
+    "work": "아메네모페의 가르침",
+    "location": "7.14–7.15",
+    "topic": "욕심",
+    "text": "밭 한 자락도 탐내지 말며 남편을 잃은 여인의 밭 경계를 침범하지 마라.",
+    "interpretation": "한쪽에겐 대수롭지 않은 한 뼘이 다른 쪽의 한 끼를 책임지기도 합니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L261-L262",
+    "original": "Sei nicht begierig nach einer (einzigen) Elle von einem Acker,\nund vergreife dich nicht an die (Acker)grenzen einer Witwe!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ snk,tj r mḥ 1 n ꜣḥ,t mtw =k hꜣd tšjw.pl n ḫꜣrj,t",
+    "sourceIds": [
+      "A076"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd8QH5g443k3oqKR4nDI1Q94"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A077",
+    "work": "아메네모페의 가르침",
+    "location": "7.16–7.17",
+    "topic": "욕심",
+    "text": "밭고랑 하나를 더 가는 일은 수명을 줄이는 일이다. 네가 빼앗은 것은 밭의 것이다.",
+    "interpretation": "남의 몫까지 끌어온 뒤 그것을 지키느라 써야 할 시간도 헤아려 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L263-L264",
+    "original": "Eine (zusätzliche) Furche beim Pflügen bedeutet ein Verringern der Lebenszeit: das, was du entwendet/erpresst hast, es gehört dem Feld.",
+    "hieroglyphs": null,
+    "transliteration": "dnm n hꜣb ḫbꜣ n pꜣ ꜥḥꜥ,w pꜣ ꜥšgꜣjw =k sw n sḫ,t",
+    "sourceIds": [
+      "A077",
+      "A078"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd6HGOphQ80UZlkvzGKQQV2U",
+      "tlaIBUBd6iyKEmjuk2fvKryJVFvDpo"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A085",
+    "work": "아메네모페의 가르침",
+    "location": "8.15–8.16",
+    "topic": "관계",
+    "text": "남의 밭고랑을 짓밟지 마라. 그 일에 떳떳한 것이 네게 이롭다.",
+    "interpretation": "내가 가려는 지름길이 누군가 오래 가꾼 자리를 가로지르진 않나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L280-L281",
+    "original": "Zertritt nicht die Furche〈n〉 eines Anderen: Es ist für dich von Vorteil, in Bezug auf sie unbelastet zu sein.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ hbhb dnm n ky ꜣḫ n =k wḏꜣ ḥr-r-rʾ =sn",
+    "sourceIds": [
+      "A085",
+      "A086"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd7OBmn3U00v6lXot3A5Fcfk",
+      "tlaIBUBdxkT2Mw1BEzimA8vC0LEjOM"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A087",
+    "work": "아메네모페의 가르침",
+    "location": "8.17–8.18",
+    "topic": "책임",
+    "text": "네게 필요한 것을 얻고 네 타작마당에서 나온 빵을 먹을 수 있도록 밭을 갈아라.",
+    "interpretation": "오늘 손댈 수 있는 가장 작은 밭고랑은 어디인가요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L282-L283",
+    "original": "Pflüge im Feld, damit du deinen Bedarf vorfinden wirst,\nund damit du Brote von deiner eigenen Tenne empfangen wirst.",
+    "hieroglyphs": null,
+    "transliteration": "skꜣ m sḫ,t gmi̯ =k ḫr,ṱ =k šzp =k snn,tj n ḫtjw m-ḥꜥ,t =k",
+    "sourceIds": [
+      "A087"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd2OjYGCp60cGo492c57xVLE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A088",
+    "work": "아메네모페의 가르침",
+    "location": "8.19–8.20",
+    "topic": "공정",
+    "text": "신이 준 곡식 한 됫박이 폭력으로 얻은 오천 됫박보다 이롭다.",
+    "interpretation": "크기가 달라도 편히 잠들 수 있는 쪽의 몫이 더 넉넉할 수 있습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L284",
+    "original": "Nützlicher ist ein Scheffel (Getreide), das der Gott dir gegeben hat (wörtl.: indem der Gott es dir gegeben hat), als 5000 (Scheffel) aus Verbrechen (oder: durch Gewalt).",
+    "hieroglyphs": null,
+    "transliteration": "ꜣḫ jp,t jw ḏi̯ sj n =k pꜣ nṯr r 5000 m-gꜣ~nj~sꜣ",
+    "sourceIds": [
+      "A088"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWu2C84yHEJChhkegQ9QDe4"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A094",
+    "work": "아메네모페의 가르침",
+    "location": "9.7–9.8",
+    "topic": "마음",
+    "text": "마음이 기쁠 때의 작은 제물 떡이 근심 가득한 재물보다 이롭다.",
+    "interpretation": "지금 가진 것으로도 기분 좋게 차릴 수 있는 저녁 한 상을 떠올려 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L290",
+    "original": "Nützlicher sind (kleine) Opferkuchen (die nach dem Gottesopfer verteilt werden), wenn das Herz froh ist, als Reichtum voller Kummer.",
+    "hieroglyphs": null,
+    "transliteration": "ꜣḫ pꜣw,tjw.pl pꜣwtj.pl jw ḥꜣ,tj nḏm r wsr ẖr šnn",
+    "sourceIds": [
+      "A094"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd4afT4Gi1U62j1N3qRsAvY0"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A096",
+    "work": "아메네모페의 가르침",
+    "location": "9.10",
+    "topic": "욕심",
+    "text": "재물을 뒤쫓지 마라.",
+    "interpretation": "돈을 더 벌면 지키고 싶었던 것에 이번 주엔 얼마나 시간을 내주었나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L292",
+    "original": "Jage keinem Reichtum nach (wörtl.: Wirf dein Herz keinem Reichtum hinterher)!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ qmꜣm jb =k m-sꜣ wsr",
+    "sourceIds": [
+      "A096"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyPo10CNX0cnvusDcyPGBL4"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A098",
+    "work": "아메네모페의 가르침",
+    "location": "9.12",
+    "topic": "마음",
+    "text": "바깥의 것을 찾아 네 마음을 밖으로 내던지지 마라.",
+    "interpretation": "남의 소식으로 가득 찬 화면을 잠시 덮고 내 하루에서 기억에 남는 장면을 골라 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L294",
+    "original": "Wirf doch dein Herz nicht nach draußen (auf der Suche nach Äußerlichkeiten)!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ ḫꜣꜥ n =k ḥꜣ,tj =k m-rrʾwjtj",
+    "sourceIds": [
+      "A098"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd3SfWgqnEUceiwq1OsmliNg"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A099",
+    "work": "아메네모페의 가르침",
+    "location": "9.13",
+    "topic": "마음",
+    "text": "사람은 저마다 제 시간에 속한다.",
+    "interpretation": "다른 사람의 달력에 표시된 마감일을 내 달력에도 옮겨 적어 둔 건 아닐까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L295",
+    "original": "Jeder Mann gehört seiner Stunde.",
+    "hieroglyphs": null,
+    "transliteration": "z nb n tꜣyw =f wnw,t",
+    "sourceIds": [
+      "A099"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdzMHsw4rZ0attAfc3EsMv9U"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A101",
+    "work": "아메네모페의 가르침",
+    "location": "9.16–9.18",
+    "topic": "공정",
+    "text": "약탈한 재물이 네게 오더라도 네 곁에서 밤을 보내지는 못한다. 날이 밝으면 네 집에서 사라진다.",
+    "interpretation": "쉽게 생긴 이익의 출처가 마음에 걸린다면 먼저 어디서 왔는지 물어보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L298-L300",
+    "original": "Wenn dir aus Raub stammende Reichtümer gebracht werden,\ndann werden sie nicht bei dir übernachten. Wenn die Erde hell wird, sind sie nicht (mehr) in deinem Haus:",
+    "hieroglyphs": null,
+    "transliteration": "jr jni̯.tw n =k wsr m-ḥwrꜥ nn sḏr =w m-djw =k ḥḏ tꜣ bn st m pr =k",
+    "sourceIds": [
+      "A101",
+      "A102"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdQNPmylU2U8HjejKe4HwV6k",
+      "tlaIBUBd5HrGZnYyUu5vWv2fyrxQkQ"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A114",
+    "work": "아메네모페의 가르침",
+    "location": "10.10–10.11",
+    "topic": "겸손",
+    "text": "탐욕스러운 이의 큰 배는 진흙 속에 남고 겸손한 이의 작은 배는 돛을 달고 나아간다.",
+    "interpretation": "이번 길에 굳이 싣고 가지 않아도 될 짐이 무엇인지부터 살펴보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L314-L315",
+    "original": "Das (große) Schiff des Habgierigen ist 〈im〉 Schlamm zurückgelassen,\nwohingegen das (kleine) Boot des Bescheidenen dahinsegelt (oder: über günstigen Wind verfügt).",
+    "hieroglyphs": null,
+    "transliteration": "sk,tj =k n ꜥwn,tj ḫꜣꜥ.ṱ m ḥꜣy,t jw kꜣ~rʾ n gr ḥr mꜣꜥ",
+    "sourceIds": [
+      "A114"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd8mpVMFH3kSiu2ueFPeoMsk"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A115",
+    "work": "아메네모페의 가르침",
+    "location": "10.12–10.13",
+    "topic": "마음",
+    "text": "해가 떠오르면 태양신에게 이렇게 기도하라. 제게 안녕과 건강을 주소서.",
+    "interpretation": "오늘의 첫 소원이 내 몸을 위한 작은 부탁이어도 좋겠습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L316-L317",
+    "original": "Wenn er aufgeht, sollst du ein Gebet an den Sonnengott richten,\nmit den Worten: \"Gib mir Wohlergehen und Gesundheit!\"",
+    "hieroglyphs": null,
+    "transliteration": "j:jri̯.tw =k smꜣꜥ n pꜣ jdn jw =f ḥr wbn ḥr-ḏd jmm n =j wḏꜣ snb",
+    "sourceIds": [
+      "A115"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxdWbx0lW0YWhRfc4p4m1hE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A118",
+    "work": "아메네모페의 가르침",
+    "location": "10.17–10.18",
+    "topic": "나눔",
+    "text": "모두가 너를 반기도록 사람들 마음에 네 선의를 심어라.",
+    "interpretation": "누구든 처음 온 자리에서 한 사람쯤은 자기 이름을 불러 주기를 기다립니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L321-L322",
+    "original": "Setze deine Güte in den Leib der Menschen,\ndamit dich jedermann grüßt.",
+    "hieroglyphs": null,
+    "transliteration": "jmm nfr =k m ẖ,t n rmṯ wšd tw ḥr-nb.pl",
+    "sourceIds": [
+      "A118"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdws8VGxxF08pqagqX5bVQI8"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A121",
+    "work": "아메네모페의 가르침",
+    "location": "10.21–11.1",
+    "topic": "말",
+    "text": "사람들에게 사랑받도록 상처 주는 말에서 네 혀를 지켜라.",
+    "interpretation": "틀린 부분을 알려 주면서도 상대가 애쓴 대목은 살려 둘 수 있어요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L325-L326",
+    "original": "Bewahre deine Zunge vor verletzenden Worten,\ndamit du als Liebling der Leute auftrittst.",
+    "hieroglyphs": null,
+    "transliteration": "swḏꜣ ns,t =k r mdw,t ḥḏi̯ jri̯.y =k mr,wtj n kꜣ~wꜣ~wj",
+    "sourceIds": [
+      "A121"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyF1cCeoY05ypJRVgXIeEV4"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A132",
+    "work": "아메네모페의 가르침",
+    "location": "11.13–11.14",
+    "topic": "관계",
+    "text": "성급한 자와 어울리지 말고 그와 이야기하러 가까이 다가가지도 마라.",
+    "interpretation": "만나기 전부터 자꾸 어깨가 굳는다면 오늘 약속의 거리를 조금 조절해 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L339-L340",
+    "original": "Geselle dich nicht zu (oder: verbrüdere dich nicht mit) dem Hitzigen\nund trete nicht an ihn heran, um dich (mit ihm) zu unterhalten.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ snsn.tj n =k pꜣ šmm mtw =k ẖnẖn =f r sḏd",
+    "sourceIds": [
+      "A132"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd9fbzcYVCUs6kSoiuXXSh3c"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A135",
+    "work": "아메네모페의 가르침",
+    "location": "11.19–11.20",
+    "topic": "말",
+    "text": "대답할 때는 네 처지와 비슷한 이에게 조언을 구하라. 서둘러 답하지 않도록 조심하라.",
+    "interpretation": "같은 자리에 서 봤던 사람에게 내가 쓴 답장을 한번 읽어 달라고 해 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L345-L346",
+    "original": "Bei einem Mann deiner Art/Stellung sollst du Rat einholen für eine Antwort/Erwiderung;\nsie (d.h. die Antwort) zu überstürzen, sollst du dich hüten.",
+    "hieroglyphs": null,
+    "transliteration": "j:jri̯ =k nḏnḏ wšb,t m-ḏr,t z m ḏꜣ~rʾ =k mtw =k zꜣw =k r ṯfjdn =sw",
+    "sourceIds": [
+      "A135"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdy74EKHoBE8lk0WfxWZAInY"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A136",
+    "work": "아메네모페의 가르침",
+    "location": "12.1–12.2",
+    "topic": "갈등",
+    "text": "상처받은 이의 말은 강 어귀의 바람보다 빠르다.",
+    "interpretation": "유난히 빠르고 날카롭게 튀어나온 내 말 아래에 무슨 서운함이 있었나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L347-L348",
+    "original": "Schneller ist ein Wort von Seiten eines Gekränkten,\nals der Wind der (oder: an der) Flußmündung (?).",
+    "hieroglyphs": null,
+    "transliteration": "šꜣ~rš mdw,t m-ḏr,tj ḥḏ-jb r ṯꜣw -Präp.- ḥꜣ,t",
+    "sourceIds": [
+      "A136"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd3eakWbbyUDUoQjYxmDWCKI"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A159",
+    "work": "아메네모페의 가르침",
+    "location": "13.11–13.12",
+    "topic": "관계",
+    "text": "다툰 상대에게 억지로 인사하여 네 마음을 다치게 하지 마라.",
+    "interpretation": "아직 웃어 줄 수 없는 날에는 정중히 거리를 둘 수도 있습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L377-L378",
+    "original": "Grüß doch nicht deinen Hitzigen (d.h. denjenigen, mit dem du im Streit liegst), indem du dich dazu zwingst (wörtl.: in deiner Erzwungenheit),\nund schädige nicht dein eigenes Herz.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ wšd tw m pꜣyw =k šmm m gꜣ~nj~sꜣ =k mtw =k ḥḏi̯ jb =k ḏs =k",
+    "sourceIds": [
+      "A159"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWsZkd1EkkJPlC8IhI4EiLQ"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A160",
+    "work": "아메네모페의 가르침",
+    "location": "13.13–13.14",
+    "topic": "말",
+    "text": "속에 셈을 품고서 그에게 찬사를 위선적으로 건네지 마라.",
+    "interpretation": "부탁이 있다면 긴 칭찬 뒤에 감추기보다 부탁할 일이 있다고 먼저 말해 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L379-L380",
+    "original": "Sag ihm nicht heuchlerisch: \"Du seist gepriesen!\",\nwährend Absicht/Berechnung (oder: Furcht) in deinem Leib weilt.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ ḏd n =f jꜣwt.tw =k n-ꜥḏꜣ jw wn ḥry ḥr,yt m ẖ,t =k",
+    "sourceIds": [
+      "A160"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd63NZgVFLUiZlctaujSUBLM"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A163",
+    "work": "아메네모페의 가르침",
+    "location": "13.17–14.1",
+    "topic": "말",
+    "text": "마음과 혀를 갈라놓지 마라. 그래야 계획이 이루어지고 남들 앞에서 무게를 얻으며 신의 손 안에서 무사하리라.",
+    "interpretation": "괜찮다고 대답하기 전에 마음에도 한 번 물어보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L383-L386",
+    "original": "Trenne nicht dein Herz von deiner Zunge,\ndamit alle deine Pläne Erfolg haben werden,\ndamit 〈du〉 gewichtig wirst vor den Anderen,\nwobei 〈du〉 wohlbehalten in (oder: vor?) der Hand des Gottes bist.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ pšn ḥꜣ,tj =k r ns,t =k ḫpr sḫr.w.pl =k mꜥrj ḫpr =k dns.ṱ m-bꜣḥ tꜣ kꜣ~wꜣ~wj.pl jw =k wḏꜣ.ṱ m-ḏr,t pꜣ nṯr",
+    "sourceIds": [
+      "A163"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWQAqZNt6ke9mYaCLWqrFTE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A167",
+    "work": "아메네모페의 가르침",
+    "location": "14.5–14.6",
+    "topic": "공정",
+    "text": "가난한 아랫사람의 물건을 탐내지 말고 그의 빵을 탐하지 마라.",
+    "interpretation": "부탁을 받는 사람이 마음 놓고 거절할 수 있는 관계인지 살펴보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L390-L391",
+    "original": "Begehre keine Sache von einem armen Abhängigen,\nund hungere nicht nach seinem Brot!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ snk,tj r nkt n twꜣ mtw =k ḥqr r tʾ =f",
+    "sourceIds": [
+      "A167"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd8z5tPIxyUJ5n1NhFma1Bo0"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A182",
+    "work": "아메네모페의 가르침",
+    "location": "15.11–15.12",
+    "topic": "책임",
+    "text": "누군가 너를 재산 관리인으로 삼으면 네 것을 온전히 지키기 위해 그의 재물에서 손을 떼어라.",
+    "interpretation": "맡아 둔 것과 마음대로 써도 되는 것을 같은 서랍에 넣어 두지 마세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L415-L416",
+    "original": "Wenn er dich als Verwalter seines Besitzes einstellt,\ndann hasse/meide das Seine, damit das Deine wohlbehalten sein wird.",
+    "hieroglyphs": null,
+    "transliteration": "jr ḏi̯ =f tw r rwd.ṱ ꜣḫ,t.ṱ =f msdi̯ pꜣyw =f wḏꜣ pꜣyw =k",
+    "sourceIds": [
+      "A182"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd0Fcq5aU8UCgobvPuS9ecCE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A187",
+    "work": "아메네모페의 가르침",
+    "location": "15.20",
+    "topic": "공정",
+    "text": "두루마리에 쓰는 붓으로 사람을 속여 손해 입히지 마라.",
+    "interpretation": "서류 한 줄이 누군가의 한 달을 바꿀 수도 있어요. 이름과 숫자를 다시 읽어 주세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L424",
+    "original": "Hintergehe/benachteilige keinen Menschen 〈mit〉 der Schreibbinse an der Buchrolle!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ shꜣ rmṯ m ꜥr r ꜥr,t",
+    "sourceIds": [
+      "A187"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxLWM3T9JkhmitWyr2rHIE8"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A189",
+    "work": "아메네모페의 가르침",
+    "location": "16.1–16.2",
+    "topic": "말",
+    "text": "거짓말로 증언하지 말고 혀로 남을 몰아내지 마라.",
+    "interpretation": "확실히 기억하는 대목과 나중에 전해 들은 대목 사이에 선을 그어 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L426-L427",
+    "original": "Lege kein Zeugnis ab mit falschen Worten,\nund beseitige (wörtl.: wegtragen) nicht einen Anderen mit deiner Zunge!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ jri̯ mtr,t n mdw,t n ꜥḏꜣ mtw =k rmni̯ ky m ns,t =k",
+    "sourceIds": [
+      "A189"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdy3fdzri5UIChnvRxOh0L0I"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A191",
+    "work": "아메네모페의 가르침",
+    "location": "16.5–16.7",
+    "topic": "나눔",
+    "text": "가난한 이에게 밀린 빚이 많이 남았거든 셋으로 나누어라. 두 몫을 덜어 주고 한 몫만 남겨라.",
+    "interpretation": "누군가 다시 일어설 수 있도록 내가 줄여 줄 수 있는 부담이 있나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L430-L433",
+    "original": "Wenn du einen großen (ausstehenden) Rest bei einem Armen findest,\ndann mache daraus drei Teile! Erlasse (ihm) zwei (Teile), laß einen (Teil) stehen!",
+    "hieroglyphs": null,
+    "transliteration": "jr gmi̯ =k wḏꜣ,t ꜥꜣ.t n nmḥ j:jri̯.w sw m 3 dnj,t ḫꜣꜥ 2.t jmm mnw wꜥ",
+    "sourceIds": [
+      "A191",
+      "A192",
+      "A193"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdwVJaxh3vUCCtDFDomG81xg",
+      "tlaIBUBd1GiDq50xUQikW5EHVsaIQ0",
+      "tlaIBUBdxZcWdxxQU9MhUmHLPDi9yg"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A197",
+    "work": "아메네모페의 가르침",
+    "location": "16.11–16.12",
+    "topic": "관계",
+    "text": "사람들의 사랑을 받으며 듣는 칭찬이 창고에 쌓인 재물보다 이롭다.",
+    "interpretation": "한 해를 돌아볼 때 통장 옆에 고맙다는 말을 들었던 순간들도 나란히 놓아 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L437-L438",
+    "original": "Nützlicher ist Lob als Geliebter (oder: in der Beliebtheit) der Menschen,\nals Reichtum im Magazin.",
+    "hieroglyphs": null,
+    "transliteration": "ꜣḫ ḥs,wt m mri̯.y mr,wt n rmṯ.pl r wsr m wḏꜣ",
+    "sourceIds": [
+      "A197"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWfj86R5dkmKqLY8UGisWR4"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A209",
+    "work": "아메네모페의 가르침",
+    "location": "17.6",
+    "topic": "책임",
+    "text": "부당한 일을 하려고 붓을 먹물에 담그지 마라.",
+    "interpretation": "내 이름을 적어 넣기 전에 그 문서를 받게 될 사람을 한 번 떠올려 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L455",
+    "original": "Tauche die Schreibbinse nicht (in die Tinte) ein, um Unrecht zu begehen!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ gꜣy ꜥrw r thꜣ =j",
+    "sourceIds": [
+      "A209"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd9baYHMyEUKjhdRy6HXQo18"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A217",
+    "work": "아메네모페의 가르침",
+    "location": "17.18–17.19",
+    "topic": "공정",
+    "text": "손저울에 손을 대거나 저울추를 속이지 말고 되의 눈금도 훼손하지 마라.",
+    "interpretation": "남의 실수와 내 실수를 잴 때 같은 저울을 꺼내고 있나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L466-L467",
+    "original": "Beeinflusse (wörtl.: abstützen, verschieben) nicht die Handwaage, verfälsche nicht die Kite-Gewichte,\nund beschädige/verringere nicht die Teile/Untergliederungen der Debeh-Meßgefäße!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ rmni̯ jws,w mtw =k sꜥḏꜣ qdj.pl mtw =k ḥḏi̯ rʾ.pl dbḥ.pl",
+    "sourceIds": [
+      "A217"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyBVtfEfXEvoqKyLPm2f4w8"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A223",
+    "work": "아메네모페의 가르침",
+    "location": "18.6–18.7",
+    "topic": "관계",
+    "text": "누군가 속임수를 쓰는 것을 보거든 멀찍이 돌아가라.",
+    "interpretation": "함께 일할 사람을 고를 때 그가 자리를 비운 사람의 몫을 어떻게 다루는지 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L476-L477",
+    "original": "Wenn du einen Anderen siehst, der/indem er schwindelt:\neinen weiten Bogen sollst du um ihn machen (wörtl.: in weiter Entfernung sollst du an ihm vorbeigehen).",
+    "hieroglyphs": null,
+    "transliteration": "jr ptr =k ky jw =f ḥr shꜣ j:jri̯.w =k swꜣww n =f m-wꜣ.wj",
+    "sourceIds": [
+      "A223"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd4cDzLFlEkQsiizKdiEpTW8"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A232",
+    "work": "아메네모페의 가르침",
+    "location": "18.19–18.20",
+    "topic": "책임",
+    "text": "그릇의 정확한 크기대로 재고 네 손으로 바르게 비워라.",
+    "interpretation": "시작할 때 세심하게 정한 기준을 마지막 한 사람에게도 똑같이 적용해 주세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L489-L490",
+    "original": "Du sollst dafür sorgen, daß es seiner genauen Größe entsprechend mißt,\nwobei deine Hand richtig ausleert.",
+    "hieroglyphs": null,
+    "transliteration": "ḏi̯.w =k ḫꜣi̯.y =s mj ꜥꜣ =sw ꜥqꜣ jw ḏr,t =k ḥr ẖꜥꜣ n mtj",
+    "sourceIds": [
+      "A232"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd63COZo1Y0yqgIPqQVQ0JwY"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A242",
+    "work": "아메네모페의 가르침",
+    "location": "19.11",
+    "topic": "쉼",
+    "text": "내일을 두려워하며 잠자리에 들지 마라.",
+    "interpretation": "내일 걱정에 오늘 밤까지 내주진 마세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L504",
+    "original": "Lege dich nicht zu schlafen hin mit Angst für den morgigen Tag (wörtl.: indem du dich vor dem Morgen fürchtest)!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ sḏr tw jw =k ḥr ḥry ḥry r dwꜣ,w",
+    "sourceIds": [
+      "A242"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd4bQvdiBd0dWhmYW3YFAGao"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A243",
+    "work": "아메네모페의 가르침",
+    "location": "19.12–19.13",
+    "topic": "마음",
+    "text": "날이 밝으면 내일은 어떠할까? 사람은 내일이 어떨지 알지 못한다.",
+    "interpretation": "아직 오지 않은 내일에 벌써 나쁜 결말을 써 두진 않았나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L505-L506",
+    "original": "Bei Tagesanbruch, wie ist (dann) der morgige Tag? Der Mensch (wörtl.: Mann) weiß (doch) nicht, wie der morgige Tag ist.",
+    "hieroglyphs": null,
+    "transliteration": "ḥḏ tꜣ dwꜣ,w mj-jḫ pꜣ z ḥr ḫm dwꜣ,w mj-jḫ",
+    "sourceIds": [
+      "A243",
+      "A244"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyqZQmB6MEVDh4qWLzQxZdQ",
+      "tlaIBUBd7BuvXtlMU9opdOrviBKjp0"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A246",
+    "work": "아메네모페의 가르침",
+    "location": "19.16–19.17",
+    "topic": "마음",
+    "text": "사람이 한 말과 신이 하는 일은 서로 다르다.",
+    "interpretation": "누군가 일러 준 예측 때문에 아직 열려 있는 문까지 닫지는 마세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L509-L510",
+    "original": "Die Worte, die die Menschen gesagt haben, sind eine Sache (wörtl.: werden weggeräumt/entfernt, d.h. auf eine Seite gesetzt),\ndie Taten des Gottes sind eine andere Sache (wörtl.: werden weggeräumt/entfernt, d.h. auf eine andere Seite gesetzt).",
+    "hieroglyphs": null,
+    "transliteration": "rwjꜣ.tj nꜣ mdw,t j:ḏd nꜣ rmṯ rwjꜣ.tw nꜣ jri̯ pꜣ nṯr",
+    "sourceIds": [
+      "A246"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd114WgeWxEnQln45zuyirU8"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A256",
+    "work": "아메네모페의 가르침",
+    "location": "20.5–20.6",
+    "topic": "말",
+    "text": "사람의 혀는 배의 키요, 만물의 주인이 그 길잡이다.",
+    "interpretation": "대화가 어디로 흘러가길 바라나요? 다음 한마디가 방향을 조금 틀 수 있습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L522-L523",
+    "original": "Was die Zunge des Menschen angeht: (das ist) das Ruder des Schiffes; (aber) der Allherr ist sein Lotse.",
+    "hieroglyphs": null,
+    "transliteration": "jr ns,t n rmṯ ḥmw n jmw Nb-r-ḏr pꜣy =f jr,j-ḥꜣ,t",
+    "sourceIds": [
+      "A256",
+      "A257"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxHgmNTS9kHXi7niwRFyFkM",
+      "tlaIBUBd3pXg2dFIkxfoRDYVF0PtAc"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A261",
+    "work": "아메네모페의 가르침",
+    "location": "20.12–20.13",
+    "topic": "말",
+    "text": "왕을 걸고 맹세하려 애쓰지 마라. 조사하는 법정에서 소박한 말로 이야기하라.",
+    "interpretation": "절대로, 반드시 같은 말을 걷어 내고도 전할 수 있는 사실부터 꺼내세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L529-L530",
+    "original": "Bemühe dich nicht um einen Eid beim Herrn (d.h. einen Königseid), (sondern) rede (in einfacher Sprache) 〈im〉 Untersuchungshof!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ mꜥ~šꜣ~pw ꜥnḫ,y.pl n nb mdwi̯ m s,t-smtr",
+    "sourceIds": [
+      "A261",
+      "A262"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxiq0dgG7UnDjNIhQajDmGc",
+      "tlaIBUBdxXOIm32SE6pmFphdQrAHZQ"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A268",
+    "work": "아메네모페의 가르침",
+    "location": "21.1–21.2",
+    "topic": "공정",
+    "text": "눈부시게 흰옷에 마음을 빼앗기지 말고 낡은 옷을 입은 이를 업신여기지 마라.",
+    "interpretation": "누가 썼는지 가리고 읽는다면 어떤 제안에 마음이 가겠어요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L540-L541",
+    "original": "Widme deine Aufmerksamkeit nicht einem strahlend weißen $sd$-Gewand,\nund mißachte (?) es (oder: ihn, d.h. den Träger des Gewands) nicht im abgetragenen/zerlumpten Zustand!",
+    "hieroglyphs": null,
+    "transliteration": "m ḏr.t ḥr =k n zꜣ~ḏww wbḫ mtw =k bꜥ sw m ḥtꜣy",
+    "sourceIds": [
+      "A268"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd4oEHqAiskHPhazgVMfK2eg"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A269",
+    "work": "아메네모페의 가르침",
+    "location": "21.3–21.4",
+    "topic": "공정",
+    "text": "힘 있는 이의 선물을 받지 말고 그 때문에 힘없는 이를 돌려보내지 마라.",
+    "interpretation": "받는 순간 다음 부탁을 거절하기 어려워질 선물이라면 지금 사양해도 괜찮습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L542-L543",
+    "original": "Nimm kein Geschenk von einem Mächtigen an,\nund weise seinetwegen keinen Schwachen (mit gebrochenem Arm) zurück!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ šzp fqꜣ n nḫt mtw =k gꜣ~wꜣ n =f sꜣw-ꜥ",
+    "sourceIds": [
+      "A269"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd8sM6zCCLkeckUbN6mO5d3k"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A273",
+    "work": "아메네모페의 가르침",
+    "location": "21.9",
+    "topic": "기억",
+    "text": "거짓된 일지를 만들지 마라.",
+    "interpretation": "오늘 적는 기록이 훗날 내가 의지할 유일한 기억일지도 모릅니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L548",
+    "original": "Mache dir keine falschen Tagebücher!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ jri̯ n =k hꜣ~rw.pl n-ꜥḏꜣ",
+    "sourceIds": [
+      "A273"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd9GC8azTPE50mNOG3L7XLzQ"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A277",
+    "work": "아메네모페의 가르침",
+    "location": "21.13–21.14",
+    "topic": "기억",
+    "text": "기록에 신탁을 왜곡하지 말고 신의 계획을 어지럽히지 마라.",
+    "interpretation": "마음에 드는 대답만 골라 적다가 정작 들은 이야기를 잃어버리진 않았나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L552-L553",
+    "original": "Verfälsche kein Orakel im Protokoll (wörtl.: auf der Buchrolle),\nund bringe nicht die Pläne Gottes durcheinander!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ sꜥḏꜣ bjꜣ,t ḥr ꜥr,t mtw =k ḥḏi̯ sḫr.w.pl n nṯr",
+    "sourceIds": [
+      "A277"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd733whRupUDuvX6kUIfGVqo"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A288",
+    "work": "아메네모페의 가르침",
+    "location": "22.11–22.12",
+    "topic": "관계",
+    "text": "온 세상 앞에 네 속을 다 쏟아 놓아 너를 향한 경외를 해치지 마라.",
+    "interpretation": "누구에게 어디까지 이야기할지는 천천히 골라도 됩니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L569-L570",
+    "original": "Leere deinen Leib nicht vor aller Welt,\nund schädige nicht die Ehrfurcht vor dir!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ šww ẖ,t =k n-m tꜣ-tmm mtw =k ḥḏi̯ pꜣyw =k nrj,t",
+    "sourceIds": [
+      "A288"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd0EyjBsWeUd1pnDtx4ooQVc"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A291",
+    "work": "아메네모페의 가르침",
+    "location": "22.17",
+    "topic": "배움",
+    "text": "뛰어남에 이르려고 앞뒤 없이 달려들지 마라.",
+    "interpretation": "능숙한 사람이 빠르게 지나는 동작을 오늘은 천천히 한 번 따라 해 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L575",
+    "original": "Man eilt nicht drauf los, um die Vorzüglichkeit zu erreichen.",
+    "hieroglyphs": null,
+    "transliteration": "bw jri̯ =tw sḫsḫ r pḥ pꜣ mnḫ",
+    "sourceIds": [
+      "A291"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdzzf48Ggw0AovApjlKo9N4w"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A295",
+    "work": "아메네모페의 가르침",
+    "location": "22.22–23.1",
+    "topic": "갈등",
+    "text": "상대가 무슨 일을 했는지 보지 못했다면 그 앞으로 성급히 달려가지 마라.",
+    "interpretation": "누군가에게 따져 묻기 전에 내가 아직 듣지 못한 이야기가 얼마인지 헤아려 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L580-L581",
+    "original": "Fliege nicht los, um vor ihn zu treten,\nwenn du nicht sehen kannst, was er getan hat.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ pwy r ꜥq n-ḥr =f jw bn mꜣꜣ =k jri̯.n =f",
+    "sourceIds": [
+      "A295"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxlC1B4s6E6lpJMY71IIuQk"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A296",
+    "work": "아메네모페의 가르침",
+    "location": "23.2–23.3",
+    "topic": "경청",
+    "text": "먼저 상대의 대답을 곰곰이 생각하라. 뜻을 이루려거든 침착하라.",
+    "interpretation": "반박할 부분을 찾기 전에 상대의 뜻을 한 문장으로 요약해 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L582-L583",
+    "original": "Über seine Antworten sollst du zuerst nachdenken (oder: sie verstehen lernen),\nund damit dein Ziel/Erfolg eintrifft, sollst du dich ruhig verhalten.",
+    "hieroglyphs": null,
+    "transliteration": "j:jri̯.w =k sjꜣꜣ r-ḥꜣ,t m nꜣy =f wšb,t mtw =k srfy jyi̯ pḥ.wj =k",
+    "sourceIds": [
+      "A296"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdxLxdqDt3USfhNAL2A3ixGU"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A310",
+    "work": "아메네모페의 가르침",
+    "location": "23.17–23.18",
+    "topic": "욕심",
+    "text": "네 앞에 놓인 그릇을 보고 그것만으로 네 필요를 채우도록 하라.",
+    "interpretation": "옆자리 식탁에 한눈을 팔기 전까지 내 접시는 어땠나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L599-L600",
+    "original": "Blicke auf die Schale, die vor dir steht,\nund sorge dafür, daß sie (allein) deinen Bedarf deckt!",
+    "hieroglyphs": null,
+    "transliteration": "j:nw r pꜣ qꜣy n,tj m-bꜣḥ =k mtw =k ḏi̯.t jri̯ =f ḫr,ṱ =k",
+    "sourceIds": [
+      "A310"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdWf6J43pNkJGgJhg9jQQsTM"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A313",
+    "work": "아메네모페의 가르침",
+    "location": "23.22–24.1",
+    "topic": "관계",
+    "text": "고관의 집에서 그가 하는 대답을 엿듣고 밖에 나가 다른 사람에게 옮기지 마라.",
+    "interpretation": "방문이 닫힌 뒤에야 꺼낼 수 있었던 말은 그 방에 두고 나와 주세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L604-L605",
+    "original": "Höre/lausche nicht die Antwort eines hohen Beamten in {meinem} 〈seinem〉 Haus,\nund wiederhole sie nicht {für dich} 〈einem anderen〉 draußen!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ sḏm wšb,t n sr m pr =jf mtw =k wḥm sw =k n ky m-bw~n~rʾ",
+    "sourceIds": [
+      "A313"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd1KvAkkWg0Sgik6Jv5M0RMo"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A319",
+    "work": "아메네모페의 가르침",
+    "location": "24.9–24.10",
+    "topic": "관계",
+    "text": "앞을 보지 못하는 이를 비웃지 말고 키가 작은 이를 조롱하지 말며 몸이 마비된 이를 더 힘들게 하지 마라.",
+    "interpretation": "모두 웃었다고 생각한 순간, 웃어넘길 수밖에 없었던 사람이 있었는지 돌아보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L613-L614",
+    "original": "Lache nicht über einen Blinden, verspotte keinen Zwerg,\nund erschwere (wörtl.: verletze) nicht den Zustand eines Gelähmten.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ sbjꜣ n kꜣmn mtw =k pjṯꜣ nmj mtw =k ḥḏi̯ sḫr.w.pl n qbqb",
+    "sourceIds": [
+      "A319"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdyQ4GBbrmEfLk0481GHK9V8"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A321",
+    "work": "아메네모페의 가르침",
+    "location": "24.13–24.15",
+    "topic": "마음",
+    "text": "사람은 진흙과 짚이며 신은 그를 짓는 건축가다. 그는 날마다 허물고 다시 세운다.",
+    "interpretation": "나를 설명하는 오래된 한 문장을 오늘의 나에게 맞게 다시 써 보면 어떨까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L617-L619",
+    "original": "Was den Menschen angeht, (er ist) Lehm und Stroh; der Gott ist sein Baumeister. Er bricht ab und er baut auf täglich;",
+    "hieroglyphs": null,
+    "transliteration": "jr rmṯ ꜥmꜥ,t dḥꜣ pꜣ nṯr pꜣy =f qd sw ḥr whnj sw ḥr qd m-mn,t",
+    "sourceIds": [
+      "A321",
+      "A322",
+      "A323"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd1WEbOUSNktlreVwBxNNarM",
+      "tlaIBUBdWXGbVarYktQvkJOlYwG9Aw",
+      "tlaIBUBd69Q7QlKiEjHr7r4qrEfdD4"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A334",
+    "work": "아메네모페의 가르침",
+    "location": "25.11",
+    "topic": "겸손",
+    "text": "허리를 굽힌다고 등이 부러지지는 않는다.",
+    "interpretation": "내가 먼저 고개 숙여 사과한다면 가장 먼저 어떤 말을 건네고 싶나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L636",
+    "original": "Der Rücken wird nicht durch ihn zu beugen brechen.",
+    "hieroglyphs": null,
+    "transliteration": "bn zꜣw ꜣ,tj n ḫꜣb =s",
+    "sourceIds": [
+      "A334"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdzM8ehBfZUbboQQjgbZFK3s"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A336",
+    "work": "아메네모페의 가르침",
+    "location": "25.14–25.15",
+    "topic": "선택",
+    "text": "멀리 내다보는 뱃길 안내자는 배를 뒤집지 않는다.",
+    "interpretation": "한 달 뒤에도 이 결정이 반가우려면 오늘 무엇을 확인해야 할까요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L638-L639",
+    "original": "Ein Lotse, der in die Ferne schaut (oder: von fern Ausschau hält),\ner pflegt sein Schiff nicht kentern zu 〈lassen〉 (oder: sein Schiff pflegt nicht zu kentern).",
+    "hieroglyphs": null,
+    "transliteration": "jr,j-ḥꜣ,t jw =f ḥr nw m-wꜣ.wj bw jri̯ =f ḏi̯.t dp,t =f ḥr ꜥgꜣy bw jri̯ =f dp,w =f ꜥgꜣy",
+    "sourceIds": [
+      "A336"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd2IWMB7jxUC2ikkHWNJTuUs"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A338",
+    "work": "아메네모페의 가르침",
+    "location": "25.17–25.18",
+    "topic": "관계",
+    "text": "너보다 먼저 태양신 라를 본 어른을 모욕하지 마라.",
+    "interpretation": "나보다 많은 아침을 지나온 사람에게 그 시절의 하루를 한번 청해 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L641-L642",
+    "original": "Beleidige/verfluche keinen, der größer/älter ist als du,\nweil er Re vor dir erblickt hat.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ sḥwr ꜥꜣ j:r =k jw ptr =f pꜣ Rꜥ r-ḥꜣ,t =k",
+    "sourceIds": [
+      "A338"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdQzJE4JWzkQlp1IXftVSAOY"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A347",
+    "work": "아메네모페의 가르침",
+    "location": "26.11",
+    "topic": "나눔",
+    "text": "네 항아리를 돌릴 때 낯선 이를 건너뛰지 마라.",
+    "interpretation": "아는 얼굴끼리 나눈 이야기에 새로 온 사람이 들어설 만한 설명 한 줄을 보태 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L656",
+    "original": "Übergehe keinen Fremden mit deinem Maziqda-Krug!",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ wni̯ ḏrjḏrj n tꜣyw =k mꜥ~ḏꜣ~qꜣ~tj",
+    "sourceIds": [
+      "A347"
+    ],
+    "sentenceIds": [
+      "tlaIBUBdQ759DgxUEw3oYovexxa0WE"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A349",
+    "work": "아메네모페의 가르침",
+    "location": "26.13–26.14",
+    "topic": "나눔",
+    "text": "신은 귀한 이에게 경의를 표하는 사람보다 가난한 이를 존중하는 사람을 더 사랑한다.",
+    "interpretation": "아무런 보답을 기대할 수 없는 자리에서 나는 어떤 말투를 쓰고 있나요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L658-L659",
+    "original": "Gott liebt (wörtl.: hat liebgewonnen) den, der den Armen huldigt,\n(und zwar) mehr als den, der den Vornehmen Respekt erweist.",
+    "hieroglyphs": null,
+    "transliteration": "mri̯.n nṯr wꜣš tšwꜣ tšwꜣ r tr bwꜣ.y",
+    "sourceIds": [
+      "A349"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd2SWVPbUCkyeoDSIjH7m7Rc"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A351",
+    "work": "아메네모페의 가르침",
+    "location": "26.16–26.17",
+    "topic": "나눔",
+    "text": "나룻배에서 혼자 넓게 자리를 차지하여 남이 강을 건너지 못하게 하지 마라.",
+    "interpretation": "내 가방을 무릎에 올리는 것만으로도 한 사람이 더 앉을 수 있습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L661-L662",
+    "original": "Hindere keinen Menschen daran, den Fluß zu überqueren,\nwährend/weil du dich breit gemacht hast auf der Fähre.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ jsqꜣ rmṯ n ḏꜣy n jwtwr jw =k wsdn.ṱ m mẖn,t",
+    "sourceIds": [
+      "A351"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd1UXDrkOakyRgKWw8m4urrk"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A352",
+    "work": "아메네모페의 가르침",
+    "location": "26.18–26.19",
+    "topic": "선택",
+    "text": "물살 한가운데에서 누군가 노를 건네면 두 팔을 뻗어 잡아라.",
+    "interpretation": "손을 내밀어 준 사람에게 지금 필요한 도움을 구체적으로 말해 보세요.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L663-L664",
+    "original": "Wenn man dir ein Ruder in der Mitte des Flutes bringt,\ndann sollst du deine Arme ausstrecken/zusammenlegen, 〈um〉 es zu greifen.",
+    "hieroglyphs": null,
+    "transliteration": "jr jni̯.tw n =k ḥp,t ḥr-jb pꜣ mtr jntjq =k ꜥ.du =k r ṯꜣi̯ =s",
+    "sourceIds": [
+      "A352"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd5XmZLGycEq0ruSnNtV9Gfs"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A354",
+    "work": "아메네모페의 가르침",
+    "location": "27.2–27.5",
+    "topic": "나눔",
+    "text": "강에 나룻배를 마련했다고 뱃삯을 집요하게 받아 내지 마라. 넉넉한 이에게는 받고 가진 것 없는 이는 눈감아 주어라.",
+    "interpretation": "같은 강을 건너는 값이 누군가에게는 하루의 끼니일 수 있습니다.",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L667-L670",
+    "original": "Mache dir keine Fähre auf dem Fluß,\nund bemühe dich (anschließend) nicht hartnäckig, ihren Fährlohn einzufordern (wörtl.: zu ersuchen)! Nimm einen Fährlohn von dem Besitzer von Wohlstand,\nund übersieh (?) (es) bei dem, der nichts hat.",
+    "hieroglyphs": null,
+    "transliteration": "m-jri̯ jri̯ n =k mẖn,t ḥr-tp jtwr mtw =k mꜥ~šꜣ~pw r wḫꜣḫ tꜣy =s hꜣm,t šdi̯ hꜣm,t m-ḏr,t pꜣ nb wn mtw =k bꜥꜣ pꜣ njw,tj",
+    "sourceIds": [
+      "A354",
+      "A355"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd7nsdWO7tkKIqwsbwn20npw",
+      "tlaIBUBd9X8oiVHK0cRpdYQwl5Q4is"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  },
+  {
+    "id": "A363",
+    "work": "아메네모페의 가르침",
+    "location": "27.13–27.15",
+    "topic": "배움",
+    "text": "이 가르침들을 받아 마음에 두고 다른 사람에게 풀어 가르치는 이가 되어라.",
+    "interpretation": "막 배운 것을 처음 듣는 친구에게 설명한다면 어떤 예로 시작하겠어요?",
+    "source": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L679-L681",
+    "original": "Nimm sie dir, setze sie in dein Herz,\nund werde ein Mensch, der sie erklärt,\nwobei er (sie) mit/in einer Lehre (oder: als Lehrer) erklärt.",
+    "hieroglyphs": null,
+    "transliteration": "j:mḥ tw n-jm =w jmm st m jb =k mtw =k jri̯ rmṯ n wḥꜥ =w jw =f ḥr wḥꜥ m sbꜣ,tj",
+    "sourceIds": [
+      "A363"
+    ],
+    "sentenceIds": [
+      "tlaIBUBd5AriAodYEbAnnCQguDWB94"
+    ],
+    "license": "CC BY-SA 4.0",
+    "credit": "Peter Dils · Simon D. Schweitzer · AED-TEI (2019)"
+  }
+]

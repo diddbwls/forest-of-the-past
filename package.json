@@ -1,0 +1,18 @@
+{
+  "name": "forest-of-the-past",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "npm run build && wrangler dev --port 8787",
+    "test": "node --test src/server/*.test.mjs",
+    "deploy": "npm run build && npm test && wrangler deploy",
+    "check-ui": "node src/check-ui.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans-egyptian-hieroglyphs": "^5.3.1",
+    "@fontsource/noto-serif-kr": "^5.2.0",
+    "playwright-core": "^1.56.0",
+    "wrangler": "4.175.0"
+  }
+}

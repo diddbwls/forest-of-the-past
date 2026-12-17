@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d2a18">
+<meta name="description" content="숲속 오두막에서 고대 이집트 인물과 이야기를 나누고 지혜의 책을 펼쳐 보세요.">
+<title>과거의 숲 · 고대 이집트</title>
+<link rel="icon" href="/assets/lotus.svg">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 11v5.5M12 7.5v.3"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M2 11 12 2l10 9M5 9v12h14V9M10 21v-7h4v7M16 5V3h3v5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q5-1 10 2 5-3 10-2V4q-6-1-10 2v15"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1Q13 11 21 12Q13 13 12 23Q11 13 3 12Q11 11 12 1Z"/></symbol>
+</defs></svg>
+<main id="forest" aria-label="과거의 숲">
+<div id="camera">
+<div class="world">
+<picture><source media="(max-aspect-ratio: 9/10)" srcset="/assets/garden.webp"><img id="view" src="/assets/forest.webp" alt="" fetchpriority="high"></picture>
+<button class="place hut" data-open="people"><span><svg><use href="#house"/></svg>고민상담소<svg class="go"><use href="#next"/></svg></span></button>
+<button class="place stump" data-open="book"><span><svg><use href="#book"/></svg>지혜의 책<svg class="go"><use href="#next"/></svg></span></button>
+</div>
+</div>
+<div id="gate"></div>
+<canvas id="lights" aria-hidden="true"></canvas>
+<header>
+<button data-open="guide" aria-label="숲 안내"><svg><use href="#info"/></svg>숲 안내</button>
+<div class="tools">
+<button id="soundBtn" aria-pressed="false" aria-label="숲 소리"><svg><use href="#mute"/></svg><span>소리 켜기</span></button>
+<button data-open="saved" aria-label="책갈피"><svg><use href="#bookmark"/></svg><span>책갈피</span></button>
+</div>
+</header>
+<div class="intro">
+<div class="crest"><i></i><img src="/assets/lotus.svg" alt=""><i></i></div>
+<h1>과거의 숲</h1>
+<p>고대 이집트에서 건너온 이야기</p>
+</div>
+<footer><svg><use href="#star"/></svg>오두막이나 책을 눌러 보세요<svg><use href="#star"/></svg></footer>
+</main>
+<dialog id="sheet" aria-labelledby="title"><div id="shell"></div></dialog>
+
+<noscript>숲을 탐색하려면 자바스크립트를 켜 주세요.</noscript>
+</body></html>

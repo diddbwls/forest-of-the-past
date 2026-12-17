@@ -1,0 +1,10 @@
+.DS_Store
+.env*
+!.env.example
+.dev.vars*
+*.pem
+.wrangler/
+node_modules/
+dist/
+qa/
+*.log

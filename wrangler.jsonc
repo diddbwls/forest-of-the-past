@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "forest-of-the-past",
+  "main": "src/server/worker.mjs",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "BUDGET", "class_name": "CounselBudget" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CounselBudget"] }],
+  "observability": { "enabled": false }
+}
