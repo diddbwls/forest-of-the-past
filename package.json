@@ -6,12 +6,12 @@
     "build": "node src/build.mjs",
     "dev": "npm run build && wrangler dev --port 8787",
     "test": "node --test src/server/*.test.mjs",
-    "deploy": "npm run check && wrangler deploy",
     "check-ui": "node src/check-ui.mjs",
     "eda": "node src/eda.mjs",
-    "format": "prettier --write \"src/**/*.{mjs,js,css,html}\"",
-    "format:check": "prettier --check \"src/**/*.{mjs,js,css,html}\"",
-    "check": "npm run format:check && npm test && node src/eda.mjs --check && npm run build"
+    "format": "prettier --write \"src/**/*.{mjs,js,css,html}\" api/chat.js vercel.json",
+    "format:check": "prettier --check \"src/**/*.{mjs,js,css,html}\" api/chat.js vercel.json",
+    "check": "npm run format:check && npm test && node src/eda.mjs --check && npm run build",
+    "test:redis": "node --test src/redis-integration.mjs"
   },
   "devDependencies": {
     "@fontsource/noto-sans-egyptian-hieroglyphs": "^5.3.1",
@@ -24,5 +24,8 @@
     "singleQuote": true,
     "semi": false,
     "printWidth": 105
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

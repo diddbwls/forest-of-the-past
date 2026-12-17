@@ -5,35 +5,89 @@
 ## 숲 이용법
 
 - 숲길을 통과하는 동안 화면을 누르면 진입 연출을 건너뜁니다. 동작 줄이기 설정에서는 바로 숲을 엽니다.
-- 오두막에는 35명이 한 연대표에 보입니다. 가로축은 기원전 연대순으로 간격을 조정했고 세로로는 문명을 구분합니다. 초상을 누르면 바로 대화가 시작되고, 연결선을 누르거나 관계를 선택하면 기록을 읽을 수 있습니다. 점선은 저술·사상·정책의 연결을 뜻합니다.
+- 오두막에는 35명이 한 연대표에 보입니다. 가로축은 기원전 연대순으로 간격을 조정했고 세로로는 문명을 구분합니다. 인물을 누르면 바로 대화가 시작되고, 연결선을 누르거나 관계를 선택하면 기록을 읽을 수 있습니다. 점선은 저술·사상·정책의 연결을 뜻합니다.
 - 처음 만난 인물은 자기 말투로 인사한 뒤 별도 말풍선으로 고민을 묻습니다. 두 문장은 인물별로 미리 작성했고 API 호출은 사용자가 보낼 때만 시작합니다. 인사와 답장이 나오기 전에 점 세 개가 움직이고 글자가 차례로 나타납니다. 인물과 기록에서 문헌 요약의 확인 범위와 창작한 설정을 구분해 볼 수 있습니다.
 - 책은 마음속으로 고민을 정한 뒤 직접 넘깁니다. 표지가 열리고 여러 장이 넘어가며 확대됩니다. 왼쪽은 번역, 오른쪽은 작품과 대목, 출처 링크입니다. 좁은 화면에서는 위아래로 배치합니다. 고민을 읽거나 전송하지 않고 무작위로 한 대목을 고릅니다. 다시 펼치면 직전 12개는 제외합니다.
 
-## 로컬에서 열기
+## Vercel에 배포하기
 
-Node.js 22.13 이상과 npm을 사용하세요. 이 저장소의 루트가 project 폴더입니다.
+[이 저장소](https://github.com/diddbwls/forest-of-the-past)를 [Vercel에 가져오기](https://vercel.com/new)로 연결합니다. 웹 화면과 상담 API를 한 프로젝트에 배포합니다. 운영에 Cloudflare 계정은 필요하지 않습니다.
 
-1. 처음 받은 저장소에서는 `npm ci`를 실행합니다.
-2. 처음 복제한 경우 `cp -n .env.example .env`로 빈 키 파일을 만듭니다.
-3. `npm run dev`를 실행하고 [과거의 숲](http://localhost:8787/)을 엽니다. 소스나 데이터 변경 시 다시 빌드하세요.
-4. 지혜의 책과 상담자 소개, 인물별 출처에는 API 키가 필요하지 않습니다. 로컬에서 실제 대화를 시험할 때만 .env의 OPENAI_API_KEY= 뒤에 개발용 키를 넣고 서버를 재시작합니다. 운영 키와 저장소를 공유하지 않습니다.
+### 1. 프로젝트 연결
 
-## Git으로 공개하기
+- Root Directory는 저장소 루트(`./`), Framework Preset은 **Other**, Production Branch는 `main`으로 둡니다.
+- [vercel.json](vercel.json)이 빌드 명령 `npm run check`, 출력 폴더 `dist`, 상담 함수를 지정합니다. Node.js 22.x와 개발 의존성을 사용합니다.
+- 키 없이 먼저 배포해도 숲과 관계도, 인물별 인사, 지혜의 책은 작동합니다.
 
-1. project 자체를 GitHub 저장소 루트로 사용합니다. .env는 Git에서 제외되어야 합니다. [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)에서 이 저장소의 main 브랜치를 연결하고 Worker 이름을 `forest-of-the-past`로 지정합니다. 서버와 Durable Object가 필요하므로 GitHub Pages 전용 배포는 지원하지 않습니다.
-2. 빌드 명령은 `npm run check`, 배포 명령은 `npx wrangler deploy`입니다. 빌드 환경에서 개발 의존성을 설치하고 Node.js 22.13 이상을 사용합니다. 첫 배포는 키 없이도 됩니다. 프리뷰 브랜치에는 운영 키를 등록하지 마세요.
-3. [OpenAI 프로젝트](https://platform.openai.com/settings/)에서 이 서비스 전용 키를 만들고 가능한 경우 Limits → Spend → Monthly spend limit에서 2 USD와 Enforce a hard limit을 함께 설정합니다. 월별 한도는 초기화되며 적용에 지연이 있습니다.
-4. [Worker의 런타임 Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)에서 OPENAI_API_KEY를 Secret으로 등록하고 배포합니다. 키를 코드, 브라우저 변수, 빌드 출력에 넣지 마세요. 로컬 .env는 자동으로 올라가지 않습니다. CLI 사용 시 계정 인증 후 `npm run deploy`와 `npx wrangler secret put OPENAI_API_KEY`를 사용할 수도 있습니다.
-5. 배포 URL에서 지혜의 책, 상담자 선택과 짧은 테스트 질문으로 확인합니다. 지혜의 책은 앱에 포함한 카드만 열며 외부 언어 모델을 호출하지 않습니다.
+### 2. 운영 예산 준비
 
-## 운영 범위
+[Vercel Marketplace의 Redis 연동](https://vercel.com/docs/redis)에서 Upstash Redis 하나를 연결합니다. 운영 데이터베이스는 계속 같은 것을 사용하고 자동 키 삭제 정책을 끕니다.
 
-- [상담 서버와 예산 계산](src/server/README.md)에는 가정한 요금과 한계, 응답 길이, 개인정보 범위를 기록했습니다. 단일 운영 Worker에서 전 사용자가 누적 2달러의 추정 사용료를 공유합니다. 다음 달에도 자동 충전되지 않습니다. 저장소 삭제, 환경 추가, 다른 앱의 키 사용은 합산되지 않습니다. 단가 변경 시 서버의 단가를 재검토하세요.
-- 대화는 페이지 메모리에만 유지하며 최근 최대 7개 메시지를 전송합니다. 역할극은 전문가 상담을 대체할 수 없습니다. 일일 5회는 UTC 기준으로 같은 공인 IP가 공유합니다.
-- [인물별 문헌과 EDA](data/persona/readme.md)에 11개 자료 파일과 35명의 시대 분류 및 35건의 관계를 정리했습니다. [문헌 카드와 판본](data/wisdom/readme.md)에 11개 작품의 260개 구절과 판본별 번역 및 이용 조건을 기록했습니다.
-- 사용 화면, 서버, 검증 및 빌드 코드는 모두 src 아래에 있습니다. dist는 빌드 때 교체되는 정적 배포 파일입니다. Noto Serif KR과 Noto Sans Egyptian Hieroglyphs는 라이선스 파일과 함께 자체 호스팅합니다.
+**처음 운영을 시작할 때 한 번만** Upstash 콘솔의 Redis CLI에서 아래 명령을 실행합니다.
+
+```redis
+HSETNX forest:{counsel}:budget spent 0
+```
+
+[HSETNX](https://redis.io/docs/latest/commands/hsetnx/)는 새 필드를 만들면 1을 반환하고, 필드가 이미 있으면 기존 누적액을 유지하며 0을 반환합니다. 이전 환경의 사용액까지 포함하려면 최초 설정 시 0 대신 그 금액을 나노달러 단위로 올림해 입력합니다. 예를 들어 0.10달러는 100000000입니다. 운영 중 기록을 잃어버리면 금액을 확인하기 전까지 다시 초기화하지 마세요.
+
+### 3. 비밀값 등록
+
+Vercel 프로젝트의 **Settings → Environment Variables**에서 다음 값을 **Production**에만 설정합니다. 연동으로 자동 생성된 값은 중복 등록할 필요가 없습니다. 키와 토큰은 [Secret](https://vercel.com/docs/environment-variables/sensitive-environment-variables)으로 등록합니다.
+
+| 변수 | 값 |
+| --- | --- |
+| `OPENAI_API_KEY` | 이 서비스 전용 OpenAI API 키 |
+| `UPSTASH_REDIS_REST_URL` | Upstash의 HTTPS REST 주소. `KV_REST_API_URL`도 지원합니다. |
+| `UPSTASH_REDIS_REST_TOKEN` | 같은 데이터베이스의 쓰기 가능한 REST 토큰. `KV_REST_API_TOKEN`도 지원합니다. |
+
+Vercel [시스템 환경변수](https://vercel.com/docs/environment-variables/system-environment-variables)를 켜 두세요. 서버는 `VERCEL_ENV`가 `production`일 때만 유료 요청을 보냅니다. Preview에는 운영 키를 등록하지 마세요. 로컬 `.env`는 Git과 배포 파일에서 제외합니다.
+
+### 4. 배포 확인
+
+설정을 저장한 뒤 Production을 배포하거나 다시 배포합니다. 이후에는 [GitHub 연동](https://vercel.com/docs/git/vercel-for-github)을 통해 `main`에 푸시할 때마다 배포할 수 있습니다.
+
+1. 배포 주소에서 책 한 장을 펼치고 인물을 선택합니다. 이 과정에는 OpenAI 호출이 없습니다.
+2. 실제 상담을 확인할 때는 짧은 고민 하나를 보냅니다. 이 단계에는 비용이 발생합니다.
+3. Redis CLI에서 `HGETALL forest:{counsel}:budget`을 실행합니다. `spent`를 10억으로 나누면 예약액을 포함한 누적 추정 비용을 달러로 확인할 수 있습니다.
+
+| 응답 코드 | 확인할 내용 |
+| --- | --- |
+| `NO_KEY` | Production 배포 여부, 시스템 환경변수, 운영 키 등록 후 재배포 여부 |
+| `CONFIG` | Redis 주소, 쓰기 권한, 예산 필드 및 만료 설정, 함수 배포 오류 |
+| `BUDGET` | 잔액 부족 또는 정산 오류로 잠긴 상태. 누적 기록을 지우지 말고 사용량과 단가를 확인합니다. |
+| `RATE_LIMIT`, `BUSY` | 같은 공인 IP의 일일 한도 또는 전체 분당 한도 도달 |
+| `UPSTREAM` | OpenAI 키의 권한, 모델 접근 권한, 공급자 한도 또는 연결 상태 |
+
+## 비용과 운영 범위
+
+**운영 사이트의 모든 방문자가 OpenAI 상담 예산 2달러를 함께 씁니다.** 같은 Redis 기록을 유지하면 월이 바뀌거나 코드를 다시 배포해도 초기화되지 않습니다. 다음 요청의 예상 최대 비용이 잔액을 넘거나 Redis에서 예약을 확인할 수 없으면 유료 호출을 차단합니다. 지혜의 책은 계속 이용할 수 있습니다.
+
+- UTC 날짜를 기준으로 공인 IP당 하루 5회, 전체 분당 30회까지 상담할 수 있습니다. 사용자 입력은 500자, 답변은 300자까지입니다.
+- 앱이 집계하는 금액은 [보수적인 단가로 계산한 추정액](src/server/README.md)입니다. 로컬 실행, 별도 데이터베이스, 같은 키의 외부 사용, 세금, Vercel과 Redis 요금은 합산하지 않습니다.
+- 전용 키에 [OpenAI의 월간 강제 지출 한도](https://developers.openai.com/api/docs/guides/spend-limits)도 2달러로 설정할 수 있습니다. 공급자 측 제한은 매월 초기화되며 반영이 지연될 수 있습니다.
+- 상담 답변을 생성할 때 최근 메시지 최대 7개를 OpenAI로 전송합니다. 앱은 대화 원문을 서버에 저장하지 않습니다. 새로고침하면 대화는 사라지고 책갈피는 같은 브라우저에 남습니다. 상담 내용은 전문적인 진단이나 치료를 대신할 수 없습니다.
+
+## 로컬 실행
+
+Node.js 22.13 이상인 22.x 버전과 npm을 사용합니다.
+
+```sh
+npm ci
+cp -n .env.example .env
+npm run dev
+```
+
+[로컬 사이트](http://localhost:8787/)를 엽니다. `npm run dev`는 Wrangler 로컬 에뮬레이터와 기존 개발용 저장소를 사용합니다. 소스나 데이터를 바꾸면 다시 빌드합니다. 무료로 화면을 확인하려면 로컬 키를 비워 둡니다. 개발용 키를 넣고 서버를 재시작하면 실제 요금이 발생할 수 있습니다. 운영 키를 로컬과 공유하지 마세요.
+
+## 자료와 출처
+
+- [인물별 문헌과 탐색 분석](data/persona/readme.md)에 자료 파일 11개와 인물 35명, 관계 35건을 정리했습니다. 상담자의 말투와 인사는 기록에서 착안한 창작입니다.
+- [지혜의 책 판본과 이용 조건](data/wisdom/readme.md)에서 작품 11편과 구절 260개의 출처를 확인할 수 있습니다.
+- Noto Serif KR과 Noto Sans Egyptian Hieroglyphs는 라이선스 파일과 함께 제공합니다.
 
 ## 코드 구성
+
 
 | 경로 | 역할 |
 | --- | --- |
@@ -41,15 +95,17 @@ Node.js 22.13 이상과 npm을 사용하세요. 이 저장소의 루트가 proje
 | [forest.js](src/web/forest.js), [atlas.js](src/web/atlas.js) | 숲 연출과 관계도 |
 | [counselors.js](src/web/counselors.js), [dialogue.js](src/web/dialogue.js) | 인물별 대화와 입력 상태, 타이핑 효과 |
 | [library.js](src/web/library.js), [folio.js](src/web/folio.js) | 구절 뽑기, 출처, 책갈피, 책장 연출 |
-| [src/server/worker.mjs](src/server/worker.mjs), [chat.mjs](src/server/chat.mjs) | 요청 검증, 대화 이력 서명, 상담 API 호출 |
-| [scope.mjs](src/server/scope.mjs), [budget.mjs](src/server/budget.mjs) | 상담 범위, 응답 검증, 단가와 누적 예산 |
+| [api/chat.js](api/chat.js), [vercel.mjs](src/server/vercel.mjs) | Vercel 진입점과 운영 환경 설정 |
+| [chat.mjs](src/server/chat.mjs), [scope.mjs](src/server/scope.mjs) | 요청 검증, 대화 서명, 상담 범위와 응답 검사 |
+| [worker.mjs](src/server/worker.mjs), [local-ledger.mjs](src/server/local-ledger.mjs) | 로컬 개발 서버와 개발 예산 |
+| [redis.mjs](src/server/redis.mjs), [budget.mjs](src/server/budget.mjs) | 운영 예산 예약, 단가 계산, 정산 |
 | [src/catalog.mjs](src/catalog.mjs), [eda.mjs](src/eda.mjs), [build.mjs](src/build.mjs) | JSON 읽기, 인물 통계 생성, 배포 파일 생성 |
 
 ## 배포 전 검증
 
-- `npm run check`로 소스 형식, 서버와 데이터 테스트, 인물 통계 일치 여부, 정적 파일 빌드를 차례로 확인합니다. `npm run deploy`도 먼저 이 검사를 실행합니다.
+- `npm run check`로 소스 형식, 서버와 데이터 테스트, 인물 통계 일치 여부, 정적 파일 빌드를 차례로 확인합니다. Vercel도 배포 전에 이 검사를 실행합니다.
 - 형식 차이는 `npm run format`으로 정리합니다. 인물과 관계 데이터 수정 후에는 `npm run eda`로 통계 문서를 갱신하고 변경 내용을 검토합니다.
 - `npm test`는 서버와 데이터 테스트만 실행합니다. 상담 요청은 모의 응답을 사용합니다.
 - Chrome을 설치하고 `npm run dev`로 로컬 서버를 시작한 뒤 별도 터미널에서 `npm run check-ui`를 실행합니다. 화면 크기 6종에서 상담, 관계도, 책장과 책갈피를 검사합니다. 테스트 브라우저가 상담 요청을 가로채므로 유료 호출이 발생하지 않습니다.
 - 화면 캡처가 필요하면 `QA_DIR=qa npm run check-ui`를 사용합니다. 한 화면만 확인하려면 `CHECK_VIEWPORT=390x844 npm run check-ui`처럼 지정합니다. `qa/`는 Git에서 제외됩니다.
-- 빌드 후 `npx wrangler deploy --dry-run`으로 실제 배포 없이 서버 번들과 정적 리소스 바인딩을 확인합니다.
+- `npm run test:redis`는 `redis-server`와 `redis-cli`를 설치한 macOS 또는 Linux에서 실행합니다. 임시 Redis 인스턴스를 사용해 동시 요청과 중복 정산을 검증합니다. 운영 저장소에는 접근하지 않습니다.

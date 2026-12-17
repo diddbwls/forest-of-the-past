@@ -532,6 +532,22 @@ small,
 .guide article {
   line-height: 1.85;
 }
+.conversation-badge {
+  width: fit-content;
+  margin: 8px auto 0;
+  padding: 6px 15px;
+  border: 1px solid #c7d4bd;
+  border-radius: 20px;
+  background: #edf2e4;
+  color: #34543e;
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+}
+.conversation-badge + h4 {
+  margin-top: 16px;
+}
 .forest-guide ul {
   margin: 0;
   padding-inline-start: 1.3em;
@@ -547,9 +563,6 @@ small,
 }
 .forest-guide ul + p {
   margin-top: 0.9em;
-}
-.forest-guide p:not(.credits) {
-  margin-bottom: 0.5em;
 }
 .glyphs {
   font-size: 26px;

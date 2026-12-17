@@ -238,7 +238,7 @@ export function atlas(people, relations) {
   function record() {
     if (select.value === '') {
       dim()
-      inspect.textContent = '초상을 누르면 바로 대화가 시작돼요. 연결선을 누르면 기록을 읽을 수 있어요.'
+      inspect.textContent = '인물을 누르면 바로 대화가 시작돼요. 연결선을 누르면 기록을 읽을 수 있어요.'
       return
     }
     const r = relations[+select.value]

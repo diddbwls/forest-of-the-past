@@ -63,7 +63,7 @@ try {
           body: JSON.stringify(json),
         })
         const res = await handleChat(request, {
-          ASSETS: { fetch: async () => new Response(personaData) },
+          personas: async () => JSON.parse(personaData),
         })
         return route.fulfill({ status: res.status, json: await res.json() })
       }
@@ -316,9 +316,26 @@ try {
     await click('[data-open=reveal]')
     assert.notEqual(await p.textContent('blockquote'), quote)
     await esc()
+    if (width === 390) {
+      await p.reload()
+      await click('header [data-open=saved]')
+      await click('.savedItem')
+      assert.equal(await p.textContent('blockquote'), quote)
+      assert.equal(await p.getAttribute('#mark', 'aria-pressed'), 'true')
+      await esc()
+      await click('.hut')
+      await click('.person[data-person=imhotep]')
+      assert.equal(await p.locator('#log .user, #log .assistant').count(), 0)
+      await esc()
+    }
     await click('header [data-open=guide]')
     await p.waitForSelector('.forest-guide')
     const guide = await p.innerText('.forest-guide')
+    const badge = await p.innerText('.forest-guide h3 + .conversation-badge')
+    assert.equal(badge, '이 숲은 대화를 보관하지 않아요. 새로고침하면 고민과 함께 사라집니다.')
+    assert.equal(guide.match(/대화를 보관하지/g)?.length, 1)
+    assert.match(guide, /연대표에서 인물을 누르고/)
+    assert.match(await p.innerText('.forest-guide ul:last-of-type li:first-child'), /지혜가 담겨 있어요/)
     assert.equal(await p.locator('.forest-guide ul').count(), 2)
     assert.doesNotMatch(guide, /·|AI 역할극|OpenAI|개인정보|감수 전/)
     for (const region of ['이집트', '중국', '인도', '그리스', '로마']) assert(guide.includes(region))

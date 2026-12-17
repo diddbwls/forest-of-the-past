@@ -7,7 +7,7 @@ import {
   scopeInstructions,
 } from './scope.mjs'
 
-import { MODEL, SERVICE_TIER, TOKEN_LIMIT, estimateReservation, reserve, settle } from './budget.mjs'
+import { MODEL, SERVICE_TIER, TOKEN_LIMIT, estimateReservation, settlement } from './budget.mjs'
 const HISTORY_SIZE = 6
 const REPLY_LIMIT = 300
 const MAX_BODY = 32_768
@@ -115,7 +115,6 @@ async function verifiedMessages(chat, client, secret) {
 
 export async function route(request, env) {
   const url = new URL(request.url)
-  if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
   if (url.pathname !== '/api/chat') return failure('UNKNOWN')
   if (request.method !== 'POST') return failure('METHOD')
   const origin = request.headers.get('origin')
@@ -124,9 +123,7 @@ export async function route(request, env) {
     return failure('FORBIDDEN')
   const chat = await readChat(request).catch(() => null)
   if (!chat) return failure('INVALID')
-  const asset = await env.ASSETS.fetch('https://assets.local/data/personas.json')
-  if (!asset.ok) return failure('CONFIG')
-  const persona = (await asset.json()).find((p) => p.id === chat.personaId)
+  const persona = (await env.personas()).find((p) => p.id === chat.personaId)
   if (!persona) return failure('INVALID')
   if (
     risk.test(
@@ -143,13 +140,9 @@ export async function route(request, env) {
   const key = env.OPENAI_API_KEY?.trim()
   if (!key) return failure('NO_KEY')
   const secret = await signingKey(key)
-  const client = await visitor(request.headers.get('cf-connecting-ip') || 'local', secret)
+  const client = await visitor(env.ip || 'local', secret)
   const messages = await verifiedMessages(chat, client, secret)
-  const stub = env.BUDGET.get(env.BUDGET.idFromName('global-lifetime'))
-  const response = await stub.fetch('https://internal.local/counsel', {
-    method: 'POST',
-    body: JSON.stringify({ client, persona, messages }),
-  })
+  const response = await env.dispatch({ client, persona, messages })
   if (!response.ok) return response
   const data = await response.json()
   if (data.identity) return json(identityReply(persona, chat.identityFollowUp))
@@ -231,13 +224,12 @@ function limitReply(text) {
   return complete?.[1] || short.trimEnd() + '…'
 }
 
-export async function counsel(storage, key, client, persona, messages, send = fetch) {
+export async function counsel(ledger, key, client, persona, messages, send = fetch) {
   const payload = makePayload(persona, messages)
   const amount = estimateReservation(payload)
   if (amount === null) return failure('INVALID')
-  const block = reserve(storage, client, amount)
+  const block = await ledger.reserve(client, amount)
   if (block) return failure(block)
-  await storage.sync()
   let result
   try {
     const api = await send('https://api.openai.com/v1/responses', {
@@ -254,7 +246,8 @@ export async function counsel(storage, key, client, persona, messages, send = fe
     return failure('UPSTREAM')
   }
   if (!result || typeof result !== 'object') return failure('UPSTREAM')
-  settle(storage, amount, result)
+  const cost = settlement(amount, result)
+  if (cost !== null) await ledger.settle(amount, cost)
   const answer = readDecision(result, payload.instructions)
   if (answer?.safety) return json({ reply: support, safety: true })
   if (answer?.identity) return json({ identity: true })

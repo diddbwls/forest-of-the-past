@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { route, counsel } from './chat.mjs'
+import { localLedger } from './local-ledger.mjs'
 import { LIMIT } from './budget.mjs'
 
 const persona = {
@@ -31,7 +32,7 @@ function request(body, headers) {
     body: JSON.stringify({ personaId: 'test', messages, ...body }),
   })
 }
-const mockAssets = { fetch: async () => Response.json([persona]) }
+const mockPersonas = async () => [persona]
 const result = (reply = '괜찮아', decision = 'counsel') =>
   Response.json({
     status: 'completed',
@@ -47,10 +48,10 @@ const result = (reply = '괜찮아', decision = 'counsel') =>
     usage: { input_tokens: 111, output_tokens: 17 },
   })
 const call = (storage, transport, client = 'abc') =>
-  counsel(storage, 'mock', client, persona, messages, transport)
+  counsel(localLedger(storage), 'mock', client, persona, messages, transport)
 
 test('blocks missing credentials, foreign origins, model-injected roles, oversized input and invalid personas', async () => {
-  const env = { ASSETS: mockAssets }
+  const env = { personas: mockPersonas }
   const code = async (r) => (await (await route(r, env)).json()).code
   assert.equal(await code(request()), 'NO_KEY')
   assert.equal(await code(request({}, { origin: 'https://other.local' })), 'FORBIDDEN')
@@ -70,34 +71,32 @@ test('blocks missing credentials, foreign origins, model-injected roles, oversiz
 
 test('crisis response needs no API call', async () => {
   const reply = await route(request({ messages: [{ role: 'user', content: '죽고 싶어요' }] }), {
-    ASSETS: mockAssets,
+    personas: mockPersonas,
   })
   assert.equal((await reply.json()).safety, true)
 })
 
-test('server owns the persona, model, history length, output caps and static paths', async () => {
+test('server owns the persona, model, history length and output caps', async () => {
   const storage = memory()
   let payload
   const env = {
     OPENAI_API_KEY: 'mock',
-    ASSETS: mockAssets,
-    BUDGET: {
-      idFromName: (name) => name,
-      get(name) {
-        assert.equal(name, 'global-lifetime')
-        return {
-          fetch: (_, options) => {
-            const data = JSON.parse(options.body)
-            assert.equal(data.persona.name, persona.name)
-            assert.deepEqual(data.messages, messages)
-            assert.equal(data.client.length, 32)
-            return counsel(storage, 'mock', data.client, data.persona, data.messages, (_, opts) => {
-              payload = JSON.parse(opts.body)
-              return result('🌙'.repeat(400))
-            })
-          },
-        }
-      },
+    personas: mockPersonas,
+    dispatch: (data) => {
+      assert.equal(data.persona.name, persona.name)
+      assert.deepEqual(data.messages, messages)
+      assert.equal(data.client.length, 32)
+      return counsel(
+        localLedger(storage),
+        'mock',
+        data.client,
+        data.persona,
+        data.messages,
+        (_, opts) => {
+          payload = JSON.parse(opts.body)
+          return result('🌙'.repeat(400))
+        },
+      )
     },
   }
   const ret = await route(
@@ -119,7 +118,6 @@ test('server owns the persona, model, history length, output caps and static pat
   assert.ok(payload.instructions.includes('역사 근거'))
   assert.ok(!payload.instructions.includes('일부만 확인한 연대'))
   assert.equal(storage.kv.get('spent'), 111 * 150 + 17 * 600)
-  assert.deepEqual(await (await route(new Request('https://test.local/book'), env)).json(), [persona])
 })
 
 test('exact shared limit: parallel callers cannot both reserve the remaining single call', async () => {
@@ -174,8 +172,8 @@ test('five calls per IP and global limit across different visitors', async () =>
 
 const user = (content) => ({ role: 'user', content })
 const other = { ...persona, id: 'another', name: '공자' }
-const profiles = { fetch: async () => Response.json([persona, other]) }
-const ask = async (content, extra = {}, env = { ASSETS: profiles }) =>
+const profiles = async () => [persona, other]
+const ask = async (content, extra = {}, env = { personas: profiles }) =>
   (await route(request({ messages: [user(content)], ...extra }), env)).json()
 
 test('obvious unrelated work and instruction changes stop before key, quota and provider', async () => {
@@ -248,17 +246,11 @@ test('genuine concerns, quoted speech and short replies remain eligible for coun
 function mockWorker(send) {
   const seen = []
   const env = {
-    ASSETS: profiles,
+    personas: profiles,
     OPENAI_API_KEY: 'mock',
-    BUDGET: {
-      idFromName: (n) => n,
-      get: () => ({
-        fetch: (_, opts) => {
-          const data = JSON.parse(opts.body)
-          seen.push(data.messages)
-          return counsel(memory(), 'mock', data.client, data.persona, data.messages, send)
-        },
-      }),
+    dispatch: (data) => {
+      seen.push(data.messages)
+      return counsel(localLedger(memory()), 'mock', data.client, data.persona, data.messages, send)
     },
   }
   return { env, seen }
@@ -290,10 +282,7 @@ test('only server-authenticated exchanges survive in history, at most three pair
     assert.deepEqual(seen.at(-1), [current])
     assert.equal(response.historySize, 2)
   }
-  await route(
-    request({ messages: [...turns, current], proof }, { 'cf-connecting-ip': '192.0.2.1' }),
-    env,
-  )
+  await route(request({ messages: [...turns, current], proof }), { ...env, ip: '192.0.2.1' })
   assert.deepEqual(seen.at(-1), [current])
 })
 
@@ -351,7 +340,7 @@ test('a changed model or service tier halts dispatch even without usage and with
 test('an oversized prompt never makes a reservation or calls the provider', async () => {
   const storage = memory()
   const oversized = { ...persona, voice: '가'.repeat(9000) }
-  const response = await counsel(storage, 'mock', 'visitor', oversized, messages, () =>
+  const response = await counsel(localLedger(storage), 'mock', 'visitor', oversized, messages, () =>
     assert.fail('unexpected send'),
   )
   assert.equal((await response.json()).code, 'INVALID')
