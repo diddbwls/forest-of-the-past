@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { route, counsel } from './chat.mjs'
 import { localLedger } from './local-ledger.mjs'
+import { readPeople } from '../catalog.mjs'
 import { LIMIT } from './budget.mjs'
 
 const persona = {
@@ -14,8 +15,13 @@ const persona = {
   invitation: '어떤 고민인가요?',
   voice: '차분한 말투',
   evidence: [
-    { title: '사료', detail: '역사 근거', review: '본문 대조' },
-    { title: '주석', detail: '일부만 확인한 연대', review: '부분 대조' },
+    { title: '사료', detail: '역사 근거', counselExample: '기록에서 착안한 대사', review: '본문 대조' },
+    {
+      title: '주석',
+      detail: '일부만 확인한 연대',
+      counselExample: '근거가 부족한 대사',
+      review: '부분 대조',
+    },
   ],
 }
 const messages = [{ role: 'user', content: '내일 시험인데 잠이 안 와' }]
@@ -107,11 +113,33 @@ test('server owns the persona, model, history length and output caps', async () 
   assert.deepEqual(JSON.parse(payload.input), { history: [], current: messages[0].content })
   assert.ok(!payload.instructions.includes(messages[0].content))
   assert.equal(payload.max_output_tokens, 300)
-  for (const key of ['personality', 'voice', 'greeting', 'invitation'])
+  for (const key of ['personality', 'voice', 'outlook', 'greeting', 'invitation'])
     assert.ok(payload.instructions.includes(persona[key]))
   assert.ok(payload.instructions.includes('역사 근거'))
+  assert.ok(payload.instructions.includes('기록에서 착안한 대사'))
+  assert.ok(!payload.instructions.includes('근거가 부족한 대사'))
   assert.ok(!payload.instructions.includes('일부만 확인한 연대'))
   assert.equal(storage.kv.get('spent'), 111 * 150 + 17 * 600)
+})
+
+test('each voice and its analogies fit a full seven-message Korean conversation', async () => {
+  const { personas } = await readPeople()
+  const turns = Array.from({ length: 7 }, (_, i) =>
+    i % 2
+      ? { role: 'assistant', content: '나'.repeat(300) }
+      : { role: 'user', content: '가'.repeat(500) },
+  )
+  for (const p of personas) {
+    let payload
+    const res = await counsel(localLedger(memory()), 'mock', p, turns, (_, opts) => {
+      payload = JSON.parse(opts.body)
+      return result()
+    })
+    assert.equal(res.status, 200, p.id)
+    assert.ok(payload.instructions.includes(JSON.stringify(p.voice)), p.id)
+    for (const e of p.evidence.filter((e) => e.counselExample))
+      assert.ok(payload.instructions.includes(JSON.stringify(e.counselExample)), p.id)
+  }
 })
 
 test('exact shared limit: parallel callers cannot both reserve the remaining single call', async () => {
@@ -169,7 +197,13 @@ test('one visitor can keep talking beyond 100 calls while budget remains', async
 })
 
 const user = (content) => ({ role: 'user', content })
-const other = { ...persona, id: 'another', name: '공자' }
+const other = {
+  ...persona,
+  id: 'another',
+  name: '공자',
+  introduction: '나는 공자요.',
+  outlook: '가르침은 제자의 걸음에 맞춰야 하오.',
+}
 const profiles = async () => [persona, other]
 const ask = async (content, extra = {}, env = { personas: profiles }) =>
   (await route(request({ messages: [user(content)], ...extra }), env)).json()
@@ -215,7 +249,7 @@ test('an identity question or a persistent follow-up uses the selected character
   ]) {
     const r = await ask(q, { personaId: 'another', identityFollowUp: true })
     assert.equal(r.identity, true, q)
-    assert.match(r.reply, /공자/)
+    assert.equal(r.reply, other.introduction + ' ' + other.outlook)
     assert.doesNotMatch(r.reply, /gpt|openai|모델|프롬프트|API/i)
     assert.equal(r.proof, undefined)
   }

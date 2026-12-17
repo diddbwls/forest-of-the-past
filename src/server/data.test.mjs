@@ -37,6 +37,19 @@ test('every advisor has a distinct portrait, dated profile and evidence', () => 
     )
   }
 })
+test('each advisor has original examples attached only to checked records', () => {
+  const examples = new Set()
+  for (const p of people) {
+    assert(Array.from(p.introduction + ' ' + p.invitation).length <= 300, p.id)
+    const records = p.evidence.filter((e) => e.counselExample !== undefined)
+    assert(records.length > 0, p.id)
+    for (const e of records) {
+      assert.equal(e.review, '본문 대조', p.id)
+      assert(e.counselExample.trim() && !examples.has(e.counselExample), p.id)
+      examples.add(e.counselExample)
+    }
+  }
+})
 test('the timeline covers all advisors in chronological order and the correct band', () => {
   assert.deepEqual(new Set(Object.keys(slots)), names)
   for (const p of people) {

@@ -78,7 +78,14 @@ out(
     '다. 비슷한 낱말을 통합하지 않았다.\n',
 )
 out(
-  '각 JSON의 evidence는 기록의 한국어 요약이다. lens는 창작한 상담 방향, interpretation은 그 발상에 이른 이유다. personality(상담 성격), greeting(첫인사), introduction(기록을 바탕으로 쓴 자기소개), outlook(성격과 소신을 드러내는 말), invitation(고민을 묻는 말), voice(응답 지침) 및 초상은 창작물이다. 실제 발언이나 심리검사 결과로 사용할 수 없다. limits에는 사료만으로 단정하기 어려운 지점을 적었다.\n',
+  '각 JSON의 evidence[].detail에는 기록을 한국어로 요약해 두었다. lens는 창작한 상담 방향, interpretation은 그 발상에 이른 이유다. personality(상담 성격), greeting(첫인사), introduction(기록을 바탕으로 쓴 자기소개), outlook(성격과 소신을 드러내는 말), invitation(고민을 묻는 말), voice(응답 지침) 및 초상은 창작물이다. 실제 발언이나 심리검사 결과로 사용할 수 없다. limits에는 사료만으로 단정하기 어려운 지점을 적었다.\n',
+)
+out(
+  '인물 ' +
+    people.filter((p) => p.evidence.some((e) => e.counselExample)).length +
+    '명의 자료에 상담 예시(evidence[].counselExample) ' +
+    evidence.filter((e) => e.counselExample).length +
+    '개를 덧붙였다. 본문과 대조한 기록을 바탕으로 각 인물이 자신의 경험이나 사상에 빗대어 고민에 답하는 장면을 상상해 쓴 대사다. 실제 발언을 인용한 대목은 없다.\n',
 )
 out(
   '각 근거의 review를 집계하면 ' +
