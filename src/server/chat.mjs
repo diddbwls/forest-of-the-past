@@ -8,7 +8,14 @@ import {
   scopeInstructions,
 } from './scope.mjs'
 
-import { MODEL, SERVICE_TIER, TOKEN_LIMIT, estimateReservation, settlement } from './budget.mjs'
+import {
+  DAILY_CALLS,
+  MODEL,
+  SERVICE_TIER,
+  TOKEN_LIMIT,
+  estimateReservation,
+  settlement,
+} from './budget.mjs'
 const HISTORY_SIZE = 6
 const REPLY_LIMIT = 300
 const MAX_BODY = 32_768
@@ -16,7 +23,10 @@ const bytes = new TextEncoder()
 const errors = {
   NO_KEY: [503, '아직 상담소 문을 열지 않았어요. 그동안 지혜의 책을 펼쳐 보세요.'],
   BUDGET: [429, '준비한 상담 예산을 모두 사용했어요. 지혜의 책은 계속 열려 있어요.'],
-  RATE_LIMIT: [429, '잠시 쉬어갈 시간이에요. 한 네트워크에서 하루 다섯 번까지 상담할 수 있어요.'],
+  RATE_LIMIT: [
+    429,
+    `이 네트워크에서 하루 상담 한도 ${DAILY_CALLS}회를 모두 사용했어요. 한국 시간으로 오전 9시에 다시 상담할 수 있어요.`,
+  ],
   BUSY: [429, '지금 찾아온 분이 많아요. 잠시 후 다시 들러 주세요.'],
   INVALID: [400, '고민을 1자 이상 500자 이내로 적어 주세요.'],
   CONFIG: [503, '상담소를 준비 중이에요. 잠시 후 다시 들러 주세요.'],

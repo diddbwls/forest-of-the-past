@@ -7,7 +7,7 @@ export const TOKEN_LIMIT = 300
 export const SERVICE_TIER = 'default'
 export const LIMIT = 2_000_000_000
 
-export const DAILY_CALLS = 5
+export const DAILY_CALLS = 20
 export const MINUTE_CALLS = 30
 
 const bytes = new TextEncoder()

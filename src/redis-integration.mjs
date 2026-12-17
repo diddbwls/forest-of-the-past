@@ -9,7 +9,7 @@ import { once } from 'node:events'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { redisLedger } from './server/redis.mjs'
-import { LIMIT } from './server/budget.mjs'
+import { DAILY_CALLS, LIMIT } from './server/budget.mjs'
 
 test('Redis serializes the last reservation, protects refunds, and shares rate limits', async (t) => {
   const directory = await mkdtemp(join(tmpdir(), 'forest-'))
@@ -65,7 +65,10 @@ test('Redis serializes the last reservation, protects refunds, and shares rate l
   assert.equal(await spent(), LIMIT - 60)
   assert.equal(await ledger().reserve('test2', 61), 'BUDGET')
   await command('HSET', db, 'spent', 0)
-  const concurrent = await Promise.all(Array.from({ length: 7 }, () => ledger().reserve('same', 50)))
+  const concurrent = await Promise.all(
+    Array.from({ length: DAILY_CALLS + 2 }, () => ledger().reserve('same', 50)),
+  )
+  assert.equal(concurrent.filter((r) => r === null).length, DAILY_CALLS)
   assert.equal(concurrent.filter((r) => r === 'RATE_LIMIT').length, 2)
   const pending = ledger(),
     changed = ledger()

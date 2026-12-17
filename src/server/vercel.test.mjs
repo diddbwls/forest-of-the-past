@@ -132,5 +132,6 @@ test('one backend call between reservation and settlement, no conversation in Re
   assert.equal(reserve.body[7], settle.body[5])
   assert.equal(settle.body[6], 27000)
   assert.equal(reserve.body[8], LIMIT)
+  assert.deepEqual(reserve.body.slice(9), [30, 20])
   assert.equal(LIMIT, 2_000_000_000)
 })
