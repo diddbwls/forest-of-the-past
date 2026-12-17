@@ -514,7 +514,11 @@ small,
   margin: 24px 0 0;
 }
 .credits a {
+  white-space: nowrap;
   font-size: inherit;
+}
+.credits a + a {
+  margin-inline-start: 0.6em;
 }
 .guide .face,
 .guide img {
@@ -527,6 +531,25 @@ small,
 }
 .guide article {
   line-height: 1.85;
+}
+.forest-guide ul {
+  margin: 0;
+  padding-inline-start: 1.3em;
+}
+.forest-guide li {
+  padding-inline-start: 0.2em;
+}
+.forest-guide li + li {
+  margin-top: 0.35em;
+}
+.forest-guide li::marker {
+  color: var(--tea);
+}
+.forest-guide ul + p {
+  margin-top: 0.9em;
+}
+.forest-guide p:not(.credits) {
+  margin-bottom: 0.5em;
 }
 .glyphs {
   font-size: 26px;

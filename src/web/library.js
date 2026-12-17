@@ -2,16 +2,12 @@ import { $, btn, esc, frame, icon, link } from './ui.js'
 import { fanPages } from './folio.js'
 
 export const egyptCredit =
-  'Peter Dils 편집 · Simon D. Schweitzer 변환 · ' +
+  '이집트 문헌은 Peter Dils가 편집하고 Simon D. Schweitzer가 XML로 변환했어요.<br>' +
   link('https://github.com/simondschweitzer/aed-tei', 'AED-TEI (2019)') +
-  ' · ' +
+  ' ' +
   link('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0')
-const sources = (c) =>
-  '<p class="credits">' +
-  (c.language === 'de' ? egyptCredit : esc(c.credit)) +
-  '<br>' +
-  esc(c.edition) +
-  '에서 고른 대목을 한국어로 옮겼어요. 번역과 오늘의 해석은 AI가 작성했고 전문가 감수 전이에요.</p>'
+
+const sources = (c) => `<p class="credits">${c.language === 'de' ? egyptCredit : esc(c.credit)}</p>`
 
 export function createLibrary(cards) {
   const byId = new Map(cards.map((card) => [card.id, card]))
