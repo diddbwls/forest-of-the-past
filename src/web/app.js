@@ -9,7 +9,8 @@ const esc=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'
 const byId=(list,id)=>list.find(x=>x.id===id)
 const btn=(key,label,cls='text')=>'<button class="'+cls+'" data-open="'+key+'">'+label+'</button>'
-const sources='<p class="credits">Peter Dils 편집 · Simon D. Schweitzer, '+link('https://github.com/simondschweitzer/aed-tei','AED-TEI (2019)')+' · '+link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')+'<br>독일어 판본에서 한국어로 옮기고 오늘의 해석을 덧붙였어요. 번역과 해석은 AI가 작성했고 이집트학 전문가의 감수 전이에요.</p>'
+const egyptCredit='Peter Dils 편집 · Simon D. Schweitzer 변환 · '+link('https://github.com/simondschweitzer/aed-tei','AED-TEI (2019)')+' · '+link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')
+const sources=c=>'<p class="credits">'+(c.language==='de'?egyptCredit:esc(c.credit))+'<br>'+esc(c.edition)+'에서 고른 대목을 한국어로 옮겼어요. 번역과 오늘의 해석은 AI가 작성했고 전문가 감수 전이에요.</p>'
 let page, people, relations, cards, current, history=[], saved=[], active, fromSaved=false
 let chats=new Map(), memoryOnly=false
 try{const v=JSON.parse(localStorage.getItem('forest:saved')||'[]');if(Array.isArray(v))saved=v}catch{memoryOnly=true}
@@ -32,7 +33,7 @@ function guide(){
   frame('guide','숲 안내','<article><img width="56" src="/assets/lotus.svg" alt=""><h3>과거의 숲에 오신 걸 환영해요</h3>'+
     '<h4>오두막의 고민상담소</h4><p>이집트와 고대 중국, 그리스·로마의 인물에게 말을 걸어 보세요. 연대표의 초상을 누르면 대화가 시작돼요. 연결선을 누르거나 관계별 근거를 선택해 기록을 읽어 보세요. 연도는 생년·활동기나 작품과 사본의 시기를 쓰고, 이름이 겹치지 않게 시대별 간격을 조정했어요. 초상과 상담 말투는 기록을 바탕으로 새로 만들었어요. 인물마다 ‘인물과 기록’에서 근거를 볼 수 있어요.</p>'+
     '<p>AI 역할극은 실제 어록이나 전문 상담과 달라요. 답변을 위해 최근 대화 최대 7개가 OpenAI에 전송돼요. 개인정보는 적지 마세요. 이 사이트는 대화를 서버에 보관하지 않아요. 새로고침하면 대화가 사라져요.</p>'+
-    '<h4>그루터기의 지혜의 책</h4><p>마음속으로 고민을 떠올리고 준비가 되면 책을 넘겨 보세요. 두 편의 고대 이집트 교훈문학에서 한 대목을 무작위로 펼쳐요. 책갈피는 이 브라우저에만 남아요. 상담소가 쉬는 날에도 책은 열려 있어요.</p>'+sources+'</article>')
+    '<h4>그루터기의 지혜의 책</h4><p>마음속으로 고민을 떠올리고 준비가 되면 책을 넘겨 보세요. 고대 이집트·중국·인도·그리스·로마 문헌에서 한 대목을 무작위로 펼쳐요. 출처 쪽에서 판본과 번역을 확인할 수 있어요. 책갈피는 이 브라우저에만 남아요. 상담소가 쉬는 날에도 책은 열려 있어요.</p><p class="credits">이집트 문헌은 독일어판에서 옮겼어요. '+egyptCredit+'<br>그 밖의 문헌은 Project Gutenberg, SuttaCentral, The Latin Library의 전자판을 참고했어요.</p></article>')
 }
 function gallery(){
   atlas({people,relations,frame,link,esc})
@@ -41,17 +42,17 @@ function evidence(back='chat'){
   const p=active
   frame('guide','인물과 기록','<article>'+portrait(p)+'<h3>'+esc(p.name)+'</h3><p class="sub">'+[p.era,p.role,p.kind].map(esc).join(' · ')+
     '</p><p>'+esc(p.dating)+'</p><h4>기록에 남은 이야기</h4>'+p.evidence.map(e=>'<p><small>'+esc(e.review||'확인 중')+'</small> · '+esc(e.detail)+'<br>'+link(e.url,e.title)+'</p>').join('')+
-    '<h4>첫인사와 말투 · 창작 설정</h4><p>“'+esc(p.greeting)+'”</p><p>기록에서 착안해 만든 첫인사예요. 다음은 상담 방향을 정한 이유예요.</p><p><strong>'+esc(p.lens)+'</strong><br>'+esc(p.interpretation)+'</p><p>'+esc(p.limits)+'</p>'+btn('chat','대화로 돌아가기','solid')+'</article>',back)
+    '<h4>성격과 말투 · 창작 설정</h4><p><strong>'+esc(p.personality)+'</strong></p><p>“'+esc(p.greeting)+'”<br>“'+esc(p.invitation)+'”</p><p>문헌에서 착안해 만든 상담자예요. 실제 성격과 발언은 알 수 없어요.</p><p><strong>'+esc(p.lens)+'</strong><br>'+esc(p.interpretation)+'</p><p>'+esc(p.limits)+'</p>'+btn('chat','대화로 돌아가기','solid')+'</article>',back)
 }
 function transcript(chat){
   if(page!=='chat'||chat!==chats.get(active.id))return
-  renderChat({chat,greeting:active.greeting,esc,btn})
+  renderChat({chat,greeting:active.greeting,invitation:active.invitation,esc,btn})
 }
 function chatView(){
   const p=active
   if(!chats.has(p.id)){
     const first={messages:[],draft:''}
-    reveal(first,p.greeting)
+    reveal(first,p.greeting,performance.now(),p.invitation)
     chats.set(p.id,first)
   }
   const chat=chats.get(p.id)
@@ -120,11 +121,10 @@ function markLabel(){
 }
 function book(){
   const c=current
-  const papyrus=c.id.startsWith('P')?'프리스 파피루스':'대영박물관 파피루스 EA 10474'
-  frame('reader','지혜의 책','<div class="spread"><article class="leaf left"><small>고대 이집트 · '+esc(c.topic)+'</small>'+
+  frame('reader','지혜의 책','<div class="spread"><article class="leaf left"><small>'+esc(c.region)+' · '+esc(c.topic)+'</small>'+
     '<img src="/assets/lotus.svg" width="64" alt=""><blockquote>'+esc(c.text)+'</blockquote></article>'+
-    '<article class="leaf right"><small>이 구절의 출처</small><h3>『'+esc(c.work)+'』</h3><cite>'+papyrus+'<br>'+esc(c.location)+'</cite>'+
-    '<div class="sourceDetail">Peter Dils 편집 · AED-TEI (2019)<br>'+link(c.source,'해당 구절 확인')+'</div>'+btn('source','문헌과 번역 보기')+'</article></div>'+
+    '<article class="leaf right"><small>이 구절의 출처</small><h3>『'+esc(c.work)+'』</h3><cite>'+esc(c.witness)+'<br>'+esc(c.location)+'</cite>'+
+    '<div class="sourceDetail">'+esc(c.credit)+'<br>'+link(c.source,'해당 구절 확인')+'</div>'+btn('source','문헌과 번역 보기')+'</article></div>'+
     '<div class="booknav"><button id="mark" data-open="mark"></button>'+btn('book','다른 고민 떠올리기'+icon('next'),'turn')+'</div><small id="saveNote" role="status"></small>',fromSaved?'saved':'')
   markLabel()
 }
@@ -132,8 +132,9 @@ function source(){
   const c=current
   frame('guide','문헌과 번역','<article><h3>'+esc(c.work)+' '+esc(c.location)+'</h3>'+
     (c.hieroglyphs?'<h4>상형문자 부호</h4><p class="glyphs">'+esc(c.hieroglyphs)+'</p>':'')+
-    '<h4>고대 이집트어를 옮겨 쓴 표기</h4><p>'+esc(c.transliteration)+'</p><h4>독일어 판본</h4><p lang="de">'+esc(c.original)+'</p>'+
-    '<h4>한국어 번역</h4><p>'+esc(c.text)+'</p><h4>오늘의 해석 · 창작</h4><p>'+esc(c.interpretation)+'</p>'+link(c.source,'판본의 해당 구절')+sources+'</article>','reading')
+    (c.transliteration?'<h4>고대 이집트어를 옮겨 쓴 표기</h4><p>'+esc(c.transliteration)+'</p>':'')+
+    '<h4>'+esc(c.edition)+'</h4><p class="passage" lang="'+esc(c.language)+'">'+esc(c.original)+'</p>'+
+    '<h4>한국어 번역</h4><p>'+esc(c.text)+'</p><h4>오늘의 해석 · 창작</h4><p>'+esc(c.interpretation)+'</p>'+link(c.source,'판본의 해당 구절')+sources(c)+'</article>','reading')
 }
 function bookmarks(){
   const list=saved.map(id=>byId(cards,id)).filter(Boolean)

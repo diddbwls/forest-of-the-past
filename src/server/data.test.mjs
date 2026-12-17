@@ -14,7 +14,11 @@ const names=new Set(people.map(p=>p.id))
 test('every advisor has a distinct portrait, dated profile and evidence',()=>{
   assert.equal(names.size,people.length)
   assert.equal(new Set(people.map(portrait)).size,people.length)
+  for(const key of ['personality','voice','greeting','invitation']){
+    assert.equal(new Set(people.map(p=>p[key])).size,people.length,key)
+  }
   for(const p of people){
+    assert(p.personality&&p.greeting&&!p.greeting.includes('?')&&p.invitation.includes('?'),p.id)
     assert(Number.isInteger(p.year)&&p.years&&p.region&&p.era&&p.role&&p.kind,p.id)
     assert(p.lens&&p.voice&&p.dating&&p.greeting&&p.interpretation&&p.limits,p.id)
     assert(p.evidence.length>=2,p.id)
@@ -40,10 +44,23 @@ test('all connections are unique, sourced and join distinct known advisors',()=>
   }
   assert.equal(pairs.size,relations.length)
 })
-test('every reading has a named manuscript, source line and translation',async()=>{
-  for(const c of await records('wisdom')){
-    assert.match(c.id,/^[AP]\d+/)
-    assert(c.text&&c.work&&c.location&&c.original&&c.transliteration,c.id)
-    assert.match(c.source,/#L\d+/)
+test('readings have unique text, a source locator and language-specific metadata',async()=>{
+  const cards=await records('wisdom')
+  for(const field of ['id','text','original','interpretation']){
+    assert.equal(new Set(cards.map(c=>c[field])).size,cards.length,field)
+  }
+  const hosts={de:'github.com','zh-Hant':'www.gutenberg.org',en:'www.gutenberg.org',la:'www.thelatinlibrary.com',pi:'suttacentral.net'}
+  for(const c of cards){
+    const src=new URL(c.source)
+    assert.equal(src.protocol,'https:')
+    assert.equal(src.hostname,hosts[c.language])
+    assert(src.hash&&c.work&&c.region&&c.witness&&c.location&&c.credit&&c.edition&&c.topic&&c.text&&c.original&&c.interpretation,c.id)
+    if(c.language==='de'){
+      assert.match(src.hash,/^#L[0-9]+(-L[0-9]+)?$/)
+      assert(c.transliteration&&c.license&&c.sentenceIds.length,c.id)
+    }else{
+      assert(!c.transliteration&&!c.hieroglyphs,c.id)
+      if(['la','en'].includes(c.language))assert.equal(decodeURIComponent(src.hash.slice(9)),c.original)
+    }
   }
 })

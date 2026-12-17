@@ -18,10 +18,10 @@ for(const list of [personas,cards]){
   assert(list.length && new Set(list.map(x=>x.id)).size===list.length,'Empty or duplicate ids')
 }
 for(const p of personas){
-  assert(Number.isInteger(p.year) && p.years && p.region && p.name && p.voice && p.greeting && p.topics.length && p.evidence.length,p.id)
+  assert(Number.isInteger(p.year) && p.years && p.region && p.name && p.personality && p.voice && p.greeting && p.invitation && p.topics.length && p.evidence.length,p.id)
   for(const e of p.evidence) assert(e.title && e.detail && /^https?:\/\//.test(e.url),p.id)
 }
-for(const c of cards) assert(c.work && c.text && c.interpretation && c.original && /^https?:\/\//.test(c.source),c.id)
+for(const c of cards) assert(c.region && c.witness && c.location && c.edition && c.language && c.credit && c.work && c.text && c.interpretation && c.original && /^https?:\/\//.test(c.source),c.id)
 await rm('dist',{recursive:true,force:true})
 await cp('src/web','dist',{recursive:true})
 await mkdir('dist/data')

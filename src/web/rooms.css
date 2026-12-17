@@ -13,6 +13,8 @@
 
 .right h3{font-size:clamp(18px,2vw,23px);margin:28px 0 10px}
 .sourceDetail{padding-top:16px;margin:18px 0 0;border-top:1px solid #c9a878;color:#73451c;font-size:13px;line-height:2}
+.passage{word-break:normal;overflow-wrap:anywhere}
+.passage:lang(zh){font:20px/1.9 serif}
 .reader .text{font-family:var(--serif)}
 @media(prefers-reduced-motion:no-preference){
 .reader .spread{animation:open-book .4s ease-out}

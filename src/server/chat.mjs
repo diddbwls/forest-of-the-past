@@ -90,12 +90,13 @@ export async function route(request, env) {
 }
 
 function makePayload(persona, messages) {
-  const { name, role, region, era, kind, years, topics, voice, interpretation, limits, evidence } = persona;
-  const profile = { name, role, region, era, kind, years, topics, voice, interpretation, limits,
+  const { name, role, region, era, kind, years, topics, personality, voice, lens, greeting, invitation, interpretation, limits, evidence } = persona;
+  const profile = { name, role, region, era, kind, years, topics, personality, voice, lens, greeting, invitation, interpretation, limits,
     evidence: evidence.filter(item => item.review === '본문 대조').map(item => ({ title: item.title, detail: item.detail })) };
   const instructions = [
     '고대 문헌과 인물 기록을 바탕으로 만든 일상 고민 상담소다. 상담자 설정과 어투를 따른다.',
     JSON.stringify(profile),
+    '성격과 말투는 현대의 창작이다. 이미 greeting으로 인사하고 invitation으로 고민을 물었다. 인사와 질문을 반복하지 말고 그 문체와 호흡을 이어 간다. 사용자의 말에서 출발하고 주제나 비유를 억지로 끼워 맞추지 않는다.',
     '답변은 한국어 평문 120~200자, 최대 300자. 구체적인 고민 하나를 짚고 작은 실천 하나를 권하라. 필요한 경우 되묻는 말은 하나만.',
     '전문가를 사칭하거나 명령하지 말라. 설정에 없는 역사적 일화, 직접 인용, 격언, 링크는 만들지 말라.',
     '위기, 자해, 폭력 위험은 역할극을 멈추고 안전한 장소와 신뢰할 사람 및 현지 긴급 지원을 안내한다. 번호는 추정하지 말라.',

@@ -14,7 +14,7 @@ for(const [width,height] of [[549,825],[1440,900],[390,844],[320,568],[768,1024]
  const errors=[]
  p.setDefaultTimeout(5500)
  p.on('pageerror',e=>errors.push(String(e)))
- let calls=0,phase='NO_KEY'
+ let calls=0,phase='NO_KEY',sample
  await p.route('**/api/chat',async route=>{
     calls++
     const json=route.request().postDataJSON()
@@ -39,7 +39,11 @@ for(const [width,height] of [[549,825],[1440,900],[390,844],[320,568],[768,1024]
    const cards=await response.json()
    const score=c=>width===1440?(c.hieroglyphs?.length||0):c.text.length
    const chosen=cards.findIndex(c=>score(c)===Math.max(...cards.map(score)))
-   await p.evaluate(value=>{Math.random=()=>value},(chosen+.1)/cards.length)
+   const target={549:'D131',320:'B204',390:'R067',768:'E045',844:'N395'}[width]
+   const index=target?cards.findIndex(c=>c.id===target):chosen
+   assert(index>=0)
+   sample=cards[index]
+   await p.evaluate(value=>{Math.random=()=>value},(index+.1)/cards.length)
    await route.fulfill({response,json:cards})
  })
 
@@ -95,11 +99,30 @@ for(const [width,height] of [[549,825],[1440,900],[390,844],[320,568],[768,1024]
     await p.waitForSelector('.greeting')
     const partial=await p.textContent('.greeting')
     assert(partial.length>0 && partial.length<23)
+    await p.waitForSelector('.greeting + .typing')
+    await p.waitForSelector('.invitation')
  }
+ await p.waitForFunction(()=>document.querySelector('.invitation')?.textContent.endsWith('돼요.'))
+ assert.equal(await p.locator('.greeting + .invitation').count(),1)
+ assert.equal(calls,0)
+ await snap('welcome')
  assert.equal(await p.locator('form p').count(),0)
  await click('[data-open=evidence]')
  await click('[data-open=chat]')
  await click('.bar [data-open=people]')
+ if(width===390){
+    const profiles=await (await ctx.request.get(devUrl+'data/personas.json')).json()
+    for(const person of profiles){
+      await click('.person[data-person="'+person.id+'"]')
+      assert.equal(await p.textContent('.profile h3'),person.name)
+      assert.equal(await p.textContent('.greeting'),person.greeting)
+      assert.equal(await p.textContent('.invitation'),person.invitation)
+      if(person.id==='cleopatra-vii')await snap('cleopatra')
+      await click('.bar [data-open=people]')
+    }
+    assert.equal(calls,0)
+    console.log('Checked '+profiles.length+' introductions, no chat API requests')
+ }
  await click('.person[data-person=imhotep]')
  await click('[data-open=evidence]')
  await snap('evidence')
@@ -144,9 +167,14 @@ for(const [width,height] of [[549,825],[1440,900],[390,844],[320,568],[768,1024]
  await p.waitForSelector('.leaf')
  await snap('book')
  const quote=await p.textContent('blockquote')
+ assert.equal(quote,sample.text)
+ assert((await p.textContent('.right cite')).includes(sample.witness))
  await click('#mark')
  assert(await p.locator('.right a').count())
  await click('[data-open=source]')
+ assert.equal(await p.textContent('.passage'),sample.original)
+ assert.equal(await p.getAttribute('.passage','lang'),sample.language)
+ assert.equal(await p.getAttribute('.guide article a','href'),sample.source)
  await snap('source')
  if(width===1440)assert(await p.evaluate(()=>document.fonts.check('26px "Noto Sans Egyptian Hieroglyphs"','𓀀')))
  await esc()

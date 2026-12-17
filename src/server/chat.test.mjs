@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { route, counsel, LIMIT } from './chat.mjs';
 
-const persona = { id: 'test', name: '상담자', evidence: [
+const persona = { id: 'test', name: '상담자', personality:'호기심 많은 스승', greeting:'반가워요.', invitation:'어떤 고민인가요?', voice:'차분한 말투', evidence: [
   {title:'사료',detail:'역사 근거',review:'본문 대조'},
   {title:'주석',detail:'일부만 확인한 연대',review:'부분 대조'}
 ] };
@@ -73,6 +73,7 @@ test('server owns the persona, model, history length, output caps and static pat
   assert.equal(payload.model, 'gpt-6-luna');
   assert.equal(payload.store,false);
   assert.equal(payload.max_output_tokens, 300);
+  for (const key of ['personality','voice','greeting','invitation']) assert.ok(payload.instructions.includes(persona[key]));
   assert.ok(payload.instructions.includes('역사 근거'));
   assert.ok(!payload.instructions.includes('일부만 확인한 연대'));
   assert.equal(storage.kv.get('spent'), 111 * 150 + 17 * 600);

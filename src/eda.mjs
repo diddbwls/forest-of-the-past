@@ -29,7 +29,7 @@ out('\n지역별 표본은 '+count(people,p=>p.region).map(([k,n])=>k+' '+n+'명
 out('year는 정렬용 대표 연도다. 기원전은 음수로 입력했다. 생년, 즉위, 활동, 작품 또는 사본의 시기를 섞어 쓰므로 화면에는 불확실성을 포함한 years를 표시한다. dating은 추정 근거와 이견을 설명한다. 프타호테프는 [UCL의 작품 해설](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/ptahhotep.html)에 따라 중왕국 문학으로, 아메네모페는 [런던 사본 EA 10474](https://thesaurus-linguae-aegyptiae.de/text/5JO44VJZERAB3HQUHMFSMNXH6I?lang=de)의 추정 연대로 분류했다. 이를 두 사람의 생몰년으로 해석할 수 없다.\n')
 out('## 상담 방식과 근거\n')
 out('상담 주제는 편집자가 각 인물에 3개씩 부여했다. 고유 표기는 '+labels.length+'종이다. 많이 등장하는 표기 8개는 '+labels.slice(0,8).map(([k,n])=>k+' '+n+'회').join(', ')+'다. 비슷한 낱말을 통합하지 않았다.\n')
-out('각 JSON의 evidence는 기록의 한국어 요약이다. lens는 창작한 상담 방향, interpretation은 그 발상에 이른 이유다. greeting, voice 및 초상은 창작물이다. 실제 발언이나 심리검사 결과로 사용할 수 없다. limits에는 사료만으로 단정하기 어려운 지점을 적었다.\n')
+out('각 JSON의 evidence는 기록의 한국어 요약이다. lens는 창작한 상담 방향, interpretation은 그 발상에 이른 이유다. personality(상담 성격), greeting(첫인사), invitation(고민을 묻는 말), voice(응답 지침) 및 초상은 창작물이다. 실제 발언이나 심리검사 결과로 사용할 수 없다. limits에는 사료만으로 단정하기 어려운 지점을 적었다.\n')
 out('각 근거의 review를 집계하면 '+count(evidence,e=>e.review).map(([k,n])=>k+' '+n+'건').join(', ')+'이다. 본문 대조는 연결한 자료의 해당 대목이 요약을 뒷받침한다는 뜻이다. 번역본, 소장품 해설, 연대표와 백과사전을 포함한다. 고대인의 성격이나 실제 발언을 보증하지 않는다. 상담 요청의 evidence에는 본문 대조 항목만 포함한다. 대표 연대는 별도 필드로 전달한다.\n')
 out('인물별 검토표에서 기록과 창작을 나란히 볼 수 있다. [이집트](audit-egypt.md) · [고대 중국](audit-east.md) · [그리스·마케도니아와 로마](audit-west.md)\n')
 out('| 인물과 근거 예시 | 표시 연대 | 창작한 상담 방향 |\n|---|---|---|')

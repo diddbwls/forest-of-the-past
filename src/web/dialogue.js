@@ -3,17 +3,20 @@
 const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 const segmenter=typeof Intl.Segmenter==='function' ? new Intl.Segmenter('ko',{granularity:'grapheme'}) : null
 const dots='<div class="typing" role="status" aria-label="답장을 쓰고 있어요"><i></i><i></i><i></i></div>'
-export function reveal(chat,text,start=performance.now()){
+export function reveal(chat,text,start=performance.now(),next=null){
   if(reduce.matches)return
   const letters=segmenter?Array.from(segmenter.segment(text),g=>g.segment):Array.from(text)
-  chat.animation={letters,begin:Math.max(start+880,performance.now()),pace:Math.min(42,6200/letters.length)}
+  chat.animation={letters,next,begin:Math.max(start+880,performance.now()),pace:Math.min(42,6200/letters.length)}
 }
-export function renderChat({chat,greeting,esc,btn}){
+export function renderChat(view){
+  const {chat,greeting,invitation,esc,btn}=view
   const log=document.querySelector('#log')
   const input=document.querySelector('textarea')
   const send=document.querySelector('#sendBtn')
   const anim=chat.animation
-  const entries=[{role:'greeting',content:greeting},...chat.messages]
+  const entries=[{role:'greeting',content:greeting}]
+  if(!anim?.next)entries.push({role:'invitation',content:invitation})
+  entries.push(...chat.messages)
   const last=anim?entries.pop():null
   const line=m=>'<div class="line '+m.role+'">'+esc(m.content)+'</div>'
   log.innerHTML=entries.map(line).join('')+
@@ -47,7 +50,13 @@ export function renderChat({chat,greeting,esc,btn}){
       if(follow)log.scrollTop=log.scrollHeight
     }
     if(n<letters.length)requestAnimationFrame(tick)
-    else{chat.animation=null;update()}
+    else{
+      chat.animation=null
+      if(anim.next){
+        reveal(chat,anim.next,performance.now()-300)
+        renderChat(view)
+      }else update()
+    }
   }
   tick()
 }
