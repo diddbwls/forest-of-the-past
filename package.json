@@ -9,8 +9,10 @@
     "check-ui": "node src/check-ui.mjs",
     "eda": "node src/eda.mjs",
     "format": "prettier --write \"src/**/*.{mjs,js,css,html}\" api/chat.js vercel.json",
-    "format:check": "prettier --check \"src/**/*.{mjs,js,css,html}\" api/chat.js vercel.json",
-    "check": "npm run format:check && npm test && node src/eda.mjs --check && npm run build",
+    "format:source": "prettier --check \"src/**/*.{mjs,js,css,html}\" api/chat.js",
+    "format:check": "npm run format:source -- vercel.json",
+    "check": "prettier --check vercel.json && npm run check:deploy",
+    "check:deploy": "npm run format:source && npm test && node src/eda.mjs --check && npm run build",
     "test:redis": "node --test src/redis-integration.mjs"
   },
   "devDependencies": {

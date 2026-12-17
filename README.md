@@ -16,7 +16,7 @@
 ### 1. 프로젝트 연결
 
 - Root Directory는 저장소 루트(`./`), Framework Preset은 **Other**, Production Branch는 `main`으로 둡니다.
-- [vercel.json](vercel.json)이 빌드 명령 `npm run check`, 출력 폴더 `dist`, 상담 함수를 지정합니다. Node.js 22.x와 개발 의존성을 사용합니다.
+- [vercel.json](vercel.json)이 빌드 명령 `npm run check:deploy`, 출력 폴더 `dist`, 상담 함수를 지정합니다. Node.js 22.x와 개발 의존성을 사용합니다.
 - 키 없이 먼저 배포해도 숲과 관계도, 인물별 인사, 지혜의 책은 작동합니다.
 
 ### 2. 운영 예산 준비
@@ -103,7 +103,7 @@ npm run dev
 
 ## 배포 전 검증
 
-- `npm run check`로 소스 형식, 서버와 데이터 테스트, 인물 통계 일치 여부, 정적 파일 빌드를 차례로 확인합니다. Vercel도 배포 전에 이 검사를 실행합니다.
+- `npm run check`로 소스 형식, 서버와 데이터 테스트, 인물 통계 일치 여부, 정적 파일 빌드를 차례로 확인합니다. Vercel에서는 `npm run check:deploy`로 같은 검사를 실행하되, 빌드 환경에서 형식이 달라지는 `vercel.json`만 로컬에서 검사합니다.
 - 형식 차이는 `npm run format`으로 정리합니다. 인물과 관계 데이터 수정 후에는 `npm run eda`로 통계 문서를 갱신하고 변경 내용을 검토합니다.
 - `npm test`는 서버와 데이터 테스트만 실행합니다. 상담 요청은 모의 응답을 사용합니다.
 - Chrome을 설치하고 `npm run dev`로 로컬 서버를 시작한 뒤 별도 터미널에서 `npm run check-ui`를 실행합니다. 화면 크기 6종에서 상담, 관계도, 책장과 책갈피를 검사합니다. 테스트 브라우저가 상담 요청을 가로채므로 유료 호출이 발생하지 않습니다.
