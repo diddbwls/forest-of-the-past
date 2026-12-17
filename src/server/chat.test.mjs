@@ -122,7 +122,7 @@ test('server owns the persona, model, history length and output caps', async () 
   assert.equal(storage.kv.get('spent'), 111 * 150 + 17 * 600)
 })
 
-test('each voice and its analogies fit a full seven-message Korean conversation', async () => {
+test('all advisors retain their voice and sources but drop opening examples in follow-ups', async () => {
   const { personas } = await readPeople()
   const turns = Array.from({ length: 7 }, (_, i) =>
     i % 2
@@ -130,15 +130,23 @@ test('each voice and its analogies fit a full seven-message Korean conversation'
       : { role: 'user', content: '가'.repeat(500) },
   )
   for (const p of personas) {
-    let payload
-    const res = await counsel(localLedger(memory()), 'mock', p, turns, (_, opts) => {
-      payload = JSON.parse(opts.body)
-      return result()
-    })
-    assert.equal(res.status, 200, p.id)
-    assert.ok(payload.instructions.includes(JSON.stringify(p.voice)), p.id)
-    for (const e of p.evidence.filter((e) => e.counselExample))
-      assert.ok(payload.instructions.includes(JSON.stringify(e.counselExample)), p.id)
+    for (const history of [turns.slice(0, 1), turns]) {
+      let payload
+      const res = await counsel(localLedger(memory()), 'mock', p, history, (_, opts) => {
+        payload = JSON.parse(opts.body)
+        return result()
+      })
+      assert.equal(res.status, 200, p.id)
+      assert.ok(payload.instructions.includes(JSON.stringify(p.voice)), p.id)
+      for (const e of p.evidence.filter((e) => e.counselExample)) {
+        assert.ok(payload.instructions.includes(JSON.stringify(e.detail)), p.id)
+        assert.equal(
+          payload.instructions.includes(JSON.stringify(e.counselExample)),
+          history.length === 1,
+          p.id,
+        )
+      }
+    }
   }
 })
 
