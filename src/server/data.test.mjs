@@ -9,10 +9,16 @@ const names = new Set(people.map((p) => p.id))
 test('every advisor has a distinct portrait, dated profile and evidence', () => {
   assert.equal(names.size, people.length)
   assert.equal(new Set(people.map(portrait)).size, people.length)
-  for (const key of ['personality', 'voice', 'greeting', 'invitation']) {
+  for (const key of ['personality', 'voice', 'greeting', 'invitation', 'introduction', 'outlook']) {
     assert.equal(new Set(people.map((p) => p[key])).size, people.length, key)
   }
   for (const p of people) {
+    assert(
+      p.introduction.includes(p.name) &&
+        p.outlook &&
+        Array.from(p.introduction + ' ' + p.outlook).length <= 300,
+      p.id,
+    )
     assert(p.personality && p.greeting && !p.greeting.includes('?') && p.invitation.includes('?'), p.id)
     assert(Number.isInteger(p.year) && p.years && p.region && p.era && p.role && p.kind, p.id)
     assert(p.lens && p.voice && p.dating && p.greeting && p.interpretation && p.limits, p.id)

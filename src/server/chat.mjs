@@ -1,5 +1,6 @@
 import {
   identityReply,
+  introductionReply,
   localReply,
   readDecision,
   redirect,
@@ -145,6 +146,7 @@ export async function route(request, env) {
   const response = await env.dispatch({ client, persona, messages })
   if (!response.ok) return response
   const data = await response.json()
+  if (data.introduction) return json(introductionReply(persona))
   if (data.identity) return json(identityReply(persona, chat.identityFollowUp))
   if (data.redirect || data.safety) return json(data)
   const turns = [...messages, { role: 'assistant', content: data.reply }].slice(-HISTORY_SIZE)
@@ -250,6 +252,7 @@ export async function counsel(ledger, key, client, persona, messages, send = fet
   if (cost !== null) await ledger.settle(amount, cost)
   const answer = readDecision(result, payload.instructions)
   if (answer?.safety) return json({ reply: support, safety: true })
+  if (answer?.introduction) return json({ introduction: true })
   if (answer?.identity) return json({ identity: true })
   if (!answer) return json(redirect)
   return json({ reply: limitReply(answer.reply) })

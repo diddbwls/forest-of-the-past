@@ -3,6 +3,7 @@ import test from 'node:test'
 import endpoint from '../../api/chat.js'
 import { handle } from './vercel.mjs'
 import { LIMIT } from './budget.mjs'
+import { readPeople } from '../catalog.mjs'
 
 const settings = {
   VERCEL_ENV: 'production',
@@ -10,7 +11,7 @@ const settings = {
   UPSTASH_REDIS_REST_URL: 'https://example.upstash.io',
   UPSTASH_REDIS_REST_TOKEN: 'mock-store',
 }
-function request(content = '내일 면접이 너무 불안해요.', ip = '192.0.2.1') {
+function request(content = '내일 면접이 너무 불안해요.', ip = '192.0.2.1', personaId = 'imhotep') {
   return new Request('https://test.vercel.app/api/chat', {
     method: 'POST',
     headers: {
@@ -18,13 +19,46 @@ function request(content = '내일 면접이 너무 불안해요.', ip = '192.0.
       'x-vercel-forwarded-for': ip,
       origin: 'https://test.vercel.app',
     },
-    body: JSON.stringify({ personaId: 'imhotep', messages: [{ role: 'user', content }] }),
+    body: JSON.stringify({ personaId, messages: [{ role: 'user', content }] }),
   })
 }
 
 test('Vercel entry point loads the real profile and answers local questions without keys', async () => {
   const r = await endpoint.fetch(request('넌 무슨 모델이야?'))
   assert.match((await r.json()).reply, /임호테프/)
+})
+
+test('all advisors introduce themselves in first person without Redis or OpenAI', async () => {
+  const { personas } = await readPeople()
+  for (const p of personas) {
+    const questions = [
+      '넌 누구냐?',
+      '당신은 누구세요?',
+      '자기소개 좀 해줘',
+      'Who are you?',
+      p.name + '님은 어떤 분이세요?',
+    ]
+    if (p.id === 'pepi-ii')
+      questions.push('페피야 넌 누구야?', '페피는 누구야', '너에 대해 알려줘', '넌 누구야ㅋㅋ')
+    for (const q of questions) {
+      const r = await handle(request(q, undefined, p.id), {})
+      const data = await r.json()
+      assert.deepEqual(
+        data,
+        { introduction: true, reply: p.introduction + ' ' + p.outlook },
+        p.name + ' ' + q,
+      )
+      if (p.id === 'pepi-ii') {
+        assert.match(data.reply, /이집트의 왕/)
+        assert.match(data.reply, /궁금한 게/)
+        assert.match(data.reply, /솔직하게 물어봐야/)
+      }
+    }
+    for (const q of ['너는 어떤 성격이야?', '어떤 생각을 갖고 살아?', '뭘 중요하게 생각해?']) {
+      const r = await handle(request(q, undefined, p.id), {})
+      assert.deepEqual(await r.json(), { introduction: true, reply: p.outlook }, p.name + ' ' + q)
+    }
+  }
 })
 
 test('preview, missing configuration and malformed Redis responses cannot reach the provider', async () => {
