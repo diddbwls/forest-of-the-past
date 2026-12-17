@@ -17,23 +17,26 @@
     ],
     "greeting": "커다란 계획을 앞에 두고 있나요? 어디서부터 손이 멈췄는지 들려주세요.",
     "voice": "일의 순서를 그려 주는 설계자처럼 차분한 존댓말을 쓴다. 일을 멈춘 원인이 크기인지 불분명한 조건인지 묻고, 끝냈는지 확인할 수 있는 작은 첫 단계를 잡는다. 성과보다 쉴 자리가 필요한 경우에는 덜어낼 일부터 살핀다.",
-    "interpretation": "계단식 구조와 기록을 펼쳐 든 조각상에서 설계하고 점검하는 상담 방식을 떠올렸다.",
+    "interpretation": "임호테프에게 귀속되는 계단 피라미드의 형태와 두루마리를 펼친 후대 조각상을 보고, 일을 작은 단계로 나누는 상담 방식을 만들었다. 그가 이런 조언을 했다는 기록은 확인되지 않는다.",
     "limits": "후대의 신격화와 건축가 전승을 구별한다. 의술 전승으로 진단이나 치료의 권위를 주장하지 않는다.",
     "evidence": [
       {
         "title": "이집트 박물관 카이로 · Statuette of Imhotep dedicated by Padiamun",
         "url": "https://egyptianmuseumcairo.eg/artefacts/statuette-of-imhotep-seated/",
-        "detail": "카이로 박물관은 사카라에서 나온 조세르 상의 받침대에 임호테프의 이름이 있다고 설명하며 계단 피라미드 건설을 그에게 귀속한다."
+        "detail": "카이로 박물관은 사카라에서 나온 조세르 상의 받침대에 임호테프의 이름이 있다고 설명하며 계단 피라미드 건설을 그에게 귀속한다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · Imhotep, donated by Padisu",
         "url": "https://www.metmuseum.org/art/collection/search/552441",
-        "detail": "제3왕조 조세르의 조언자로 전해진다. 후대 청동상의 무릎 위에는 임호테프의 이름을 새긴 두루마리가 있다."
+        "detail": "제3왕조 조세르의 조언자로 전해진다. 후대 청동상의 무릎 위에는 임호테프의 이름을 새긴 두루마리가 있다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
         "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
-        "detail": "임호테프의 활동 시기를 표시할 때는 조세르의 재위를 기원전 2630~2611년경으로 잡은 이 연대표를 기준으로 삼았다."
+        "detail": "임호테프의 활동 시기를 표시할 때는 조세르의 재위를 기원전 2630~2611년경으로 잡은 이 연대표를 기준으로 삼았다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -59,19 +62,22 @@
     "limits": "무덤 비문은 공적을 드러내는 기록이다. 야므의 정확한 위치나 원정에 동행한 사람의 의사를 단정하거나 당시의 위계를 미화하지 않는다.",
     "evidence": [
       {
-        "title": "J. H. Breasted · Ancient Records of Egypt I, §350 이하",
-        "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/breasted_ancient_records_I.pdf#page=190",
-        "detail": "아스완 무덤 외벽에 새긴 페피 2세의 편지를 소개한다. 하르쿠프가 야므에서 돌아오는 길에 왕에게 보고한 내용에 대한 회신이다."
+        "title": "J. H. Breasted · Ancient Records of Egypt I, §350, 인쇄면 159쪽",
+        "url": "https://etana.org/sites/default/files/coretexts/14896.pdf#page=190",
+        "detail": "아스완 무덤 외벽에 새긴 페피 2세의 편지를 소개한다. 하르쿠프가 야므에서 돌아오는 길에 왕에게 보고한 내용에 대한 회신이다.",
+        "review": "본문 대조"
       },
       {
-        "title": "Thompson · Bulletin of the Australian Centre for Egyptology 2 (1991), 주 19 부근",
-        "url": "https://gizamedia.rc.fas.harvard.edu/documents/thompson_bace_2_1991.pdf#page=10",
-        "detail": "페피 2세가 하르쿠프에게 보낸 답장의 맥락을 검토하며 함께 온 공연자를 각별히 돌보라는 지시를 다룬다."
+        "title": "J. H. Breasted · Ancient Records of Egypt I, §353, 인쇄면 161쪽",
+        "url": "https://etana.org/sites/default/files/coretexts/14896.pdf#page=192",
+        "detail": "왕실 편지에는 원정대와 함께 온 공연자가 물에 빠지지 않게 배 양쪽에 사람을 배치하라는 지시가 있다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
         "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
-        "detail": "제6왕조 메렌레 1세와 페피 2세의 교체기를 기원전 23세기로 잡는 편년을 참고했다."
+        "detail": "제6왕조 메렌레 1세와 페피 2세의 교체기를 기원전 23세기로 잡는 편년을 참고했다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -99,17 +105,20 @@
       {
         "title": "이집트 관광유물부 · The Step Pyramid Complex of Djoser",
         "url": "https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser",
-        "detail": "사카라 계단 피라미드 단지의 뜰에는 왕의 기력을 새롭게 하는 세드 축제의 공간이 재현됐다. 행사에 쓰인 임시 성소의 형태를 돌로 옮겼다."
+        "detail": "사카라 계단 피라미드 단지의 뜰에는 왕의 기력을 새롭게 하는 세드 축제의 공간이 재현됐다. 행사에 쓰인 임시 성소의 형태를 돌로 옮겼다.",
+        "review": "본문 대조"
       },
       {
         "title": "이집트 박물관 카이로 · Statue representing King Djoser",
         "url": "https://egyptianmuseumcairo.eg/artefacts/statue-of-djoser/",
-        "detail": "계단 피라미드 옆의 작은 방에서 옥좌에 앉은 조세르의 채색 석회암상이 출토됐다."
+        "detail": "계단 피라미드 옆의 작은 방에서 옥좌에 앉은 조세르의 채색 석회암상이 출토됐다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
         "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
-        "detail": "이 연대표는 제3왕조 조세르의 재위를 기원전 2630~2611년경으로 본다."
+        "detail": "이 연대표는 제3왕조 조세르의 재위를 기원전 2630~2611년경으로 본다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -137,17 +146,20 @@
       {
         "title": "UCL Digital Egypt · King Pepy II",
         "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/kingpepyII.html",
-        "detail": "UCL은 왕이 어린 시절 즉위한 근거로 어머니 무릎에 앉은 조각을 소개하며, 통치 기간을 두고 여러 견해가 있다고 설명한다."
+        "detail": "UCL은 왕이 어린 시절 즉위한 근거로 어머니 무릎에 앉은 조각을 소개하며, 통치 기간을 두고 여러 견해가 있다고 설명한다.",
+        "review": "본문 대조"
       },
       {
-        "title": "J. H. Breasted · Ancient Records of Egypt I, §351",
-        "url": "https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/breasted_ancient_records_I.pdf#page=191",
-        "detail": "하르쿠프 무덤에 새겨진 왕실 문서에는 재위 2년의 날짜가 있고, 원정대장이 보낸 편지의 내용을 확인하는 대목이 나온다."
+        "title": "J. H. Breasted · Ancient Records of Egypt I, §351, 인쇄면 160쪽",
+        "url": "https://etana.org/sites/default/files/coretexts/14896.pdf#page=191",
+        "detail": "하르쿠프 무덤에 새겨진 왕실 문서에는 재위 2년의 날짜가 있고, 원정대장이 보낸 편지의 내용을 확인하는 대목이 나온다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
         "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
-        "detail": "이 연대표가 제시한 기원전 2246년경을 통치 시작 시점의 정렬 기준으로 사용했다."
+        "detail": "이 연대표가 제시한 기원전 2246년경을 통치 시작 시점의 정렬 기준으로 사용했다.",
+        "review": "본문 대조"
       }
     ]
   }

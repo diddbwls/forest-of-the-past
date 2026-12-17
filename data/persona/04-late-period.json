@@ -22,18 +22,27 @@
     "evidence": [
       {
         "title": "Peter Dils 편 · 런던 EA 10474 앞면 19,11–13, AED-TEI",
-        "url": "https://github.com/simondschweitzer/aed-tei/blob/master/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L504-L506",
-        "detail": "내일에 대한 두려움과 잠자리에 드는 일을 함께 언급하며 사람이 내일의 일을 미리 알지 못한다는 점을 짚는다."
+        "url": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L504-L506",
+        "detail": "내일에 대한 두려움과 잠자리에 드는 일을 함께 언급하며 사람이 내일의 일을 미리 알지 못한다는 점을 짚는다.",
+        "review": "본문 대조"
+      },
+      {
+        "title": "Friedhelm Hoffmann, Die Entstehung der demotischen Erzählliteratur (2009), 377쪽",
+        "url": "https://archiv.ub.uni-heidelberg.de/propylaeumdok/2456/1/Hoffmann_Die_Entstehung_der_demotischen_Erzaehlliteratur.pdf#page=27",
+        "detail": "호프만은 여러 사본의 연대를 구분하며 대영박물관 10474를 제26왕조 프삼티크 1세 시기로 분류한다. 근거로 베르호벤의 연구서 301쪽을 인용한다.",
+        "review": "본문 대조"
       },
       {
         "title": "Thesaurus Linguae Aegyptiae · Rto: Die Lehre des Amenemope, 사본 연대 주석",
         "url": "https://thesaurus-linguae-aegyptiae.de/text/5JO44VJZERAB3HQUHMFSMNXH6I?lang=de",
-        "detail": "문헌 목록은 이 사본의 필체에 대한 U. Verhoeven의 연구(2001, 290–303쪽)를 인용해 사이스 시대 초 프삼티크 1세 치세로 편년한다."
+        "detail": "TLA 목록의 연대 주석에는 U. Verhoeven의 연구(2001, 290~303쪽)를 근거로 사본을 프삼티크 1세 치세로 편년한 견해가 있다. 검색에 수록된 주석까지 확인했다.",
+        "review": "부분 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
         "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
-        "detail": "프삼티크 1세의 치세는 기원전 664~610년이다. 런던 사본을 이때로 보는 견해에 따라 사본의 세기를 표기했다."
+        "detail": "프삼티크 1세의 치세는 기원전 664~610년이다. 런던 사본을 이때로 보는 견해에 따라 사본의 세기를 표기했다.",
+        "review": "본문 대조"
       }
     ]
   }

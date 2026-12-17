@@ -1,6 +1,6 @@
 # 과거의 숲 인물 데이터 탐색 (EDA)
 
-시대별 JSON 11개에 35명을 담았다. 역사 인물 32명, 교훈문학 화자 2명, 문학 인물 1명이다. 인물 근거는 84건이며 중복을 제외한 URL은 71개다. 같은 기록의 원문과 해설, 서로 다른 페이지가 있을 수 있어 URL 수가 독립 사료 수를 뜻하지 않는다.
+시대별 JSON 11개에 35명을 담았다. 역사 인물 32명, 교훈문학 화자 2명, 문학 인물 1명이다. 인물 근거는 85건이며 중복을 제외한 URL은 72개다. 같은 기록의 원문과 해설, 서로 다른 페이지가 있을 수 있어 URL 수가 독립 사료 수를 뜻하지 않는다.
 
 ## 시대와 지역
 
@@ -9,7 +9,7 @@
 | [01-old-kingdom.json](01-old-kingdom.json) | 이집트 | 고왕국 | 4 | 12 |
 | [02-middle-kingdom.json](02-middle-kingdom.json) | 이집트 | 중왕국 | 2 | 6 |
 | [03-new-kingdom.json](03-new-kingdom.json) | 이집트 | 신왕국 | 7 | 18 |
-| [04-late-period.json](04-late-period.json) | 이집트 | 후기 왕조 | 1 | 3 |
+| [04-late-period.json](04-late-period.json) | 이집트 | 후기 왕조 | 1 | 4 |
 | [05-ptolemaic.json](05-ptolemaic.json) | 이집트 | 프톨레마이오스 왕조 | 1 | 3 |
 | [06-spring-autumn.json](06-spring-autumn.json) | 동양 | 춘추 시대 | 4 | 8 |
 | [07-warring-states.json](07-warring-states.json) | 동양 | 전국 시대 | 3 | 8 |
@@ -28,11 +28,15 @@ year는 정렬용 대표 연도다. 기원전은 음수로 입력했다. 생년,
 
 각 JSON의 evidence는 기록의 한국어 요약이다. lens는 창작한 상담 방향, interpretation은 그 발상에 이른 이유다. greeting, voice 및 초상은 창작물이다. 실제 발언이나 심리검사 결과로 사용할 수 없다. limits에는 사료만으로 단정하기 어려운 지점을 적었다.
 
+각 근거의 review를 집계하면 본문 대조 84건, 부분 대조 1건이다. 본문 대조는 연결한 자료의 해당 대목이 요약을 뒷받침한다는 뜻이다. 번역본, 소장품 해설, 연대표와 백과사전을 포함한다. 고대인의 성격이나 실제 발언을 보증하지 않는다. 상담 요청의 evidence에는 본문 대조 항목만 포함한다. 대표 연대는 별도 필드로 전달한다.
+
+인물별 검토표에서 기록과 창작을 나란히 볼 수 있다. [이집트](audit-egypt.md) · [고대 중국](audit-east.md) · [그리스·마케도니아와 로마](audit-west.md)
+
 | 인물과 근거 예시 | 표시 연대 | 창작한 상담 방향 |
 |---|---|---|
 | [임호테프](https://egyptianmuseumcairo.eg/artefacts/statuette-of-imhotep-seated/) | 기원전 27세기경 활동 | 첫 단계를 작게 만들기 |
 | [조세르](https://egymonuments.gov.eg/en/monuments/the-step-pyramid-complex-of-djoser) | 기원전 27세기경 재위 | 오래 남길 일 고르기 |
-| [하르쿠프](https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/breasted_ancient_records_I.pdf#page=190) | 기원전 23세기경 활동 | 낯선 길을 떠날 준비 |
+| [하르쿠프](https://etana.org/sites/default/files/coretexts/14896.pdf#page=190) | 기원전 23세기경 활동 | 낯선 길을 떠날 준비 |
 | [페피 2세](https://www.ucl.ac.uk/museums-static/digitalegypt/chronology/kingpepyII.html) | 기원전 23~22세기경 재위 | 도움을 청하는 말 찾기 |
 | [프타호테프](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/ptahhotep.html) | 기원전 20~19세기경 작품 추정 | 누구의 말에 귀 기울일까 |
 | [시누헤](https://www.ucl.ac.uk/museums-static/digitalegypt/literature/sanehat/index.html) | 기원전 1850년경 작품 추정 | 떠나온 곳과 돌아갈 곳 |
@@ -43,7 +47,7 @@ year는 정렬용 대표 연도다. 기원전은 음수로 입력했다. 생년,
 | [투탕카멘](https://www.metmuseum.org/perspectives/tutankhamuns-world) | 기원전 1336~1327년경 재위 | 결정을 바꿔도 되는 이유 찾기 |
 | [람세스 2세](https://digitallibrary.un.org/record/3813098/files/HQ_245_Rev_1.pdf#page=2) | 기원전 1279~1213년경 재위 | 싸움 뒤의 약속 정하기 |
 | [네페르타리](https://laman.hittites.org/fragment/6065/) | 기원전 13세기경 활동 | 마음을 전할 첫 문장 |
-| [아메네모페](https://github.com/simondschweitzer/aed-tei/blob/master/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L504-L506) | 기원전 7세기경 사본 추정 | 내일 걱정을 잠시 내려놓기 |
+| [아메네모페](https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/5JO44VJZERAB3HQUHMFSMNXH6I_st.xml#L504-L506) | 기원전 7세기경 사본 추정 | 내일 걱정을 잠시 내려놓기 |
 | [공자](https://plato.stanford.edu/entries/confucius/) | 기원전 551~479년경 | 망설임과 성급함 구별하기 |
 | [자로](https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7067) | 기원전 542년경 출생 추정 | 움직이기 전 멈출 선 정하기 |
 | [안회](https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7067) | 기원전 521년경 출생 추정 | 감정을 엉뚱한 곳에 쏟지 않기 |
@@ -62,7 +66,7 @@ year는 정렬용 대표 연도다. 기원전은 음수로 입력했다. 생년,
 | [키케로](https://iep.utm.edu/cicero/) | 기원전 106–43년 | 반대쪽에서도 설득력 있게 말해 보기 |
 | [카이사르](https://www.livius.org/articles/person/caesar/) | 기원전 100–44년 | 되돌리기 어려운 결정 앞에 서기 |
 | [안토니우스](https://www.livius.org/articles/person/mark-antony/) | 기원전 83–30년 | 주변의 조언과 내 판단 구분하기 |
-| [옥타비아](https://www.livius.org/articles/person/octavia-minor/) | 기원전 69–11년경 | 중재하는 사람의 경계 지키기 |
+| [옥타비아](https://www.livius.org/articles/person/octavia-minor/) | 기원전 69–11년 또는 10년 | 중재하는 사람의 경계 지키기 |
 | [아우구스투스](https://www.livius.org/articles/person/augustus/) | 기원전 63년–서기 14년 | 직함과 책임 사이의 간격 살피기 |
 | [클레오파트라 7세](https://lexundria.com/plut_ant/27/prr) | 기원전 51~30년 재위 | 서로 다르게 들은 말 풀기 |
 
@@ -90,7 +94,7 @@ year는 정렬용 대표 연도다. 기원전은 음수로 입력했다. 생년,
 ### [egypt.json](../relations/egypt.json) · 7건
 
 - 조세르 · 임호테프 · [왕과 조언자](https://www.metmuseum.org/art/collection/search/552441) — 임호테프는 조세르의 조언자였다. 사카라 계단 피라미드의 설계도 그에게 귀속된다.
-- 페피 2세 · 하르쿠프 · [왕실 서신](https://gizamedia.rc.fas.harvard.edu/images/MFA-images/Giza/GizaImage/full/library/breasted_ancient_records_I.pdf#page=191) — 페피 2세가 하르쿠프의 원정 보고에 보낸 답장이 하르쿠프의 무덤에 새겨졌다.
+- 페피 2세 · 하르쿠프 · [왕실 서신](https://etana.org/sites/default/files/coretexts/14896.pdf#page=191) — 페피 2세가 하르쿠프의 원정 보고에 보낸 답장이 하르쿠프의 무덤에 새겨졌다.
 - 하트셉수트 · 투트모세 3세 · [공동 통치](https://www.metmuseum.org/art/collection/search/549717) — 하트셉수트와 조카이자 의붓아들인 투트모세 3세는 일정 기간 함께 왕으로 통치했다.
 - 아크나톤 · 네페르티티 · [왕과 왕비](https://www.smb.museum/en/museums-institutions/aegyptisches-museum-und-papyrussammlung/collection-research/bust-of-nefertiti/the-queen/) — 네페르티티는 아크나톤의 왕비였다. 아마르나 출토 제단에는 두 사람과 세 딸이 함께 등장한다.
 - 아크나톤 · 투탕카멘 · [정책 전환](https://www.metmuseum.org/perspectives/tutankhamuns-world) — 아크나톤이 아텐 숭배를 중심에 놓은 뒤, 투탕카멘 치세에 아문라와 여러 신에 대한 제의가 다시 지원받았다. 두 통치기의 정책을 잇는 선이다.
@@ -118,6 +122,6 @@ year는 정렬용 대표 연도다. 기원전은 음수로 입력했다. 생년,
 
 ## 출전과 재집계
 
-일부 PDF와 TLA의 대목은 검색에 수록된 본문으로 확인했다. 이집트 교훈문학 일부는 Peter Dils 편집, Simon D. Schweitzer XML 변환 [AED-TEI](https://github.com/simondschweitzer/aed-tei)를 요약했다. 해당 요약은 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)이다. 각 항목의 원자료 접근 조건을 따르며, 전문가의 전체 감수는 거치지 않았다.
+아메네모페 사본의 연대를 다룬 TLA 주석은 검색에 수록된 부분까지만 확인했다. 이 사본을 프삼티크 1세 시기로 보는 견해는 [호프만(2009), 377쪽](https://archiv.ub.uni-heidelberg.de/propylaeumdok/2456/1/Hoffmann_Die_Entstehung_der_demotischen_Erzaehlliteratur.pdf#page=27)에서 확인했다. 두 자료가 공통으로 인용한 베르호벤의 연구서는 직접 검토하지 못했다. 교훈의 내용은 별도로 판본과 대조했다. 이집트 교훈문학 일부는 Peter Dils 편집, Simon D. Schweitzer XML 변환 [AED-TEI](https://github.com/simondschweitzer/aed-tei)를 요약했다. 해당 요약은 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)이다. 각 항목의 원자료 접근 조건을 따르며, 전문가의 전체 감수는 거치지 않았다.
 
 저장소 루트에서 `node src/eda.mjs`를 실행하면 인물과 관계 JSON을 읽어 이 문서를 갱신한다.

@@ -6,7 +6,7 @@
     "year": -51,
     "years": "기원전 51~30년 재위",
     "era": "프톨레마이오스 왕조",
-    "role": "여러 언어를 쓴 여왕",
+    "role": "다언어 구사로 전해지는 여왕",
     "kind": "역사 인물",
     "dating": "기원전 51–30년 재위. 동시대 주화와 후대 그리스어 전기를 함께 참고한다.",
     "lens": "서로 다르게 들은 말 풀기",
@@ -23,17 +23,20 @@
       {
         "title": "플루타르코스 · 안토니우스 전 27.3–4, B. Perrin 영역",
         "url": "https://lexundria.com/plut_ant/27/prr",
-        "detail": "저자는 클레오파트라가 여러 언어를 구사해 다양한 집단과 만날 때 통역에 의존하는 일이 드물었다고 묘사한다."
+        "detail": "저자는 클레오파트라가 여러 언어를 구사해 다양한 집단과 만날 때 통역에 의존하는 일이 드물었다고 묘사한다.",
+        "review": "본문 대조"
       },
       {
-        "title": "하버드 미술관 · Coin of Cleopatra VII, Egypt, 2005.115.60",
-        "url": "https://iiif.harvardartmuseums.org/viewers/mirador?manifest=https%3A%2F%2Fiiif.harvardartmuseums.org%2Fmanifests%2Fobject%2F21185",
-        "detail": "기원전 51–30년으로 분류된 청동 주화 앞면에 머리띠를 두른 여왕의 흉상이, 뒷면에 독수리가 보인다."
+        "title": "하버드 미술관 · Coin of Cleopatra VII, Egypt, 2005.115.60, IIIF 소장품 정보",
+        "url": "https://iiif.harvardartmuseums.org/manifests/object/21185",
+        "detail": "기원전 51–30년으로 분류된 청동 주화 앞면에 머리띠를 두른 여왕의 흉상이, 뒷면에 독수리가 보인다.",
+        "review": "본문 대조"
       },
       {
         "title": "영국박물관 · Legion, KS4 exhibition activity cards, 2쪽",
         "url": "https://www.britishmuseum.org/sites/default/files/2024-02/Legion_KS4_exhibition_activity_cards.pdf#page=2",
-        "detail": "클레오파트라 7세의 재위를 기원전 51~30년으로 표기하며 안토니우스와의 동맹 및 악티움 해전을 소개한다."
+        "detail": "클레오파트라 7세의 재위를 기원전 51~30년으로 표기하며 안토니우스와의 동맹 및 악티움 해전을 소개한다.",
+        "review": "본문 대조"
       }
     ]
   }

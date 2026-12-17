@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { route, counsel, LIMIT } from './chat.mjs';
 
-const persona = { id: 'test', name: '상담자', evidence: [{title:'사료',detail:'역사 근거'}] };
+const persona = { id: 'test', name: '상담자', evidence: [
+  {title:'사료',detail:'역사 근거',review:'본문 대조'},
+  {title:'주석',detail:'일부만 확인한 연대',review:'부분 대조'}
+] };
 const messages = [{role:'user',content:'내일 시험인데 잠이 안 와'}];
 function memory(start = 0) {
   const data = new Map([['spent', start]]);
@@ -71,6 +74,7 @@ test('server owns the persona, model, history length, output caps and static pat
   assert.equal(payload.store,false);
   assert.equal(payload.max_output_tokens, 300);
   assert.ok(payload.instructions.includes('역사 근거'));
+  assert.ok(!payload.instructions.includes('일부만 확인한 연대'));
   assert.equal(storage.kv.get('spent'), 111 * 150 + 17 * 600);
   assert.deepEqual(await (await route(new Request('https://test.local/book'),env)).json(), [persona]);
 });

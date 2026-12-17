@@ -23,17 +23,20 @@
       {
         "title": "메트로폴리탄 미술관 · The Female Pharaoh Hatshepsut",
         "url": "https://www.metmuseum.org/art/collection/search/544849",
-        "detail": "여성 복식과 왕의 네메스 두건이 함께 보인다. 왕좌에는 왕명 마아트카레와 함께 여성형 칭호가 새겨져 있다."
+        "detail": "여성 복식과 왕의 네메스 두건이 함께 보인다. 왕좌에는 왕명 마아트카레와 함께 여성형 칭호가 새겨져 있다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · Seated Statue of Hatshepsut",
         "url": "https://www.metmuseum.org/art/collection/search/544450",
-        "detail": "이 좌상은 전통적인 왕의 두건과 킬트를 갖췄다. 박물관은 다른 하트셉수트 상과 자세와 복식을 비교한다."
+        "detail": "이 좌상에는 네메스 두건과 셴디트 킬트가 보인다. 미술관은 무릎을 꿇거나 서 있는 다른 왕상과 이 좌상의 표현을 비교한다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
         "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
-        "detail": "섭정 시기와 왕으로 통치한 기간을 구분한 편년에서 후자를 표시했다."
+        "detail": "섭정 시기와 왕으로 통치한 기간을 구분한 편년에서 후자를 표시했다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -61,12 +64,14 @@
       {
         "title": "UCL Digital Egypt · The Boundary Stelae of Akhenaten",
         "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/amarna/boundary.html",
-        "detail": "아케타텐 주변 절벽의 비문은 도시를 태양 원반 아텐을 위한 기념물로 제시한다. 왕이 죽은 뒤 이 도시는 왕권의 중심지 역할을 잃었다."
+        "detail": "아케타텐 주변 절벽의 비문은 도시를 태양 원반 아텐을 위한 기념물로 제시한다. 왕이 죽은 뒤 이 도시는 왕권의 중심지 역할을 잃었다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · Art, Architecture, and the City in the Reign of Amenhotep IV / Akhenaten",
         "url": "https://www.metmuseum.org/essays/art-architecture-and-the-city-in-the-reign-of-amenhotep-iv-akhenaten-ca-13531336-b-c",
-        "detail": "재위 5년 초 신도시 건설을 선포한 경위와 도시를 둘러싼 경계비, 새 건축과 미술을 함께 검토한다."
+        "detail": "재위 5년 초 신도시 건설을 선포한 경위와 도시를 둘러싼 경계비, 새 건축과 미술을 함께 검토한다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -94,17 +99,20 @@
       {
         "title": "유엔 디지털 도서관 · Treaty between Hattusilis and Ramses II, HQ/245/Rev.1, 2쪽",
         "url": "https://digitallibrary.un.org/record/3813098/files/HQ_245_Rev_1.pdf#page=2",
-        "detail": "유엔이 소개한 조약 번역은 이집트와 하티 두 통치자가 평화와 우호 관계를 세운다는 취지를 명시한다."
+        "detail": "유엔이 소개한 조약 번역은 이집트와 하티 두 통치자가 평화와 우호 관계를 세운다는 취지를 명시한다.",
+        "review": "본문 대조"
       },
       {
-        "title": "The Ancient Languages Project · Kadesh and the Egyptian-Hittite treaty",
+        "title": "The Ancient Languages Project · Kadesh and the Egyptian-Hittite treaty, 학습용 개설",
         "url": "https://www.ancientlanguagesproject.org/middle-egyptian/history/kadesh-and-the-egyptian-hittite-treaty",
-        "detail": "전투에 대한 이집트의 왕실 서술과 이후 조약을 구별하고 두 언어로 전해지는 조약의 상호 의무를 정리한다."
+        "detail": "전투에 대한 이집트의 왕실 서술과 이후 조약을 구별하고 두 언어로 전해지는 조약의 상호 의무를 정리한다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
         "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
-        "detail": "제19왕조 람세스 2세의 재위를 기원전 1279~1213년경으로 잡는다."
+        "detail": "제19왕조 람세스 2세의 재위를 기원전 1279~1213년경으로 잡는다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -132,17 +140,20 @@
       {
         "title": "LAMAN · KBo 1.29, CTH 167",
         "url": "https://laman.hittites.org/fragment/6065/",
-        "detail": "점토판 목록은 이 서신을 람세스 2세의 아내 나프테라가 푸두헤파에게 보낸 편지로 분류한다."
+        "detail": "점토판 목록은 이 서신을 람세스 2세의 아내 나프테라가 푸두헤파에게 보낸 편지로 분류한다.",
+        "review": "본문 대조"
       },
       {
         "title": "Getty · A Letter from Nefertari, PDF 20쪽",
         "url": "https://d2aohiyo3d3idm.cloudfront.net/publications/virtuallibrary/0892364157.pdf#page=20",
-        "detail": "번역문에서 네페르타리는 하티 왕비를 자매로 호명하고 평화가 지속되기를 기원한다."
+        "detail": "번역문에서 네페르타리는 하티 왕비를 자매로 호명하고 평화가 지속되기를 기원한다.",
+        "review": "본문 대조"
       },
       {
         "title": "이집트 관광유물부 · Abu Simbel",
         "url": "https://egymonuments.gov.eg/en/archaeological-sites/abu-simbel",
-        "detail": "기원전 13세기 람세스 2세가 세운 아부 심벨의 두 신전 가운데 소신전은 하토르 여신과 왕비 네페르타리에게 바쳤다."
+        "detail": "기원전 13세기 람세스 2세가 세운 아부 심벨의 두 신전 가운데 소신전은 하토르 여신과 왕비 네페르타리에게 바쳤다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -170,17 +181,20 @@
       {
         "title": "메트로폴리탄 미술관 · Scarab Inscribed Hatshepsut United with Amun",
         "url": "https://www.metmuseum.org/art/collection/search/549717",
-        "detail": "하트셉수트의 신전에서 출토된 인장류에는 여러 시기에 걸친 칭호가 나타난다. 미술관은 조카이자 의붓아들인 투트모세 3세와의 공동 통치기를 따로 설명한다."
+        "detail": "하트셉수트의 신전에서 출토된 인장류에는 여러 시기에 걸친 칭호가 나타난다. 미술관은 조카이자 의붓아들인 투트모세 3세와의 공동 통치기를 따로 설명한다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · Ritual Statuette of Thutmose III",
         "url": "https://www.metmuseum.org/art/collection/search/547772",
-        "detail": "작은 청동 왕상의 허리띠에 남은 즉위명 멘케페르레를 근거로 투트모세 3세의 봉헌상으로 식별했다."
+        "detail": "작은 청동 왕상의 허리띠에 남은 즉위명 멘케페르레를 근거로 투트모세 3세의 봉헌상으로 식별했다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
         "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
-        "detail": "투트모세 3세의 재위와 겹치는 하트셉수트의 섭정 및 재위 기간을 구분해 제시한다."
+        "detail": "투트모세 3세의 재위와 겹치는 하트셉수트의 섭정 및 재위 기간을 구분해 제시한다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -208,12 +222,14 @@
       {
         "title": "베를린 이집트 박물관 · The Queen – Who was Nefertiti?",
         "url": "https://www.smb.museum/en/museums-institutions/aegyptisches-museum-und-papyrussammlung/collection-research/bust-of-nefertiti/the-queen/",
-        "detail": "베를린의 가정용 제단에는 왕과 왕비가 세 딸과 함께 등장한다. 왕비와 왕의 크기가 같고 두 사람 앞에 생명의 기호가 놓였다."
+        "detail": "베를린의 가정용 제단에는 왕과 왕비가 세 딸과 함께 등장한다. 왕비와 왕의 크기가 같고 두 사람 앞에 생명의 기호가 놓였다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · Relief of Queen Nefertiti",
         "url": "https://www.metmuseum.org/art/collection/search/545803",
-        "detail": "아텐에게 봉헌하는 왕비의 부조다. 미술관은 빛줄기의 방향에 근거해 이 장면에서 왕비가 남편 없이 태양 원반 아래 섰을 가능성을 설명한다."
+        "detail": "아텐에게 봉헌하는 왕비의 부조다. 미술관은 빛줄기의 방향에 근거해 이 장면에서 왕비가 남편 없이 태양 원반 아래 섰을 가능성을 설명한다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -224,7 +240,7 @@
     "year": -1336,
     "years": "기원전 1336~1327년경 재위",
     "era": "신왕국",
-    "role": "옛 제의를 복원한 왕",
+    "role": "옛 제의가 복원된 때의 왕",
     "kind": "역사 인물",
     "dating": "제18왕조 아마르나 시대 뒤의 통치자. 절대 연대는 메트로폴리탄 미술관의 2022년 전시 해설을 참고했다.",
     "lens": "결정을 바꿔도 되는 이유 찾기",
@@ -241,12 +257,14 @@
       {
         "title": "메트로폴리탄 미술관 · Tutankhamun’s World: A Self-Guided Tour",
         "url": "https://www.metmuseum.org/perspectives/tutankhamuns-world",
-        "detail": "투탕카멘 치세에 아문라와 다른 신들에 대한 제의가 회복되고 신전들이 왕실의 지원을 다시 받았다."
+        "detail": "투탕카멘 치세에 아문라와 다른 신들에 대한 제의가 회복되고 신전들이 왕실의 지원을 다시 받았다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · Head of Tutankhamun",
         "url": "https://www.metmuseum.org/art/collection/search/544690",
-        "detail": "신의 손이 왕관 뒤에 닿은 투탕카멘의 두상은 신과 왕을 함께 표현한 군상의 일부로 해석된다."
+        "detail": "신의 손이 왕관 뒤에 닿은 투탕카멘의 두상은 신과 왕을 함께 표현한 군상의 일부로 해석된다.",
+        "review": "본문 대조"
       }
     ]
   }

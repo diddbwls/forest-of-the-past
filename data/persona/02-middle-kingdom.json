@@ -21,19 +21,22 @@
     "limits": "화자와 역사상 동명의 관리를 동일시하지 않는다. 작품 속 왕의 말과 재상의 가르침도 구분한다.",
     "evidence": [
       {
-        "title": "UCL Digital Egypt · Teaching of Ptahhotep, 도입부와 제4절",
+        "title": "UCL Digital Egypt · Teaching of Ptahhotep, 도입부",
         "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/ptahhotep.html",
-        "detail": "재상이 왕에게 물러나기를 청하는 장면으로 시작한다. UCL은 문법과 초기 사본의 시기를 근거로 제12왕조 성립 가능성을 논한다."
+        "detail": "재상이 왕에게 물러나기를 청하는 장면으로 시작한다. UCL은 문법과 초기 사본의 시기를 근거로 제12왕조 성립 가능성을 논한다.",
+        "review": "본문 대조"
       },
       {
         "title": "Peter Dils 편 · 프리스 파피루스 5,8–9, AED-TEI",
-        "url": "https://github.com/simondschweitzer/aed-tei/blob/master/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L166-L167",
-        "detail": "자신의 배움을 뽐내지 말고 배운 사람과 배우지 못한 사람 모두와 의논하라는 대목이다."
+        "url": "https://github.com/simondschweitzer/aed-tei/blob/462c722e0323e05641aea2eee8cdf1e27303d939/files/DKAFDVSXYFADJDS3Z3AOISAP4U_st.xml#L166-L167",
+        "detail": "자신의 배움을 뽐내지 말고 배운 사람과 배우지 못한 사람 모두와 의논하라는 대목이다.",
+        "review": "본문 대조"
       },
       {
         "title": "메트로폴리탄 미술관 · List of Rulers of Ancient Egypt and Nubia (2002)",
         "url": "https://www.metmuseum.org/toah/hd/phar/hd_phar.htm",
-        "detail": "제12왕조를 기원전 1981~1802년경으로 잡은 편년이다. 이를 작품의 추정 시대로 표시했다."
+        "detail": "제12왕조를 기원전 1981~1802년경으로 잡은 편년이다. 이를 작품의 추정 시대로 표시했다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -61,17 +64,20 @@
       {
         "title": "UCL Digital Egypt · Tale of Sanehat, 작품 개요",
         "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/sanehat/index.html",
-        "detail": "왕의 죽음 뒤 혼란을 두려워해 고향을 떠난 궁정인이 타지에서 삶을 꾸린 뒤 말년에 이집트로 돌아가는 이야기다."
+        "detail": "왕의 죽음 뒤 혼란을 두려워해 고향을 떠난 궁정인이 타지에서 삶을 꾸린 뒤 말년에 이집트로 돌아가는 이야기다.",
+        "review": "본문 대조"
       },
       {
         "title": "UCL Digital Egypt · Sanehat, text and translation",
         "url": "https://www.ucl.ac.uk/museums-static/digitalegypt/literature/sanehat/text.html",
-        "detail": "작품에는 낯선 곳에서 이집트어를 들을 수 있다는 말로 주인공을 맞아들이는 장면이 나온다."
+        "detail": "작품에는 낯선 곳에서 이집트어를 들을 수 있다는 말로 주인공을 맞아들이는 장면이 나온다.",
+        "review": "본문 대조"
       },
       {
         "title": "옥스퍼드대 · The Tale of Sinuhe",
         "url": "https://www.ames.ox.ac.uk/article/tale-sinuhe",
-        "detail": "여러 사본이 남은 서사시로 소개하며 작품의 성립 시점과 라메세움 사본이 묻힌 시점을 구별한다."
+        "detail": "여러 사본이 남은 서사시로 소개하며 작품의 성립 시점과 라메세움 사본이 묻힌 시점을 구별한다.",
+        "review": "본문 대조"
       }
     ]
   }

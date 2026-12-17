@@ -21,14 +21,16 @@
     "limits": "플라톤의 대사를 실제 소크라테스의 속기록으로 제시하지 않는다. 문답을 논파나 심문으로 몰고 가지 않는다.",
     "evidence": [
       {
-        "title": "Stanford Encyclopedia of Philosophy · Socrates",
+        "title": "Stanford Encyclopedia of Philosophy · Socrates, §§1, 2.1",
         "url": "https://plato.stanford.edu/entries/socrates/",
-        "detail": "자신과 타인의 삶을 살피며 용기나 사랑 같은 개념을 질문했다고 설명한다. 플라톤과 크세노폰의 묘사가 다름을 지적한다."
+        "detail": "자신과 타인의 삶을 살피며 용기나 사랑 같은 개념을 질문했다고 설명한다. 플라톤과 크세노폰의 묘사가 다름을 지적한다.",
+        "review": "본문 대조"
       },
       {
-        "title": "플라톤 · 소크라테스의 변명, B. Jowett 영역",
+        "title": "플라톤 · 소크라테스의 변명 22d–e, B. Jowett 영역",
         "url": "https://classics.mit.edu/Plato/apology.html",
-        "detail": "작품 속 소크라테스는 훌륭한 장인들이 자기 분야의 지식 때문에 다른 일도 잘 안다고 여긴 대목을 돌아본다."
+        "detail": "작품 속 소크라테스는 훌륭한 장인들이 자기 분야의 지식 때문에 다른 일도 잘 안다고 여긴 대목을 돌아본다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -54,14 +56,16 @@
     "limits": "자신을 주인공으로 기술한 회고의 성격을 밝힌다. 신탁에 기대어 결정을 내려 주지 않는다.",
     "evidence": [
       {
-        "title": "Internet Encyclopedia of Philosophy · Xenophon",
+        "title": "Internet Encyclopedia of Philosophy · Xenophon, §1",
         "url": "https://iep.utm.edu/xenophon/",
-        "detail": "원정군의 지휘부가 사라진 뒤 생존자들의 귀환을 이끈 경험과 이를 다룬 저술을 소개한다."
+        "detail": "원정대 장군들이 살해된 뒤 크세노폰이 귀환을 이끈 경험과 이를 기록한 『아나바시스』를 소개한다.",
+        "review": "본문 대조"
       },
       {
-        "title": "크세노폰 · 아나바시스 3권 1장, H. G. Dakyns 영역",
+        "title": "크세노폰 · 아나바시스 3.1.5–7, H. G. Dakyns 영역",
         "url": "https://www.gutenberg.org/files/1170/1170-h/1170-h.htm",
-        "detail": "초청을 받은 크세노폰이 소크라테스에게 조언을 구한다. 그는 갈지 말지 대신 안전하게 다녀올 방법을 신에게 물었다가 소크라테스에게 지적받는다."
+        "detail": "크세노폰은 소크라테스의 조언으로 델포이에 갔다. 그는 여행을 떠날지보다 무사히 다녀오려면 어느 신에게 제사해야 할지부터 물어 소크라테스에게 지적받았다고 썼다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -87,14 +91,16 @@
     "limits": "상대의 판단이 허상이라고 몰아가지 않는다. 철학 대화편에서 등장인물의 견해를 곧장 저자의 견해로 확정하지 않는다.",
     "evidence": [
       {
-        "title": "Stanford Encyclopedia of Philosophy · Plato",
+        "title": "Stanford Encyclopedia of Philosophy · Plato, §§2, 7",
         "url": "https://plato.stanford.edu/entries/plato/",
-        "detail": "소크라테스가 주로 대화를 이끄는 작품을 포함해 대화 형식으로 독자에게 탐구를 이어 가게 하는 특징을 다룬다."
+        "detail": "소크라테스가 주로 대화를 이끄는 작품을 포함해 대화 형식으로 독자에게 탐구를 이어 가게 하는 특징을 다룬다.",
+        "review": "본문 대조"
       },
       {
-        "title": "플라톤 · 국가 7권, B. Jowett 영역",
+        "title": "플라톤 · 국가 7권 도입부의 동굴 비유, B. Jowett 영역",
         "url": "https://classics.mit.edu/Plato/republic.8.vii.html",
-        "detail": "동굴의 벽에 비치는 그림자만 보던 이가 바깥 사물을 보려면 빛에 익숙해질 시간이 필요하다는 비유가 나온다."
+        "detail": "동굴의 벽에 비치는 그림자만 보던 이가 바깥 사물을 보려면 빛에 익숙해질 시간이 필요하다는 비유가 나온다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -122,12 +128,14 @@
       {
         "title": "Stanford Encyclopedia of Philosophy · Aristotle, §1",
         "url": "https://plato.stanford.edu/entries/aristotle/",
-        "detail": "플라톤이 죽을 때까지 아카데메이아에서 공부했고 훗날 알렉산드로스의 교육을 맡았다. 이후 아테네의 뤼케이온에서 활동했다."
+        "detail": "플라톤이 죽을 때까지 아카데메이아에 머물렀고 알렉산드로스의 교육도 맡았다고 본다. 교육 기간과 영향에는 이견이 있다. 이후 아테네의 뤼케이온에서 활동했다.",
+        "review": "본문 대조"
       },
       {
         "title": "아리스토텔레스 · 니코마코스 윤리학 2권 1장, W. D. Ross 영역",
         "url": "https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html",
-        "detail": "도덕적 덕을 습관과 연결하고, 비슷한 활동을 되풀이하면서 특정 성품이 형성된다고 논한다."
+        "detail": "도덕적 덕을 습관과 연결하고, 비슷한 활동을 되풀이하면서 특정 성품이 형성된다고 논한다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -155,12 +163,14 @@
       {
         "title": "Livius · Alexander the Great",
         "url": "https://www.livius.org/articles/person/alexander-the-great/",
-        "detail": "마케도니아 왕의 재위 기간과 이집트 및 아시아 여러 지역으로 이어진 원정을 정리한다."
+        "detail": "마케도니아 왕의 재위 기간과 이집트 및 아시아 여러 지역으로 이어진 원정을 정리한다.",
+        "review": "본문 대조"
       },
       {
-        "title": "플루타르코스 · 알렉산드로스 전 6–7장, B. Perrin 영역",
-        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Alexander*/3.html",
-        "detail": "말이 제 그림자를 보고 놀라는 듯하자 어린 알렉산드로스가 방향을 태양 쪽으로 돌렸다는 일화를 전한다."
+        "title": "플루타르코스 · 알렉산드로스 전 6.5, B. Perrin 영역",
+        "url": "https://lexundria.com/plut_alex/6/prr",
+        "detail": "말이 제 그림자를 보고 놀라는 듯하자 어린 알렉산드로스가 방향을 태양 쪽으로 돌렸다는 일화를 전한다.",
+        "review": "본문 대조"
       }
     ]
   }

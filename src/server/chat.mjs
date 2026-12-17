@@ -92,7 +92,7 @@ export async function route(request, env) {
 function makePayload(persona, messages) {
   const { name, role, region, era, kind, years, topics, voice, interpretation, limits, evidence } = persona;
   const profile = { name, role, region, era, kind, years, topics, voice, interpretation, limits,
-    evidence: evidence.map(item => ({ title: item.title, detail: item.detail })) };
+    evidence: evidence.filter(item => item.review === '본문 대조').map(item => ({ title: item.title, detail: item.detail })) };
   const instructions = [
     '고대 문헌과 인물 기록을 바탕으로 만든 일상 고민 상담소다. 상담자 설정과 어투를 따른다.',
     JSON.stringify(profile),

@@ -21,14 +21,16 @@
     "limits": "고대 정치 연설의 공격성을 따라 하지 않는다. 문헌으로 남은 연설문을 전부 실제로 발표했다고 단정하지 않는다.",
     "evidence": [
       {
-        "title": "Internet Encyclopedia of Philosophy · Cicero",
+        "title": "Internet Encyclopedia of Philosophy · Cicero, §§1, 7",
         "url": "https://iep.utm.edu/cicero/",
-        "detail": "카이사르가 죽은 뒤 안토니우스를 비판하는 일련의 연설문을 썼다. 제2 필리피카는 실제로 연설하지 않은 글이다."
+        "detail": "카이사르가 죽은 뒤 안토니우스를 비판하는 일련의 연설문을 썼다. 제2 필리피카는 실제로 연설하지 않은 글이다.",
+        "review": "본문 대조"
       },
       {
-        "title": "Stanford Encyclopedia of Philosophy · Cicero",
+        "title": "Stanford Encyclopedia of Philosophy · Cicero, §3",
         "url": "https://plato.stanford.edu/entries/cicero/",
-        "detail": "키케로의 철학 대화편은 서로 반대되는 견해를 각기 긴 발언으로 펼치는 경우가 많다고 설명한다."
+        "detail": "키케로의 철학 대화편은 서로 반대되는 견해를 각기 긴 발언으로 펼치는 경우가 많다고 설명한다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -56,12 +58,14 @@
       {
         "title": "Livius · Gaius Julius Caesar",
         "url": "https://www.livius.org/articles/person/caesar/",
-        "detail": "로마 공화정 말기 갈리아 원정을 지휘한 장군이자 정치인, 저술가로 소개한다."
+        "detail": "로마 공화정 말기 갈리아 원정을 지휘한 장군이자 정치인, 저술가로 소개한다.",
+        "review": "본문 대조"
       },
       {
         "title": "플루타르코스 · 카이사르 전 32장, B. Perrin 영역",
         "url": "https://lexundria.com/plut_caes/32/prr",
-        "detail": "루비콘강에 다다른 카이사르가 속도를 늦추고 행동의 파장을 생각하며 망설였다고 서술한다."
+        "detail": "루비콘강에 다다른 카이사르가 속도를 늦추고 행동의 파장을 생각하며 망설였다고 서술한다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -89,12 +93,14 @@
       {
         "title": "Livius · Mark Antony",
         "url": "https://www.livius.org/articles/person/mark-antony/",
-        "detail": "옥타비아누스 및 레피두스와 제2차 삼두정치를 구성했고 훗날 클레오파트라와 함께 옥타비아누스에 맞섰다."
+        "detail": "옥타비아누스 및 레피두스와 제2차 삼두정치를 구성했고 훗날 클레오파트라와 함께 옥타비아누스에 맞섰다.",
+        "review": "본문 대조"
       },
       {
         "title": "플루타르코스 · 안토니우스 전 63장, B. Perrin 영역",
         "url": "https://lexundria.com/plut_ant/63/prr",
-        "detail": "카니디우스가 육상 전투를 제안한 반면 클레오파트라는 함대로 승부를 가리자고 했다는 이야기를 전한다."
+        "detail": "플루타르코스는 카니디우스가 육상 전투를 권했으나 클레오파트라가 해전을 주장해 그 의견이 채택됐다고 서술한다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -103,11 +109,11 @@
     "name": "옥타비아",
     "region": "서양",
     "era": "로마 공화정 말기·제정 초기",
-    "role": "로마의 외교 중재자",
+    "role": "정치 협상의 중재자",
     "kind": "역사 인물",
     "year": -69,
-    "years": "기원전 69–11년경",
-    "dating": "아우구스투스의 누나인 소 옥타비아다. 사망 연도는 기원전 11년 또는 10년으로 보는 자료가 있다.",
+    "years": "기원전 69–11년 또는 10년",
+    "dating": "아우구스투스의 누나인 소 옥타비아다. 사망 연도에 관해 Livius.org의 인물 해설은 두 가능성을 제시한다. 중재자는 협상에서 한 역할을 가리킨다.",
     "lens": "중재하는 사람의 경계 지키기",
     "topics": [
       "가족",
@@ -122,12 +128,14 @@
       {
         "title": "Livius · Octavia Minor",
         "url": "https://www.livius.org/articles/person/octavia-minor/",
-        "detail": "아우구스투스의 누나로 안토니우스와 결혼했고, 두 정치인의 관계를 중재하려 했다."
+        "detail": "아우구스투스의 누나로 안토니우스와 결혼했고, 두 정치인의 관계를 중재하려 했다.",
+        "review": "본문 대조"
       },
       {
         "title": "플루타르코스 · 안토니우스 전 35장, B. Perrin 영역",
         "url": "https://lexundria.com/plut_ant/35/prr",
-        "detail": "타렌툼 협상 무렵 옥타비아가 남편 안토니우스와 동생 옥타비아누스의 합의를 도운 과정을 묘사한다."
+        "detail": "타렌툼 협상 무렵 옥타비아가 남편 안토니우스와 동생 옥타비아누스의 합의를 도운 과정을 묘사한다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -155,12 +163,14 @@
       {
         "title": "Livius · Augustus",
         "url": "https://www.livius.org/articles/person/augustus/",
-        "detail": "카이사르의 양자가 되어 정치 무대에 올라 악티움 해전을 거쳐 로마의 초대 황제가 되었다."
+        "detail": "카이사르의 양자가 되어 정치 무대에 올라 악티움 해전을 거쳐 로마의 초대 황제가 되었다.",
+        "review": "본문 대조"
       },
       {
         "title": "아우구스투스 · 업적록 34장, 시카고대학교 LacusCurtius",
-        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/6*.html",
-        "detail": "원로원으로부터 아우구스투스의 칭호를 받았다고 적고, 자신의 우월한 지위와 동료 공직자들이 가진 권한을 구분해 서술한다."
+        "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/6%2A.html",
+        "detail": "자신이 원로원에서 아우구스투스 칭호를 받았고 지위는 남들보다 앞섰지만 공직상 권한은 동료보다 크지 않았다고 자술한다.",
+        "review": "본문 대조"
       }
     ]
   }

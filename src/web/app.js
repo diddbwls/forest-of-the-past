@@ -1,3 +1,5 @@
+import {renderChat,reveal} from './dialogue.js'
+import {fanPages} from './folio.js'
 import {illuminate} from './forest.js'
 import {portrait,atlas} from './atlas.js'
 const $=s=>document.querySelector(s)
@@ -17,6 +19,7 @@ async function load(name){
   return res.json()
 }
 function frame(type,title,body,back=''){
+  sheet.querySelector('.folio')?.remove()
   page=type
   sheet.className=type
   shell.innerHTML='<div class="bar">'+(back?'<button data-open="'+back+'" aria-label="뒤로">'+icon('back')+'</button>':'<i></i>')+
@@ -27,45 +30,36 @@ function frame(type,title,body,back=''){
 }
 function guide(){
   frame('guide','숲 안내','<article><img width="56" src="/assets/lotus.svg" alt=""><h3>과거의 숲에 오신 걸 환영해요</h3>'+
-    '<h4>오두막의 고민상담소</h4><p>이집트와 고대 중국, 그리스·로마의 인물에게 말을 걸어 보세요. 연대표에서 인물을 고르고 관계도에서 이웃한 초상을 누르면 그 사람이 중심에 와요. 선 위의 관계명을 누르면 근거가 열려요. 초상과 상담 말투는 기록을 바탕으로 새로 만들었어요. 인물마다 ‘인물과 기록’에서 근거를 볼 수 있어요.</p>'+
+    '<h4>오두막의 고민상담소</h4><p>이집트와 고대 중국, 그리스·로마의 인물에게 말을 걸어 보세요. 연대표의 초상을 누르면 대화가 시작돼요. 연결선을 누르거나 관계별 근거를 선택해 기록을 읽어 보세요. 연도는 생년·활동기나 작품과 사본의 시기를 쓰고, 이름이 겹치지 않게 시대별 간격을 조정했어요. 초상과 상담 말투는 기록을 바탕으로 새로 만들었어요. 인물마다 ‘인물과 기록’에서 근거를 볼 수 있어요.</p>'+
     '<p>AI 역할극은 실제 어록이나 전문 상담과 달라요. 답변을 위해 최근 대화 최대 7개가 OpenAI에 전송돼요. 개인정보는 적지 마세요. 이 사이트는 대화를 서버에 보관하지 않아요. 새로고침하면 대화가 사라져요.</p>'+
     '<h4>그루터기의 지혜의 책</h4><p>마음속으로 고민을 떠올리고 준비가 되면 책을 넘겨 보세요. 두 편의 고대 이집트 교훈문학에서 한 대목을 무작위로 펼쳐요. 책갈피는 이 브라우저에만 남아요. 상담소가 쉬는 날에도 책은 열려 있어요.</p>'+sources+'</article>')
 }
 function gallery(){
-  atlas({people,relations,frame,btn,link,esc,icon,chat:p=>{active=p;evidence('people')}})
+  atlas({people,relations,frame,link,esc})
 }
 function evidence(back='chat'){
   const p=active
   frame('guide','인물과 기록','<article>'+portrait(p)+'<h3>'+esc(p.name)+'</h3><p class="sub">'+[p.era,p.role,p.kind].map(esc).join(' · ')+
-    '</p><p>'+esc(p.dating)+'</p><h4>기록에 남은 이야기</h4>'+p.evidence.map(e=>'<p>'+esc(e.detail)+'<br>'+link(e.url,e.title)+'</p>').join('')+
-    '<h4>상담 방향 · 창작 설정</h4><p><strong>'+esc(p.lens)+'</strong><br>'+esc(p.interpretation)+'</p><p>'+esc(p.limits)+'</p>'+btn('person:'+p.id,'상담 시작','solid')+'</article>',back)
+    '</p><p>'+esc(p.dating)+'</p><h4>기록에 남은 이야기</h4>'+p.evidence.map(e=>'<p><small>'+esc(e.review||'확인 중')+'</small> · '+esc(e.detail)+'<br>'+link(e.url,e.title)+'</p>').join('')+
+    '<h4>첫인사와 말투 · 창작 설정</h4><p>“'+esc(p.greeting)+'”</p><p>기록에서 착안해 만든 첫인사예요. 다음은 상담 방향을 정한 이유예요.</p><p><strong>'+esc(p.lens)+'</strong><br>'+esc(p.interpretation)+'</p><p>'+esc(p.limits)+'</p>'+btn('chat','대화로 돌아가기','solid')+'</article>',back)
 }
 function transcript(chat){
   if(page!=='chat'||chat!==chats.get(active.id))return
-  const log=$('#log')
-  log.innerHTML='<div class="line">'+esc(active.greeting)+'</div>'+chat.messages.map(m=>'<div class="line '+m.role+'">'+esc(m.content)+'</div>').join('')+
-    (chat.loading?'<div class="typing" role="status">답장을 쓰고 있어요…</div>':'')+
-    (chat.error?'<div class="fail" role="alert">'+esc(chat.error)+' '+btn('book','지혜의 책 열기')+'</div>':'')
-  log.scrollTop=log.scrollHeight
-  const t=$('textarea')
-  t.disabled=chat.loading
-  $('#sendBtn').disabled=chat.loading||!t.value.trim()
-  $('#count').textContent=t.value.length+' / 500'
+  renderChat({chat,greeting:active.greeting,esc,btn})
 }
 function chatView(){
   const p=active
-  if(!chats.has(p.id))chats.set(p.id,{messages:[],draft:''})
+  if(!chats.has(p.id)){
+    const first={messages:[],draft:''}
+    reveal(first,p.greeting)
+    chats.set(p.id,first)
+  }
   const chat=chats.get(p.id)
   frame('chat','고민상담소','<div class="profile">'+portrait(p)+'<div><h3>'+esc(p.name)+'</h3><small>'+esc(p.era)+' · '+esc(p.kind)+'</small></div>'+btn('evidence','인물과 기록')+'</div>'+
-    '<div id="log" role="log" aria-label="대화"></div><form><p>AI 역할극 · 최근 대화를 OpenAI에 전송해요. 개인정보는 빼 주세요.</p>'+
+    '<div id="log" role="log" aria-label="대화"></div><form>'+
     '<div class="compose"><textarea aria-label="고민" placeholder="어떤 고민이 있나요?" rows="2" maxlength="500"></textarea><small id="count"></small><button id="sendBtn" aria-label="보내기">'+icon('send')+'</button></div></form>','people')
   const input=$('textarea'),form=$('form')
   input.value=chat.draft
-  input.oninput=()=>{
-    chat.draft=input.value
-    $('#count').textContent=input.value.length+' / 500'
-    $('#sendBtn').disabled=!input.value.trim()||chat.loading
-  }
   input.onkeydown=e=>{
     if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){
       e.preventDefault();form.requestSubmit()
@@ -74,7 +68,8 @@ function chatView(){
   transcript(chat)
   form.onsubmit=async e=>{
     e.preventDefault()
-    if(!input.value.trim()||chat.loading)return
+    if(!input.value.trim()||chat.loading||chat.animation)return
+    const sent=performance.now()
     const content=input.value.trim()
     chat.loading=true;chat.error='';chat.draft=input.value=''
     chat.messages.push({role:'user',content})
@@ -85,6 +80,7 @@ function chatView(){
       const data=await response.json()
       if(!response.ok||!data.reply){chat.error=data.error;throw Error()}
       chat.messages.push({role:'assistant',content:data.reply})
+      if(!data.safety)reveal(chat,data.reply,sent)
     }catch{
       chat.messages.pop()
       chat.error||='답장을 받지 못했어요. 연결을 확인한 뒤 다시 보내 주세요.'
@@ -104,22 +100,17 @@ function prepare(){
     '<h3>고민을 마음속으로<br>떠올려 보세요.</h3><p>준비가 되면 지혜의 책을 넘겨 보세요.</p>'+
     btn('reveal','책장 넘기기 '+icon('next'),'solid')+'</article>')
 }
-async function draw(){
+function draw(){
   if(page!=='ritual')return
-  const turn=ticket
-  page='opening'
-  $('.ritual button.solid').disabled=true
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    $('.cover').classList.add('turning')
-    await new Promise(resolve=>setTimeout(resolve,560))
-  }
-  if(turn!==ticket||!sheet.open)return
+  const animate=!matchMedia('(prefers-reduced-motion: reduce)').matches
+  const cover=$('.cover'), origin=cover.getBoundingClientRect(), oldDialog=sheet.getBoundingClientRect()
   fromSaved=false
   const pool=cards.filter(c=>!history.includes(c))
   current=pool[Math.floor(Math.random()*pool.length)]
   history.push(current)
   if(history.length>Math.min(12,cards.length-1))history.shift()
   book()
+  if(animate)fanPages(sheet,origin,oldDialog,cover)
 }
 function markLabel(){
   const on=saved.includes(current.id)
@@ -186,4 +177,4 @@ document.addEventListener('click',e=>{
   if(target)openPage(target.dataset.open)
   if(e.target===sheet)sheet.close()
 })
-sheet.addEventListener('close',()=>{page=null;ticket++;delete $('#forest').dataset.destination})
+sheet.addEventListener('close',()=>{sheet.querySelector('.folio')?.remove();page=null;ticket++;delete $('#forest').dataset.destination})

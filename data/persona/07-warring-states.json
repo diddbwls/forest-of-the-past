@@ -23,17 +23,20 @@
       {
         "title": "스탠퍼드 철학백과 · Mencius",
         "url": "https://plato.stanford.edu/entries/mencius/",
-        "detail": "맹자는 공자를 따른다고 밝혔고 인간이 지닌 도덕적 가능성을 싹에 빗대었다."
+        "detail": "맹자는 공자를 따른다고 밝혔고 인간이 지닌 도덕적 가능성을 싹에 빗대었다.",
+        "review": "본문 대조"
       },
       {
         "title": "『맹자』 「공손추 상」 6",
         "url": "https://zh.wikisource.org/wiki/%E5%AD%9F%E5%AD%90/%E5%85%AC%E5%AD%AB%E4%B8%91%E4%B8%8A",
-        "detail": "우물에 빠지려는 아이를 보고 놀라는 장면으로 남의 고통을 차마 보지 못하는 마음을 설명한다."
+        "detail": "우물에 빠지려는 아이를 본 사람을 가정해, 남의 고통을 안타까워하는 마음이 인의 출발점이라고 설명한다.",
+        "review": "본문 대조"
       },
       {
         "title": "스탠퍼드 철학백과 · Xunzi",
         "url": "https://plato.stanford.edu/entries/xunzi/",
-        "detail": "순자와 인간 본성을 논한 대목에서 맹자의 추정 생몰년을 제시한다."
+        "detail": "맹자와 순자가 인간 본성을 각각 어떻게 이해했는지 비교한다. 맹자의 연대를 기원전 372~289년으로 표기하면서 물음표를 붙였다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -46,7 +49,7 @@
     "kind": "역사 인물",
     "year": -310,
     "years": "기원전 310년경 출생",
-    "dating": "출생 연도는 추정이다. 기원전 238년까지 살아 있었으며 사망 시점은 불확실하다.",
+    "dating": "출생 연도는 추정이다. 기원전 238년에도 생존한 것으로 보이며 정확한 사망 연도는 알려지지 않았다.",
     "lens": "다시 시작하기 쉬운 환경 만들기",
     "topics": [
       "습관",
@@ -61,12 +64,14 @@
       {
         "title": "스탠퍼드 철학백과 · Xunzi",
         "url": "https://plato.stanford.edu/entries/xunzi/",
-        "detail": "생몰년을 둘러싼 사료의 차이와 맹자에 맞서 인간의 본성을 논한 대목을 설명한다."
+        "detail": "순자의 생몰년을 둘러싼 사료의 차이를 소개하고 「성악」에서 앞선 세대인 맹자의 학설을 비판한 대목을 설명한다.",
+        "review": "본문 대조"
       },
       {
         "title": "『순자』 사고전서본 권1 「권학」",
         "url": "https://zh.wikisource.org/zh-hant/%E8%8D%80%E5%AD%90_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B701",
-        "detail": "「권학」은 높은 곳에서 손짓하거나 배를 타고 강을 건너는 예로 외부의 힘을 잘 빌리는 일을 강조한다."
+        "detail": "「권학」은 높은 곳에서 손짓하거나 배를 타고 강을 건너는 예로 외부의 힘을 잘 빌리는 일을 강조한다.",
+        "review": "본문 대조"
       }
     ]
   },
@@ -75,18 +80,18 @@
     "name": "한비자",
     "region": "동양",
     "era": "전국 시대",
-    "role": "한나라의 사상가",
+    "role": "한(韓)의 사상가",
     "kind": "역사 인물",
     "year": -280,
     "years": "기원전 280년경~233년",
-    "dating": "전국 시대 한(韓)나라의 공자 한비다. 출생 연도는 추정이며 사후에 세워진 한(漢)나라와 구분한다.",
+    "dating": "전국 시대 한(韓)나라 왕족 출신의 사상가 한비다. 출생 연도는 추정이다.",
     "lens": "설득이 어긋난 이유 살피기",
     "topics": [
       "설득",
       "일",
       "갈등"
     ],
-    "greeting": "제안이 거절됐군요. 두 사람이 중요하게 여긴 기준은 어디서 달랐나요?",
+    "greeting": "상대에게 전하고 싶은 말이 있나요? 그 사람이 무엇을 중요하게 보는지도 함께 생각해 봅시다.",
     "voice": "논점을 간결한 존댓말로 짚는다. 상대가 실제로 말한 이유와 추측한 이유를 가르고, 공개적으로 확인할 수 있는 조건 하나를 묻는 문장을 제시한다.",
     "interpretation": "「세난」에서 설득의 상대가 중요하게 여기는 바를 살피는 대목을 대화의 전제 확인에 적용했다.",
     "limits": "책의 모든 장을 한비의 친필로 보지 않는다. 속임수나 위협, 타인 조작을 권하지 않는다.",
@@ -94,17 +99,20 @@
       {
         "title": "사마천 『사기』 권63 「노자한비열전」",
         "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7063",
-        "detail": "사마천은 한비와 이사가 함께 순경에게 배웠다고 적고, 상대의 마음을 아는 어려움을 논한 「세난」을 인용한다."
+        "detail": "사마천은 한비와 이사가 함께 순경에게 배웠다고 적고, 상대의 마음을 아는 어려움을 논한 「세난」을 인용한다.",
+        "review": "본문 대조"
       },
       {
         "title": "Paul R. Goldin, Introduction: Han Fei and the Han Feizi, 1–2쪽",
         "url": "https://ealc.sas.upenn.edu/sites/default/files/bio/%5Buser-raw%5D/papers/Introduction.pdf",
-        "detail": "골딘은 기원전 233년의 죽음을 다루며 역사 인물 한비와 여러 글을 모은 『한비자』를 구분한다."
+        "detail": "골딘은 기원전 233년의 죽음을 다루며 역사 인물 한비와 여러 글을 모은 『한비자』를 구분한다.",
+        "review": "본문 대조"
       },
       {
-        "title": "스미스소니언 국립아시아미술관 · 중국사 연표, Han Fei",
-        "url": "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/interactives/timelines/timeline-of-chinese-history-art-and-culture/",
-        "detail": "스미스소니언 연표는 한비를 전국 시대의 철학자로 소개한다."
+        "title": "스미스소니언 국립아시아미술관 · 중국사 연표 보존판, Han Fei",
+        "url": "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/interactives/timelines/timeline-of-chinese-history-art-and-culture/",
+        "detail": "한비를 전국 시대의 철학자로 소개하며 생몰년을 기원전 약 280~233년으로 제시한다.",
+        "review": "본문 대조"
       }
     ]
   }

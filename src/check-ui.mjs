@@ -6,9 +6,10 @@ const devUrl='http://localhost:8787/'
 await mkdir('qa',{recursive:true})
 const browser=await chromium.launch({channel:'chrome',headless:true})
 try{
-for(const [width,height] of [[390,844],[1440,900],[320,568],[768,1024],[844,390]]){
+for(const [width,height] of [[549,825],[1440,900],[390,844],[320,568],[768,1024],[844,390]]){
  const key=width+'x'+height
- const ctx=await browser.newContext({viewport:{width,height},reducedMotion:[390,1440].includes(width)?'no-preference':'reduce',hasTouch:width<900})
+ if(process.env.CHECK_VIEWPORT&&key!==process.env.CHECK_VIEWPORT)continue
+ const ctx=await browser.newContext({viewport:{width,height},reducedMotion:[549,1440].includes(width)?'no-preference':'reduce',hasTouch:width<900})
  const p=await ctx.newPage()
  const errors=[]
  p.setDefaultTimeout(5500)
@@ -44,7 +45,7 @@ for(const [width,height] of [[390,844],[1440,900],[320,568],[768,1024],[844,390]
 
  await p.goto(devUrl)
  await p.waitForSelector('.stump',{state:'attached'})
- if([390,1440].includes(width)){
+ if([549,1440].includes(width)){
     await p.waitForSelector('#gate.ready',{state:'attached'})
     for(let i=0;i<3;i++){
       await delay(340)
@@ -62,28 +63,44 @@ for(const [width,height] of [[390,844],[1440,900],[320,568],[768,1024],[844,390]
  await p.keyboard.press('Tab')
  assert(await p.locator('.hut').evaluate(e=>e.matches(':focus-visible')))
  await p.keyboard.press('Enter')
- if([390,1440].includes(width)){
+ if([549,1440].includes(width)){
    await delay(310);await p.screenshot({path:'qa/'+key+'-house-glow.jpg',quality:80})
  }
  await p.waitForSelector('.person')
  assert.equal(await p.locator('.person').count(),35)
  await snap('people')
- await click('[data-region=동양]')
- assert.equal(await p.locator('.person').count(),10)
- await click('.person[data-person=confucius]')
- await click('[data-edge="1"]')
+ const fits=await p.locator('.mapPane').evaluate(pane=>pane.scrollWidth<=pane.clientWidth+1&&pane.scrollHeight<=pane.clientHeight+1)
+ assert(fits,key+' 전체 연대표가 화면 안에 있어야 함')
+ assert.equal(await p.locator('.branch').count(),35)
+ assert.equal(await p.locator('.civil').count(),3)
+ const issues=await p.evaluate(()=>{
+   const rects=[...document.querySelectorAll('.person b,.person .face')].map(n=>[n.closest('button').dataset.person,n.getBoundingClientRect()])
+   const pairs=[]
+   for(const [id,a] of rects)for(const [other,b] of rects){
+      if(id<other&&a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)pairs.push([id,other])
+   }
+   return pairs
+ })
+ assert.deepEqual(issues,[],key+' 인물 이름과 초상 충돌 '+JSON.stringify(issues))
+ await p.selectOption('#edges','0')
+ await p.waitForSelector('.inspect a')
  await snap('network')
- await click('.other[data-person=mencius]')
- assert.equal(await p.textContent('.who h3'),'맹자')
- if(width<=760)await click('#toList')
- await click('[data-region=서양]')
- await click('.person[data-person=antony]')
- await click('.other[data-person=cleopatra-vii]')
- assert.equal(await p.textContent('.who h3'),'클레오파트라 7세')
- if(width<=760)await click('#toList')
- await click('[data-region=이집트]')
+ await click('#unpin')
+ await click('#grow')
+ await click('#fit')
+ await click('.person[data-person="sima-qian"]')
+ if([549,1440].includes(width)){
+    await p.waitForSelector('.typing i')
+    await snap('dots')
+    await p.waitForSelector('.greeting')
+    const partial=await p.textContent('.greeting')
+    assert(partial.length>0 && partial.length<23)
+ }
+ assert.equal(await p.locator('form p').count(),0)
+ await click('[data-open=evidence]')
+ await click('[data-open=chat]')
+ await click('.bar [data-open=people]')
  await click('.person[data-person=imhotep]')
- await click('.actions .solid')
  await click('[data-open=evidence]')
  await snap('evidence')
  await click('[data-open=chat]')
@@ -100,13 +117,14 @@ for(const [width,height] of [[390,844],[1440,900],[320,568],[768,1024],[844,390]
  await p.waitForSelector('.typing')
  assert(await p.isDisabled('#sendBtn'))
  await p.waitForSelector('.assistant')
+ await p.waitForFunction(()=>document.querySelector('.assistant')?.textContent==='어떤 부분에서 막혔는지 하나씩 나눠 볼까요?')
  await snap('chat')
  await esc()
  await click('header [data-open=saved]')
  await p.waitForSelector('.empty')
  await esc()
  await click('.stump')
- if([390,1440].includes(width)){
+ if([549,1440].includes(width)){
    await delay(300)
    const scroll=await p.locator('#forest').evaluate(el=>[el.scrollLeft,el.scrollTop])
    assert.deepEqual(scroll,[0,0])
@@ -116,6 +134,13 @@ for(const [width,height] of [[390,844],[1440,900],[320,568],[768,1024],[844,390]
  assert.equal(await p.locator('blockquote').count(),0)
  await snap('prepare')
  await click('[data-open=reveal]')
+ if([549,1440].includes(width)){
+    assert.equal(await p.locator('.paper').count(),13)
+    for(let i=0;i<3;i++){
+       await delay(275);await p.screenshot({path:'qa/'+key+'-flip'+i+'.jpg',quality:85})
+    }
+ }
+ await p.waitForSelector('.folio',{state:'detached'})
  await p.waitForSelector('.leaf')
  await snap('book')
  const quote=await p.textContent('blockquote')
