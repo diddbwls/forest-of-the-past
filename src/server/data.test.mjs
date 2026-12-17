@@ -1,66 +1,91 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {readFile,readdir} from 'node:fs/promises'
-import {portrait,slots} from '../web/atlas.js'
+import { readPeople, readCards } from '../catalog.mjs'
+import { portrait, slots } from '../web/atlas.js'
 
-async function records(folder){
-  const dir=new URL('../../data/'+folder+'/',import.meta.url)
-  const files=(await readdir(dir)).filter(file=>file.endsWith('.json'))
-  return (await Promise.all(files.map(async file=>JSON.parse(await readFile(new URL(file,dir),'utf8'))))).flat()
-}
-const people=await records('persona'), relations=await records('relations')
-const names=new Set(people.map(p=>p.id))
+const { personas: people, relations } = await readPeople()
+const names = new Set(people.map((p) => p.id))
 
-test('every advisor has a distinct portrait, dated profile and evidence',()=>{
-  assert.equal(names.size,people.length)
-  assert.equal(new Set(people.map(portrait)).size,people.length)
-  for(const key of ['personality','voice','greeting','invitation']){
-    assert.equal(new Set(people.map(p=>p[key])).size,people.length,key)
+test('every advisor has a distinct portrait, dated profile and evidence', () => {
+  assert.equal(names.size, people.length)
+  assert.equal(new Set(people.map(portrait)).size, people.length)
+  for (const key of ['personality', 'voice', 'greeting', 'invitation']) {
+    assert.equal(new Set(people.map((p) => p[key])).size, people.length, key)
   }
-  for(const p of people){
-    assert(p.personality&&p.greeting&&!p.greeting.includes('?')&&p.invitation.includes('?'),p.id)
-    assert(Number.isInteger(p.year)&&p.years&&p.region&&p.era&&p.role&&p.kind,p.id)
-    assert(p.lens&&p.voice&&p.dating&&p.greeting&&p.interpretation&&p.limits,p.id)
-    assert(p.evidence.length>=2,p.id)
-    assert(p.evidence.some(e=>e.review==='본문 대조'),p.id)
-    assert(p.evidence.every(e=>['본문 대조','부분 대조','미확인'].includes(e.review)),p.id)
-    assert(p.evidence.every(e=>e.title&&e.detail&&new URL(e.url).protocol==='https:'),p.id)
+  for (const p of people) {
+    assert(p.personality && p.greeting && !p.greeting.includes('?') && p.invitation.includes('?'), p.id)
+    assert(Number.isInteger(p.year) && p.years && p.region && p.era && p.role && p.kind, p.id)
+    assert(p.lens && p.voice && p.dating && p.greeting && p.interpretation && p.limits, p.id)
+    assert(p.evidence.length >= 2, p.id)
+    assert(
+      p.evidence.some((e) => e.review === '본문 대조'),
+      p.id,
+    )
+    assert(
+      p.evidence.every((e) => ['본문 대조', '부분 대조', '미확인'].includes(e.review)),
+      p.id,
+    )
+    assert(
+      p.evidence.every((e) => e.title && e.detail && new URL(e.url).protocol === 'https:'),
+      p.id,
+    )
   }
 })
-test('the timeline covers all advisors in chronological order and the correct band',()=>{
-  assert.deepEqual(new Set(Object.keys(slots)),names)
-  for(const p of people){
-    const [x,row]=slots[p.id]
-    assert.equal(['이집트','동양','서양'][Math.floor(row/4)],p.region,p.id)
-    for(const q of people.filter(other=>other.year>p.year))assert(x<=slots[q.id][0],p.id+' precedes '+q.id)
+test('the timeline covers all advisors in chronological order and the correct band', () => {
+  assert.deepEqual(new Set(Object.keys(slots)), names)
+  for (const p of people) {
+    const [x, row] = slots[p.id]
+    assert.equal(['이집트', '동양', '서양'][Math.floor(row / 4)], p.region, p.id)
+    for (const q of people.filter((other) => other.year > p.year))
+      assert(x <= slots[q.id][0], p.id + ' precedes ' + q.id)
   }
 })
-test('all connections are unique, sourced and join distinct known advisors',()=>{
-  const pairs=new Set()
-  for(const e of relations){
-    assert(names.has(e.from)&&names.has(e.to)&&e.from!==e.to)
-    assert(e.label&&e.title&&e.detail&&new URL(e.url).protocol==='https:')
-    pairs.add([e.from,e.to].sort().join('/'))
+test('all connections are unique, sourced and join distinct known advisors', () => {
+  const pairs = new Set()
+  for (const e of relations) {
+    assert(names.has(e.from) && names.has(e.to) && e.from !== e.to)
+    assert(e.label && e.title && e.detail && new URL(e.url).protocol === 'https:')
+    pairs.add([e.from, e.to].sort().join('/'))
   }
-  assert.equal(pairs.size,relations.length)
+  assert.equal(pairs.size, relations.length)
 })
-test('readings have unique text, a source locator and language-specific metadata',async()=>{
-  const cards=await records('wisdom')
-  for(const field of ['id','text','original','interpretation']){
-    assert.equal(new Set(cards.map(c=>c[field])).size,cards.length,field)
+test('readings have unique text, a source locator and language-specific metadata', async () => {
+  const cards = await readCards()
+  for (const field of ['id', 'text', 'original', 'interpretation']) {
+    assert.equal(new Set(cards.map((c) => c[field])).size, cards.length, field)
   }
-  const hosts={de:'github.com','zh-Hant':'www.gutenberg.org',en:'www.gutenberg.org',la:'www.thelatinlibrary.com',pi:'suttacentral.net'}
-  for(const c of cards){
-    const src=new URL(c.source)
-    assert.equal(src.protocol,'https:')
-    assert.equal(src.hostname,hosts[c.language])
-    assert(src.hash&&c.work&&c.region&&c.witness&&c.location&&c.credit&&c.edition&&c.topic&&c.text&&c.original&&c.interpretation,c.id)
-    if(c.language==='de'){
-      assert.match(src.hash,/^#L[0-9]+(-L[0-9]+)?$/)
-      assert(c.transliteration&&c.license&&c.sentenceIds.length,c.id)
-    }else{
-      assert(!c.transliteration&&!c.hieroglyphs,c.id)
-      if(['la','en'].includes(c.language))assert.equal(decodeURIComponent(src.hash.slice(9)),c.original)
+  const hosts = {
+    de: 'github.com',
+    'zh-Hant': 'www.gutenberg.org',
+    en: 'www.gutenberg.org',
+    la: 'www.thelatinlibrary.com',
+    pi: 'suttacentral.net',
+  }
+  for (const c of cards) {
+    const src = new URL(c.source)
+    assert.equal(src.protocol, 'https:')
+    assert.equal(src.hostname, hosts[c.language])
+    assert(
+      src.hash &&
+        c.work &&
+        c.region &&
+        c.witness &&
+        c.location &&
+        c.credit &&
+        c.edition &&
+        c.topic &&
+        c.text &&
+        c.original &&
+        c.interpretation,
+      c.id,
+    )
+    if (c.language === 'de') {
+      assert.match(src.hash, /^#L[0-9]+(-L[0-9]+)?$/)
+      assert(c.transliteration && c.license && c.sentenceIds.length, c.id)
+    } else {
+      assert(!c.transliteration && !c.hieroglyphs, c.id)
+      if (['la', 'en'].includes(c.language))
+        assert.equal(decodeURIComponent(src.hash.slice(9)), c.original)
     }
   }
 })
