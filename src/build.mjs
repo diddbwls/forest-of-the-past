@@ -89,7 +89,7 @@ async function copyFonts() {
 // Only publish browser modules, styles, the entry page, headers and artwork.
 await rm(dist(), { recursive: true, force: true })
 await copyPublicFiles('', /^(?:index\.html|_headers|[\w-]+\.(?:js|css))$/)
-await copyPublicFiles('assets', /^[\w-]+\.(?:svg|webp)$/)
+await copyPublicFiles('assets', /^[\w-]+\.(?:svg|webp|mp3)$/)
 await mkdir(dist('data'))
 for (const [name, rows] of Object.entries({ cards, personas, relations })) {
   await writeFile(dist('data', name + '.json'), JSON.stringify(rows))

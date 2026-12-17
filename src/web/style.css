@@ -1101,3 +1101,16 @@ textarea:focus {
   animation: none;
   transition: opacity 0.2s;
 }
+
+#soundNotice:not(:empty) {
+  position: absolute;
+  z-index: 3;
+  inset: calc(env(safe-area-inset-top) + 64px) 5% auto auto;
+  max-width: min(90%, 320px);
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--sheet);
+  background: #352514ed;
+  font-size: 14px;
+  pointer-events: none;
+}

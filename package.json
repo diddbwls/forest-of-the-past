@@ -7,6 +7,7 @@
     "dev": "npm run build && wrangler dev --port 8787",
     "test": "node --test src/server/*.test.mjs",
     "check-ui": "node src/check-ui.mjs",
+    "check-audio": "node src/check-audio.mjs",
     "eda": "node src/eda.mjs",
     "format": "prettier --write \"src/**/*.{mjs,js,css,html}\" api/chat.js vercel.json",
     "format:source": "prettier --check \"src/**/*.{mjs,js,css,html}\" api/chat.js",
