@@ -69,6 +69,8 @@ svg {
   height: 0;
 }
 #forest {
+  --flight: 1.95s;
+  --vanishing-point: 50% 55%;
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -1023,54 +1025,70 @@ textarea:focus {
   display: flex;
   margin-top: 3px;
 }
-/* A fixed aperture in the path grows with it, uncovering the clearing
-   from the center without rasterizing a new gradient on every frame. */
+/* Both planes travel towards the light at the end of the path. The
+   foreground moves faster, with the clearing framed by the trees until
+   it covers the viewport. Keep the landing at the normal camera scale. */
 #gate {
   z-index: 3;
   overflow: hidden;
-  --flight: 1.85s;
 }
 #gate::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 55%, #ffecad, #c38430 41%, #4a3516);
+  background: radial-gradient(circle at var(--vanishing-point), #ffecad, #c38430 41%, #4a3516);
 }
 #path {
   position: absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 55%;
-  transform-origin: 50% 55%;
-  -webkit-mask-image: radial-gradient(circle at 50% 55%, transparent 4%, #000 10%);
-  mask-image: radial-gradient(circle at 50% 55%, transparent 4%, #000 10%);
+  object-position: var(--vanishing-point);
+  transform-origin: var(--vanishing-point);
+  filter: blur(0.36px);
+  --opening: radial-gradient(
+    ellipse 5.6% 5% at var(--vanishing-point),
+    transparent 38%,
+    #0002 58%,
+    #000c 84%,
+    #000
+  );
+  -webkit-mask-image: var(--opening);
+  mask-image: var(--opening);
   will-change: transform, opacity;
+}
+#forest:has(#gate.ready:not([hidden])) #camera {
+  transform-origin: var(--vanishing-point);
+  animation: drift-in var(--flight) cubic-bezier(0.53, 0.02, 0.17, 1) both;
 }
 #gate.ready #path {
   animation:
-    through-forest var(--flight) both,
-    clear-path var(--flight) linear both;
+    through-forest var(--flight) cubic-bezier(0.68, 0.018, 0.92, 0.66) both,
+    clear-path var(--flight) ease-in-out both;
 }
 #gate.ready::before {
-  animation: reveal-clearing var(--flight) both;
+  animation: reveal-clearing var(--flight) ease-in-out both;
+}
+@keyframes drift-in {
+  from {
+    transform: scale(0.19);
+  }
+  to {
+    transform: scale(1);
+  }
 }
 @keyframes through-forest {
   from {
     transform: scale(1);
-    animation-timing-function: cubic-bezier(0.66, 0.015, 0.72, 1);
   }
   to {
-    transform: scale(12);
+    transform: scale(18);
   }
 }
 @keyframes clear-path {
   0%,
-  60% {
+  76% {
     opacity: 1;
-  }
-  80% {
-    opacity: 0.54;
   }
   100% {
     opacity: 0;
@@ -1078,10 +1096,10 @@ textarea:focus {
 }
 @keyframes reveal-clearing {
   0%,
-  42% {
+  22% {
     opacity: 1;
   }
-  94%,
+  63%,
   100% {
     opacity: 0;
   }
@@ -1108,86 +1126,37 @@ textarea:focus {
 .light {
   opacity: 0;
   transition: opacity 0.22s;
-  filter: drop-shadow(0 0 12px #ffcf58) drop-shadow(0 0 26px #ffae26);
 }
+/* Blur only the mask, so the illuminated details stay aligned and sharp. */
 .light > div {
   background: url(/assets/forest.webp) center/100% 100%;
-  filter: brightness(1.42) saturate(1.24);
+  filter: brightness(1.24) saturate(1.12);
+  -webkit-mask: var(--halo) center / 100% 100% no-repeat;
+  mask: var(--halo) center / 100% 100% no-repeat;
 }
 .light > div:before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 35%, #fff5c9ae 48%, transparent 60%) no-repeat;
+  background: linear-gradient(115deg, transparent 30%, #fff5c973 48%, transparent 66%) no-repeat;
   background-size: 42% 100%;
   background-position: -100% 0;
 }
-.cottage > div {
-  clip-path: polygon(
-    2% 52%,
-    13% 26%,
-    20% 14%,
-    24% 17%,
-    25% 16%,
-    29% 16%,
-    29% 22%,
-    44% 47%,
-    40% 50%,
-    40% 73%,
-    32% 79%,
-    5% 76%
-  );
+.cottage {
+  --halo: url(/assets/cottage-glow.svg);
 }
-.volume > div {
-  clip-path: polygon(
-    64% 69%,
-    71% 50%,
-    77% 49%,
-    80% 52%,
-    84% 48%,
-    89% 48%,
-    93% 51%,
-    90% 73%,
-    80% 72%,
-    79% 79%,
-    76% 79%,
-    77% 72%,
-    64% 71%
-  );
+.volume {
+  --halo: url(/assets/book-glow.svg);
 }
 @media (max-aspect-ratio: 9/10) {
   .light > div {
     background-image: url(/assets/garden.webp);
   }
-  .cottage > div {
-    clip-path: polygon(
-      0% 32%,
-      9% 29%,
-      9% 23%,
-      18% 23%,
-      18% 28%,
-      40% 25%,
-      61% 43%,
-      51% 45%,
-      51% 62%,
-      36% 64%,
-      0% 64%
-    );
+  .cottage {
+    --halo: url(/assets/cottage-glow-tall.svg);
   }
-  .volume > div {
-    clip-path: polygon(
-      49% 69%,
-      63% 55%,
-      71% 56%,
-      78% 58%,
-      87% 56%,
-      100% 57%,
-      94% 73%,
-      71% 71%,
-      69% 76%,
-      65% 76%,
-      66% 70%
-    );
+  .volume {
+    --halo: url(/assets/book-glow-tall.svg);
   }
 }
 @media (hover: hover) {

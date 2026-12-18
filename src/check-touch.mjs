@@ -22,6 +22,32 @@ try {
   const closed = () => p.waitForSelector('#sheet[open]', { state: 'detached' })
   await p.goto(process.env.TOUCH_TEST_URL || 'http://localhost:8787/')
   await p.waitForSelector('#gate.ready')
+  // Sample the two layers before skipping. The clearing must approach with
+  // the tunnel, then cover the screen before the foreground fades away.
+  const flight = await p.evaluate(() => {
+    const animations = document
+      .getAnimations()
+      .filter((a) => ['camera', 'path'].includes(a.effect.target.id))
+    return [0.38, 0.58, 0.8].map((progress) => {
+      for (const a of animations) {
+        a.pause()
+        a.currentTime = a.effect.getTiming().duration * progress
+      }
+      const path = document.querySelector('#path')
+      const view = document.querySelector('#view').getBoundingClientRect()
+      return {
+        path: path.getBoundingClientRect().width,
+        view: view.width,
+        fading: Number(getComputedStyle(path).opacity) < 1,
+        covered:
+          view.left <= 0 && view.top <= 0 && view.right >= innerWidth && view.bottom >= innerHeight,
+      }
+    })
+  })
+  for (const key of ['path', 'view']) {
+    assert(flight[0][key] < flight[1][key] && flight[1][key] < flight[2][key], key + ' moves forward')
+  }
+  assert(flight[2].fading && flight[2].covered, 'no exposed corners during the fade')
   const hut = await rect('.hut')
   await touch('Start', hut.x + hut.width / 2, hut.y + hut.height / 3)
   assert(await p.isVisible('#forest.arrived'), 'a touch skips the flight')
