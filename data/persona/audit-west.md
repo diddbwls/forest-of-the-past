@@ -1,9 +1,9 @@
 # 그리스·마케도니아와 로마 상담자 근거 검토
 
-[그리스·마케도니아](10-greece-macedon.json) 5명과 [로마](11-rome.json) 5명의 출처 20건을 열어 인물별 근거 요약과 관련 대목을 대조했다. **본문 대조 20건, 부분 대조 0건, 미확인 0건**이다. 이 수치는 각 요약에 맞는 대목을 찾았다는 의미다. 실제 성격이나 현대 상담 효과의 신뢰도를 뜻하지 않는다.
+[그리스·마케도니아](10-greece-macedon.json) 5명과 [로마](11-rome.json) 5명의 출처 21건을 열어 인물별 근거 요약과 관련 대목을 대조했다. **본문 대조 21건, 부분 대조 0건, 미확인 0건**이다. 이 수치는 각 요약에 맞는 대목을 찾았다는 의미다. 실제 성격이나 현대 상담 효과의 신뢰도를 뜻하지 않는다.
 
-- 고대 저술의 영어 번역 9건, 현대 학술백과 해설 6건, 고대사 해설 사이트 Livius.org의 인물·연표 5건이다. Livius.org는 고대 역사가 리비우스의 원전이 아니다.
-- 키케로는 두 현대 학술백과를 참고했다. 나머지 인물은 고대 저술의 영어 번역과 현대 해설을 하나씩 참고했다. 같은 고대 기록을 현대 해설이 인용할 수 있어 독립 증언의 수로 합산하지 않는다.
+- 고대 저술의 영어 번역 10건, 현대 학술백과 해설 6건, 고대사 해설 사이트 Livius.org의 인물·연표 5건이다. Livius.org는 고대 역사가 리비우스의 원전이 아니다.
+- 키케로는 두 현대 학술백과를 참고했다. 옥타비아는 플루타르코스의 전기 두 장과 현대 해설을 참고했다. 나머지 인물은 고대 저술의 영어 번역과 현대 해설을 하나씩 참고했다. 같은 고대 기록을 현대 해설이 인용할 수 있어 독립 증언의 수로 합산하지 않는다.
 - 그리스어·라틴어 원전 대조나 사본 비평은 하지 않았다. 전기의 내용은 저자가 그렇게 서술했다는 범위에서 확인했다. 크세노폰과 플라톤의 생년은 추정값을 사용했고 옥타비아의 사망 연도는 이설을 병기했다.
 - 아래의 상담 적용과 JSON의 `lens`, `topics`, `greeting`, `voice`, `interpretation`은 오늘의 독자를 위해 창작했다. `limits`는 지나친 추론을 막기 위해 설정한 제한이다.
 
@@ -17,5 +17,5 @@
 | 키케로 | 철학 대화편에 대립하는 주장을 긴 발언으로 배치하곤 했다. 제2 필리피카는 글로 발표됐고 실제로 연설하지는 않았다. [Internet Encyclopedia of Philosophy · Cicero, §§1, 7](https://iep.utm.edu/cicero/) · [Stanford Encyclopedia of Philosophy · Cicero, §3](https://plato.stanford.edu/entries/cicero/) | 상대의 반론을 생각하면서 보낼 메시지를 다듬기. 글의 구성 방식을 적용했으며 개인적 대화 습관은 알 수 없다. |
 | 카이사르 | 플루타르코스는 카이사르가 루비콘강에 이르러 멈춰 망설였다고 서술한다. [Livius · Gaius Julius Caesar](https://www.livius.org/articles/person/caesar/) · [플루타르코스 · 카이사르 전 32장, B. Perrin 영역](https://lexundria.com/plut_caes/32/prr) | 결정을 되돌릴 수 있는지 살피기. 후대 전기에서 묘사한 심경으로 평소 성향을 확정할 수 없다. |
 | 안토니우스 | 플루타르코스의 전기에 육전과 해전을 놓고 조언이 갈리는 장면이 있다. [Livius · Mark Antony](https://www.livius.org/articles/person/mark-antony/) · [플루타르코스 · 안토니우스 전 63장, B. Perrin 영역](https://lexundria.com/plut_ant/63/prr) | 조언이 엇갈릴 때 판단 기준을 묻기. 전기 저자의 책임 귀속이나 당사자의 속마음까지 사실로 취급하지 않는다. |
-| 옥타비아 | 타렌툼에서 안토니우스와 옥타비아누스 사이의 협상을 도운 경위가 전해진다. [Livius · Octavia Minor](https://www.livius.org/articles/person/octavia-minor/) · [플루타르코스 · 안토니우스 전 35장, B. Perrin 영역](https://lexundria.com/plut_ant/35/prr) | 중재하는 사람이 거절할 수 있는 일을 찾기. 중재는 사건에서 한 역할이며 본인의 공식 직책이나 평생 성향이 아니다. |
+| 옥타비아 | 타렌툼에서 안토니우스와 옥타비아누스 사이의 협상을 도운 경위가 전해진다. [플루타르코스 · 안토니우스 전 87장](https://lexundria.com/plut_ant/87/prr)은 옥타비아가 안토니우스의 자녀들을 돌본 일도 전한다. [Livius · Octavia Minor](https://www.livius.org/articles/person/octavia-minor/) · [플루타르코스 · 안토니우스 전 35장, B. Perrin 영역](https://lexundria.com/plut_ant/35/prr) | 중재하는 사람이 거절할 수 있는 일을 찾기. 중재는 사건에서 한 역할이며 본인의 공식 직책이나 평생 성향이 아니다. |
 | 아우구스투스 | 『업적록』에서 자신의 높은 지위와 동료 공직자와의 권한 비교를 구분해 서술한다. [Livius · Augustus](https://www.livius.org/articles/person/augustus/) · [아우구스투스 · 업적록 34장, 시카고대학교 LacusCurtius](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Augustus/Res_Gestae/6%2A.html) | 직장에서 명목상 책임과 실제 권한을 비교하기. 정치적 자기 서술은 실권이 평등했다는 독립적인 증명이 아니다. |

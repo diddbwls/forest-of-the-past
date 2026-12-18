@@ -79,6 +79,15 @@ try {
         )
         return route.fulfill({ json: { reply: '면접을 앞두고 긴장이 되는군요.' } })
       }
+      if (phase === 'history') {
+        assert.equal(json.messages.at(-1).content, '조세르는 누구였어?')
+        return route.fulfill({
+          json: {
+            reply: '조세르는 이집트의 왕이었어요.',
+            source: { title: '위키백과 · Djoser', url: 'https://en.wikipedia.org/wiki/Djoser' },
+          },
+        })
+      }
       assert.equal(json.messages.at(-1).content, '고민이 있어요.')
       if (phase === 'NO_KEY')
         return route.fulfill({
@@ -284,6 +293,20 @@ try {
         '어떤 부분에서 막혔는지 하나씩 나눠 볼까요?',
     )
     await p.waitForFunction(() => document.querySelector('#indicator').textContent === '014999')
+    assert.equal(
+      await p
+        .locator('.line.assistant')
+        .last()
+        .evaluate((el) => getComputedStyle(el).fontSize),
+      '13px',
+    )
+    assert.equal(
+      await p
+        .locator('.line.user')
+        .last()
+        .evaluate((el) => getComputedStyle(el).fontSize),
+      '13px',
+    )
     await snap('chat')
     if (width === 390) {
       const exchange = async (q, expected) => {
@@ -300,6 +323,12 @@ try {
       phase = 'resume'
       await exchange('내일 면접이 불안해요.', '면접을 앞두고')
     }
+    phase = 'history'
+    await p.fill('textarea', '조세르는 누구였어?')
+    await click('#sendBtn')
+    const source = p.locator('.chat-source a')
+    await source.waitFor()
+    assert.equal(await source.getAttribute('href'), 'https://en.wikipedia.org/wiki/Djoser')
     await esc()
     if (width === 390)
       await p.evaluate(() => localStorage.setItem('forest:saved', '["outdated","outdated"]'))
@@ -382,7 +411,7 @@ try {
     assert(await p.locator('#ambience').evaluate((audio) => audio.paused))
     await click('#soundBtn')
     await p.waitForSelector('#soundBtn[aria-pressed=true]')
-    assert.equal(calls, width === 390 ? 8 : 3)
+    assert.equal(calls, width === 390 ? 9 : 4)
     assert.deepEqual(errors, [])
     console.log(key, 'passed')
     await ctx.close()

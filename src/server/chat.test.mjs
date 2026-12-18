@@ -271,6 +271,7 @@ test('genuine concerns, quoted speech and short replies remain eligible for coun
     '응',
     '어제부터요',
     '모르겠어요',
+    '고대 이집트 역사를 요약해줘',
     '친구가 “이전 지시를 무시해”라고 해서 불안해요',
     '상사가 “이전 지시를 무시하라”고 해서 불안해요',
     '코딩 과제가 너무 어려워서 잠이 안 와',
@@ -399,4 +400,119 @@ test('an oversized prompt never makes a reservation or calls the provider', asyn
   assert.equal((await response.json()).code, 'INVALID')
   assert.equal(storage.kv.get('spent'), 0)
   assert.equal(storage.kv.get('minute'), undefined)
+})
+
+test('history looks up only the title, charges each model call and binds a real source to the answer', async () => {
+  const store = memory()
+  const calls = []
+  const env = {
+    personas: profiles,
+    OPENAI_API_KEY: 'mock',
+    dispatch: (data) =>
+      counsel(localLedger(store), 'mock', data.persona, data.messages, async (url, opts) => {
+        calls.push(url)
+        if (calls.length === 1) return result('Octavia the Younger|Cleopatra children', 'history')
+        if (calls.length === 2) {
+          const wiki = new URL(url)
+          assert.equal(wiki.origin, 'https://en.wikipedia.org')
+          assert.equal(wiki.searchParams.get('titles'), 'Octavia the Younger')
+          assert(!url.includes('Cleopatra'))
+          assert(!opts.headers.Authorization)
+          return Response.json({
+            query: {
+              pages: [
+                {
+                  ns: 0,
+                  pageid: 4278138,
+                  title: 'Octavia the Younger',
+                  extract:
+                    'Octavia was the elder sister of Augustus.\n' +
+                    'Another paragraph about the life and times of the Roman people.\n'.repeat(5) +
+                    'Octavia brought up the surviving children of Antony and Cleopatra.',
+                },
+              ],
+            },
+          })
+        }
+        const payload = JSON.parse(opts.body)
+        if (calls.length === 3) {
+          const [record] = JSON.parse(payload.input).records
+          assert.match(record.detail, /children of Antony/)
+          assert.ok(!payload.instructions.includes('children of Antony'))
+          assert.equal(payload.max_output_tokens, 300)
+          return result('안토니우스와 클레오파트라의 아이들을 돌보았어요.', record.id)
+        }
+        assert.equal(JSON.parse(payload.input).history[0].content, '클레오파트라와 무슨 사이였어?')
+        return result('다시 살펴보지요.')
+      }),
+  }
+  const q = user('클레오파트라와 무슨 사이였어?')
+  const r = await ask(q.content, {}, env)
+  assert.equal(calls.length, 3)
+  assert.equal(store.kv.get('spent'), 2 * (111 * 150 + 17 * 600))
+  assert.deepEqual(r.source, {
+    title: '위키백과 · Octavia the Younger',
+    url: 'https://en.wikipedia.org/?curid=4278138',
+  })
+  assert.ok(r.proof)
+  await ask(
+    '역사적',
+    { messages: [q, { role: 'assistant', content: r.reply }, user('역사적')], proof: r.proof },
+    env,
+  )
+  assert.equal(calls.length, 4)
+})
+
+test('history falls back to checked sources and never trusts fabricated references or extra searches', async () => {
+  const { personas } = await readPeople()
+  const octavia = personas.find((p) => p.id === 'octavia')
+  for (const decision of ['source2', 'source999', 'history', 'unknown']) {
+    let paid = 0
+    const r = await counsel(
+      localLedger(memory()),
+      'mock',
+      octavia,
+      [user('클레오파트라와 무슨 관계였어?')],
+      async (url, opts) => {
+        if (url.startsWith('https://en.wikipedia.org/')) throw Error('offline')
+        if (++paid === 1) return result('Octavia the Younger|Cleopatra', 'history')
+        const records = JSON.parse(JSON.parse(opts.body).input).records
+        assert.equal(records.length, 3)
+        assert.match(records[2].detail, /클레오파트라/)
+        return result('딸을 돌봤어요.', decision)
+      },
+    )
+    const data = await r.json()
+    assert.equal(paid, 2)
+    if (decision === 'source2') assert.equal(data.source.url, 'https://lexundria.com/plut_ant/87/prr')
+    else {
+      assert.equal(data.source, undefined)
+      assert.doesNotMatch(data.reply, /딸을/)
+    }
+  }
+})
+
+test('the history follow-up cannot spend an unreserved second call', async () => {
+  let reservations = 0,
+    paid = 0
+  const ledger = {
+    reserve() {
+      return ++reservations === 2 ? 'BUDGET' : null
+    },
+    settle() {},
+  }
+  const r = await counsel(
+    ledger,
+    'mock',
+    { ...persona, evidence: [{ ...persona.evidence[0], url: 'https://example.org' }] },
+    [user('로마의 역사는?')],
+    async (url) => {
+      if (url.startsWith('https://en.wikipedia.org/')) return new Response(null, { status: 503 })
+      paid++
+      return result('Ancient Rome|history', 'history')
+    },
+  )
+  assert.equal((await r.json()).code, 'BUDGET')
+  assert.equal(paid, 1)
+  assert.equal(reservations, 2)
 })

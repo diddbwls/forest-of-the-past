@@ -8,6 +8,7 @@ import {
   scopeInstructions,
 } from './scope.mjs'
 
+import { lookupArticle, historyPayload } from './history.mjs'
 import { MODEL, SERVICE_TIER, TOKEN_LIMIT, estimateReservation, settlement } from './budget.mjs'
 const HISTORY_SIZE = 6
 const REPLY_LIMIT = 300
@@ -151,6 +152,7 @@ export async function route(request, env) {
   const tag = await crypto.subtle.sign('HMAC', secret, historyBytes(client, persona.id, turns))
   return json({
     reply: data.reply,
+    ...(data.source && { source: data.source }),
     proof: btoa(String.fromCharCode(...new Uint8Array(tag))),
     historySize: turns.length,
   })
@@ -234,8 +236,7 @@ function limitReply(text) {
   return complete?.[1] || short.trimEnd() + '…'
 }
 
-export async function counsel(ledger, key, persona, messages, send = fetch) {
-  const payload = makePayload(persona, messages)
+async function complete(ledger, key, payload, send, timeout) {
   const amount = estimateReservation(payload)
   if (amount === null) return failure('INVALID')
   const block = await ledger.reserve(amount)
@@ -245,7 +246,7 @@ export async function counsel(ledger, key, persona, messages, send = fetch) {
     const api = await send('https://api.openai.com/v1/responses', {
       method: 'POST',
       redirect: 'manual',
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(timeout),
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key.trim() },
       body: JSON.stringify(payload),
     })
@@ -258,10 +259,38 @@ export async function counsel(ledger, key, persona, messages, send = fetch) {
   if (!result || typeof result !== 'object') return failure('UPSTREAM')
   const cost = settlement(amount, result)
   if (cost !== null) await ledger.settle(amount, cost)
-  const answer = readDecision(result, payload.instructions)
+  return result
+}
+
+export async function counsel(ledger, key, persona, messages, send = fetch) {
+  const payload = makePayload(persona, messages)
+  const deadline = Date.now() + 35_000
+  const result = await complete(ledger, key, payload, send, 25_000)
+  if (result instanceof Response) return result
+  let answer = readDecision(result, payload.instructions)
+  if (answer?.query) {
+    const article = await lookupArticle(answer.query, send)
+    const sources = persona.evidence.filter((e) => e.review === '본문 대조' && e.url)
+    if (article) sources.push(article)
+    const timeout = Math.min(16_000, deadline - Date.now() - 5000)
+    if (sources.length && timeout > 0) {
+      const { instructions, input, decisions } = historyPayload(persona, messages, sources)
+      const format = structuredClone(replyFormat)
+      format.schema.properties.decision.enum = decisions
+      const followUp = { ...payload, instructions, input, text: { format } }
+      const second = await complete(ledger, key, followUp, send, timeout)
+      if (second instanceof Response) return second
+      answer = readDecision(second, instructions, sources)
+    } else answer = { unknown: true }
+    if (answer?.unknown)
+      return json({
+        reply:
+          '지금 확인한 자료만으로는 정확히 답하기 어려워요. 궁금한 인물이나 사건을 조금 더 구체적으로 알려 주시겠어요?',
+      })
+  }
   if (answer?.safety) return json({ reply: support, safety: true })
   if (answer?.introduction) return json({ introduction: true })
   if (answer?.identity) return json({ identity: true })
   if (!answer) return json(redirect)
-  return json({ reply: limitReply(answer.reply) })
+  return json({ ...answer, reply: limitReply(answer.reply) })
 }

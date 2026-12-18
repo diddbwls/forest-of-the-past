@@ -13,7 +13,7 @@ async function sendMessage(personaId, chat, messages, sent) {
       proof: chat.proof,
       identityFollowUp: chat.identityFollowUp,
     }),
-    signal: AbortSignal.timeout(32000),
+    signal: AbortSignal.timeout(41000),
   })
   const data = await response.json()
   if (!response.ok || !data.reply) {
@@ -21,7 +21,7 @@ async function sendMessage(personaId, chat, messages, sent) {
     throw Error()
   }
   const answer = { role: 'assistant', content: data.reply }
-  chat.messages.push(answer)
+  chat.messages.push({ ...answer, source: data.source })
   chat.identityFollowUp = !!data.identity
   // Display redirects but never send them (or the blocked text) back.
   if (data.proof && data.historySize) {

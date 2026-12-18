@@ -1,4 +1,4 @@
-import { $, btn, esc } from './ui.js'
+import { $, btn, esc, link } from './ui.js'
 
 // The transcript remains in memory. An unfinished animation belongs to one
 // conversation, never to a DOM node reused by the next counselor.
@@ -27,7 +27,11 @@ export function renderChat(view) {
   if (!anim?.next) entries.push({ role: 'invitation', content: invitation })
   entries.push(...chat.messages)
   const last = anim ? entries.pop() : null
-  const line = (m) => '<div class="line ' + m.role + '">' + esc(m.content) + '</div>'
+  function citation(m) {
+    if (!m.source?.url?.startsWith('https://')) return ''
+    return '<span class="chat-source">' + link(m.source.url, m.source.title) + '</span>'
+  }
+  const line = (m) => '<div class="line ' + m.role + '">' + esc(m.content) + citation(m) + '</div>'
   log.innerHTML =
     entries.map(line).join('') +
     (chat.loading || anim ? dots : '') +
@@ -68,6 +72,10 @@ export function renderChat(view) {
         node.setAttribute('aria-label', last.content)
       }
       node.textContent = letters.slice(0, n).join('')
+      if (n === letters.length && last.source) {
+        node.removeAttribute('aria-label')
+        node.insertAdjacentHTML('beforeend', citation(last))
+      }
       written = n
       if (follow) log.scrollTop = log.scrollHeight
     }
