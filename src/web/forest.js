@@ -37,138 +37,91 @@ addEventListener('pointermove', (e) => {
   tx = (0.5 - e.clientX / w) * 14
   ty = (0.5 - e.clientY / h) * 10
 })
-// The path fills the screen at every depth. Sample only the visible portion
-// instead of creating a very large compositing layer at the end of the flight.
-const tunnel = new Image()
-const flight = gate.getContext('2d')
-let arriving = !reduced.matches,
-  launch
+// Keep the first frame and the flight on the same image layer. Start only
+// after both scenes decode, and let the compositor move them without JS draws.
 const forest = $('#forest')
+const tunnel = $('#path')
+const ease = (v) => Math.max(0, Math.min(1, v))
+let arriving = true
+let fallback
 function finish() {
+  if (!arriving) return
   arriving = false
+  clearTimeout(fallback)
   gate.hidden = true
   forest.classList.add('arrived')
+  motion()
 }
-if (arriving) {
+if (!reduced.matches) {
   tunnel.src = '/assets/path.webp'
+  fallback = setTimeout(finish, 6000)
   Promise.all([tunnel.decode(), $('#view').decode()])
     .then(() => {
-      launch = performance.now()
+      if (!arriving) return
+      tunnel.addEventListener('animationend', finish, { once: true })
       gate.classList.add('ready')
     })
     .catch(finish)
-  setTimeout(finish, 6000)
 } else finish()
 reduced.addEventListener('change', finish)
-forest.addEventListener('pointerdown', finish, { once: true })
+// Touch browsers can retarget the click to a button revealed by the skip.
+let skipping = false
+forest.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary) return
+  skipping = arriving
+  if (skipping) finish()
+})
+forest.addEventListener(
+  'click',
+  (event) => {
+    if (skipping && event.detail) event.stopPropagation()
+    skipping = false
+  },
+  true,
+)
 forest.addEventListener('focusin', finish, { once: true })
-const ease = (v) => Math.max(0, Math.min(1, v))
-const trails = Array.from({ length: 110 }, () => [
-  Math.random() * 6.283,
-  Math.random(),
-  Math.random() * 2 + 0.4,
-])
-function fly(now) {
-  if (!launch) return
-  const u = ease((now - launch) / 1850)
-  if (u >= 1) {
-    finish()
-    return
-  }
-  const d = Math.min(1.5, devicePixelRatio)
-  if (gate.width !== Math.round(w * d) || gate.height !== Math.round(h * d)) {
-    gate.width = Math.round(w * d)
-    gate.height = Math.round(h * d)
-  }
-  flight.setTransform(d, 0, 0, d, 0, 0)
-  const W = tunnel.naturalWidth,
-    H = tunnel.naturalHeight
-  const base = Math.max(w / W, h / H)
-  const power = Math.pow(u, 2.35)
-  const zoom = 1 + 0.7 * u + 15.5 * power
-  const ox = w * 0.5,
-    oy = h * 0.55,
-    R = Math.hypot(ox, oy)
-  const gust = Math.sin(Math.PI * ease((u - 0.08) / 0.84))
-  flight.globalCompositeOperation = 'source-over'
-  flight.globalAlpha = 1
-  for (let i = 0; i < 5; i++) {
-    const k = (base * zoom) / (1 + i * 0.028 * gust)
-    const move = Math.sin(u * 7) * gust * 0.022
-    flight.globalAlpha = 1 / (i + 1)
-    flight.drawImage(
-      tunnel,
-      W * 0.5 - (ox + w * move) / k,
-      H * 0.55 - (oy + h * move * 0.45) / k,
-      w / k,
-      h / k,
-      0,
-      0,
-      w,
-      h,
-    )
-  }
-  flight.globalAlpha = 1
-  flight.globalCompositeOperation = 'lighter'
-  for (const [a, b, r] of trails) {
-    const z = (b + power * 2.8) % 1
-    const radius = R * (0.06 + 0.95 * z * z)
-    const dx = Math.cos(a),
-      dy = Math.sin(a)
-    flight.strokeStyle = 'rgba(255,209,107,' + 0.44 * gust * Math.sin(z * Math.PI) + ')'
-    flight.lineWidth = r * z
-    flight.beginPath()
-    flight.moveTo(ox + dx * radius, oy + dy * radius)
-    flight.lineTo(ox + dx * radius * (1 + gust * 0.25), oy + dy * radius * (1 + gust * 0.25))
-    flight.stroke()
-  }
-  const v = ease((u - 0.42) / 0.58)
-  if (v > 0) {
-    const light = flight.createRadialGradient(ox, oy, 0, ox, oy, R * (0.12 + v * 1.4))
-    light.addColorStop(0, '#ffe9b8')
-    light.addColorStop(0.52, '#ffdc9966')
-    light.addColorStop(1, '#ffdc9900')
-    flight.fillStyle = light
-    flight.fillRect(0, 0, w, h)
-    const reveal = flight.createRadialGradient(ox, oy, 0, ox, oy, R)
-    const edge = 1.5 * v * v
-    reveal.addColorStop(0, 'rgba(0,0,0,' + ease(v * 3) + ')')
-    reveal.addColorStop(ease(edge - 0.4), 'rgba(0,0,0,' + ease(v * 3) + ')')
-    reveal.addColorStop(ease(edge + 0.14), '#0000')
-    flight.globalCompositeOperation = 'destination-out'
-    flight.fillStyle = reveal
-    flight.fillRect(0, 0, w, h)
-  }
-}
+
 export function illuminate(target) {
   finish()
   if (reduced.matches) return
   forest.dataset.destination = target
 }
+// Reuse one soft light instead of building a gradient per firefly per frame.
+const spark = document.createElement('canvas')
+spark.width = spark.height = 64
+const brush = spark.getContext('2d')
+const glow = brush.createRadialGradient(32, 32, 0, 32, 32, 32)
+glow.addColorStop(0, '#fffad7')
+glow.addColorStop(0.16, '#ffeb98')
+glow.addColorStop(0.45, '#ffd35255')
+glow.addColorStop(1, '#ffd35200')
+brush.fillStyle = glow
+brush.fillRect(0, 0, 64, 64)
+
+let lastFrame
 function paint(time) {
   const t = (time - start) / 1000
-  x += (tx - x) * 0.055
-  y += (ty - y) * 0.055
-  camera.style.translate = x + 'px ' + y + 'px'
-  if (arriving) fly(time)
+  const dt = Math.min(64, time - (lastFrame ?? time))
+  lastFrame = time
+  if (Math.abs(tx - x) + Math.abs(ty - y) > 0.01) {
+    const mix = 1 - Math.exp(-dt / 290)
+    x += (tx - x) * mix
+    y += (ty - y) * mix
+    camera.style.translate = x + 'px ' + y + 'px'
+  }
   ctx.clearRect(0, 0, w, h)
   for (const [a, b, phase, r] of dots) {
     const px = w * a + 18 * Math.sin(t * 0.32 + phase) + r * x
     const py = ((b * h - t * (r * 3) + h * 100) % h) + 9 * Math.cos(t * 0.46 + phase) + r * y
-    const glow = ctx.createRadialGradient(px, py, 0, px, py, r * 5)
-    glow.addColorStop(0, '#fffad7')
-    glow.addColorStop(0.16, '#ffeb98')
-    glow.addColorStop(0.45, '#ffd35255')
-    glow.addColorStop(1, '#ffd35200')
     ctx.globalAlpha = 0.54 + 0.45 * Math.sin(phase + t * r * 0.67)
-    ctx.fillStyle = glow
-    ctx.fillRect(px - r * 5, py - r * 5, r * 10, r * 10)
+    ctx.drawImage(spark, px - r * 5, py - r * 5, r * 10, r * 10)
   }
   raf = requestAnimationFrame(paint)
 }
 function motion() {
   cancelAnimationFrame(raf)
-  if (!reduced.matches && !document.hidden && !$('dialog').open) raf = requestAnimationFrame(paint)
+  if (!arriving && !reduced.matches && !document.hidden && !$('dialog').open)
+    raf = requestAnimationFrame(paint)
   else ctx.clearRect(0, 0, w, h)
 }
 document.addEventListener('visibilitychange', motion)
@@ -276,8 +229,9 @@ for (const place of forest.querySelectorAll('.place')) {
     preview = { place, hint, hide, touchY }
     positionPreview()
     place.dataset.hint = ''
-    if (touchY != null) lift.set(100)
-    else lift.to(100, undefined, undefined, 0.24)
+    // Show the words on contact; only the last few pixels settle into place.
+    if (touchY != null) lift.set(82)
+    lift.to(100, undefined, undefined, touchY != null ? 0.16 : 0.24)
   }
 
   place.addEventListener('pointerenter', (event) => {

@@ -1023,17 +1023,74 @@ textarea:focus {
   display: flex;
   margin-top: 3px;
 }
+/* A fixed aperture in the path grows with it, uncovering the clearing
+   from the center without rasterizing a new gradient on every frame. */
 #gate {
   z-index: 3;
-  background: url(/assets/path.webp) center 55% / cover;
+  overflow: hidden;
+  --flight: 1.85s;
 }
-#gate.ready {
-  background: transparent;
+#gate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 55%, #ffecad, #c38430 41%, #4a3516);
+}
+#path {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  transform-origin: 50% 55%;
+  -webkit-mask-image: radial-gradient(circle at 50% 55%, transparent 4%, #000 10%);
+  mask-image: radial-gradient(circle at 50% 55%, transparent 4%, #000 10%);
+  will-change: transform, opacity;
+}
+#gate.ready #path {
+  animation:
+    through-forest var(--flight) both,
+    clear-path var(--flight) linear both;
+}
+#gate.ready::before {
+  animation: reveal-clearing var(--flight) both;
+}
+@keyframes through-forest {
+  from {
+    transform: scale(1);
+    animation-timing-function: cubic-bezier(0.66, 0.015, 0.72, 1);
+  }
+  to {
+    transform: scale(12);
+  }
+}
+@keyframes clear-path {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.54;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes reveal-clearing {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
 }
 #forest:not(.arrived) :is(header, footer, .intro, .place span) {
   visibility: hidden;
 }
 #forest:not(.arrived) .place {
+  pointer-events: none;
   opacity: 0;
   animation: none;
 }

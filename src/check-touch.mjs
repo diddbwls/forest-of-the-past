@@ -21,7 +21,18 @@ try {
     p.waitForFunction(() => document.querySelector('#sheet[open]')?.style.transform === '')
   const closed = () => p.waitForSelector('#sheet[open]', { state: 'detached' })
   await p.goto(process.env.TOUCH_TEST_URL || 'http://localhost:8787/')
+  await p.waitForSelector('#gate.ready')
+  const hut = await rect('.hut')
+  await touch('Start', hut.x + hut.width / 2, hut.y + hut.height / 3)
+  assert(await p.isVisible('#forest.arrived'), 'a touch skips the flight')
+  assert(!(await p.isVisible('#people-hint')), 'skip must not preview hidden artwork')
+  await touch('End')
+  await delay(200)
+  assert(!(await p.isVisible('#sheet')), 'skip must not open a room')
+  await p.reload()
+  await p.waitForSelector('#gate.ready')
   await p.waitForSelector('#forest.arrived')
+  assert(!(await p.isVisible('#gate')), 'the flight ends without a tap')
   for (const place of ['.hut', '.stump']) {
     const art = await rect(place)
     const x = art.x + art.width / 2,

@@ -13,6 +13,7 @@
       rel="preload"
       as="image"
       href="/assets/path.webp"
+      fetchpriority="high"
       media="(prefers-reduced-motion:no-preference)"
     />
     <link rel="icon" href="/assets/lotus.svg" />
@@ -90,7 +91,7 @@
           </button>
         </div>
       </div>
-      <canvas id="gate" aria-hidden="true"></canvas>
+      <div id="gate" aria-hidden="true"><img id="path" alt="" /></div>
       <canvas id="lights" aria-hidden="true"></canvas>
       <header>
         <button data-open="guide" aria-label="숲 안내">

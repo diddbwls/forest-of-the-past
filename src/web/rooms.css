@@ -717,18 +717,19 @@ button:not(.place, .person, .cover),
 .place span,
 .plot .person .face {
   transition:
-    scale 0.26s cubic-bezier(0.2, 0.8, 0.2, 1.22),
+    scale 0.23s cubic-bezier(0.2, 0.85, 0.25, 1),
+    filter 0.16s ease-out,
     transform 0.22s ease-out;
 }
 button:enabled:not(.place, .person, .cover):is(:active, [data-pressed]),
 .place:not([data-artwork]):is(:active, [data-pressed]) span,
 .plot .person:is(:active, [data-pressed]) .face {
-  scale: 0.95;
-  transition-duration: 65ms;
-  filter: brightness(0.93);
+  scale: 0.965;
+  transition-duration: 70ms;
+  filter: brightness(0.96);
 }
 .plot .person:is(:active, [data-pressed]) .face {
-  scale: 0.89;
+  scale: 0.925;
 }
 .place:not([data-artwork]):is(:active, [data-pressed]) span {
   transform: translateY(1px);
