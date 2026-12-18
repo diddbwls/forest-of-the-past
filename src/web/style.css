@@ -231,6 +231,21 @@ footer {
   letter-spacing: 0.06em;
   text-shadow: 0 1px 6px #160d00;
 }
+#indicator {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  color: #999;
+  font:
+    6px/1 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+  -webkit-text-size-adjust: none;
+}
 .touch-guide {
   display: none;
 }

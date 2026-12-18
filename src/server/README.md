@@ -4,7 +4,7 @@
 
 ## 한도 적용 방식
 
-[운영 함수](vercel.mjs)는 `POST /api/chat`만 처리한다. [단가 계산](budget.mjs)과 [Redis 예약 및 정산](redis.mjs)을 분리했다. 서로 다른 함수 인스턴스도 같은 `forest:{counsel}:budget` 해시의 `spent` 필드를 사용한다. 만료 시간이 있거나 누적액이 없으면 유료 요청을 차단한다.
+[상담 함수](vercel.mjs)는 `POST /api/chat`을 처리한다. [표시 함수](indicator.mjs)는 `GET /api/indicator`에서 누적액을 읽고 화면에 표시할 숫자만 반환한다. 이 조회는 예산을 변경하거나 모델을 호출하지 않는다. [단가 계산](budget.mjs)과 [Redis 예약 및 정산](redis.mjs)을 분리했다. 서로 다른 함수 인스턴스도 같은 `forest:{counsel}:budget` 해시의 `spent` 필드를 사용한다. 만료 시간이 있거나 누적액이 없으면 유료 요청을 차단한다.
 
 [Upstash REST API](https://upstash.com/docs/redis/features/restapi)로 Lua 스크립트를 실행한다. 잔액 검사와 금액 예약은 하나의 원자적 연산이다. 정산할 때 요청별 예약 키를 한 번만 소비한다. 180초 후 예약 키가 만료돼도 누적액에서 예약 비용을 차감하지 않는다. 사용량을 확인하지 못한 응답은 최대 예약액을 그대로 유지한다.
 

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import endpoint from '../../api/chat.js'
+import { readIndicator } from './indicator.mjs'
 import { handle } from './vercel.mjs'
 import { LIMIT } from './budget.mjs'
 import { readPeople } from '../catalog.mjs'
@@ -132,4 +133,47 @@ test('one backend call between reservation and settlement, no conversation in Re
   assert.equal(settle.body[6], 27000)
   assert.deepEqual(reserve.body.slice(6), [LIMIT])
   assert.equal(LIMIT, 2_000_000_000)
+})
+
+test('indicator reads the shared counter without reserving, settling, or invoking the model', async () => {
+  const req = new Request('https://test.vercel.app/api/indicator')
+  for (const [result, expected] of [
+    ['0', '020000'],
+    ['500000000', '015000'],
+    ['1234567890', '007654'],
+    [String(LIMIT), '000000'],
+    ['-1', ''],
+    ['2000000001', ''],
+    ['invalid', ''],
+    ['', ''],
+    [null, ''],
+  ]) {
+    const calls = []
+    const response = await readIndicator(req, settings, async (url, init) => {
+      calls.push([url, JSON.parse(init.body)])
+      return Response.json({ result })
+    })
+    assert.equal(await response.text(), expected)
+    assert.equal(response.status, expected ? 200 : 204)
+    assert.equal(response.headers.get('cache-control'), 'no-store')
+    assert.equal(calls.length, 1)
+    const [[url, command]] = calls
+    assert.equal(url, settings.UPSTASH_REDIS_REST_URL)
+    assert.deepEqual(command.slice(2), [1, 'forest:{counsel}:budget'])
+    assert.match(command[1], /HGET/)
+    assert.doesNotMatch(command[1], /INCR|SET|DEL/)
+  }
+  let attempts = 0
+  const send = async () => {
+    attempts++
+    throw Error('upstream')
+  }
+  assert.equal((await readIndicator(req, { ...settings, VERCEL_ENV: 'preview' }, send)).status, 204)
+  assert.equal(
+    (await readIndicator(new Request(req.url, { method: 'POST' }), settings, send)).status,
+    405,
+  )
+  assert.equal(attempts, 0)
+  assert.equal((await readIndicator(req, settings, send)).status, 204)
+  assert.equal(attempts, 1)
 })

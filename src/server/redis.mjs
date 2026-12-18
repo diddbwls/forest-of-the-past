@@ -4,6 +4,10 @@ import { LIMIT } from './budget.mjs'
 // Hash tags keep every key in a transaction on the same Redis shard.
 const prefix = 'forest:{counsel}:'
 const budgetKey = prefix + 'budget'
+const readScript = `
+if redis.call('TTL', KEYS[1]) ~= -1 then return '' end
+return redis.call('HGET', KEYS[1], 'spent') or ''
+`
 const reserveScript = `
 local spent = tonumber(redis.call('HGET', KEYS[1], 'spent'))
 local amount, cap = tonumber(ARGV[1]), tonumber(ARGV[2])
@@ -52,6 +56,10 @@ export function redisLedger(env, send = fetch) {
     return data.result
   }
   return {
+    async spent() {
+      const value = await execute(readScript, [budgetKey], [])
+      return /^\d+$/.test(value) ? Number(value) : null
+    },
     async reserve(amount) {
       if (!Number.isSafeInteger(amount) || amount <= 0 || amount > LIMIT) return 'BUDGET'
       const status = await execute(reserveScript, [budgetKey, ticket], [amount, LIMIT])

@@ -1,4 +1,5 @@
 import { $, btn, esc, frame, icon, link } from './ui.js'
+import { refreshIndicator } from './indicator.js'
 import { renderChat, reveal } from './dialogue.js'
 import { portrait, atlas } from './atlas.js'
 
@@ -138,6 +139,7 @@ export function createCounselors(people, relations) {
         chat.draft = content
       } finally {
         chat.loading = false
+        refreshIndicator()
         if (active === p && $('#sheet.chat[open]')) {
           $('textarea').value = chat.draft
           transcript(chat)

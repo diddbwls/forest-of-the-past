@@ -51,6 +51,10 @@ try {
       sample
     // Intercept all API paths so a route change cannot spend the developer's budget.
     await ctx.route('**/api/**', async (route) => {
+      if (route.request().url() === devUrl + 'api/indicator') {
+        assert.equal(route.request().method(), 'GET')
+        return route.fulfill({ body: calls ? '014999' : '015000' })
+      }
       assert.equal(route.request().url(), devUrl + 'api/chat')
       calls++
       const json = route.request().postDataJSON()
@@ -143,6 +147,19 @@ try {
       await p.waitForSelector('#forest.arrived')
       await delay(900)
     } else assert.equal(await p.locator('#gate').evaluate((e) => getComputedStyle(e).display), 'none')
+    await p.waitForFunction(() => document.querySelector('#indicator')?.textContent === '015000')
+    assert(
+      await p.locator('#indicator').evaluate((el) => {
+        const box = el.getBoundingClientRect()
+        const guideSize = parseFloat(getComputedStyle(document.querySelector('footer')).fontSize)
+        return (
+          box.left === 0 &&
+          box.bottom === innerHeight &&
+          parseFloat(getComputedStyle(el).fontSize) <= guideSize / 2
+        )
+      }),
+      'indicator sits flush at the lower left at most half the guide size',
+    )
     await snap('forest')
     for (const place of ['.hut span', '.stump span']) {
       const box = await p.locator(place).boundingBox()
@@ -266,6 +283,7 @@ try {
         document.querySelector('.assistant')?.textContent ===
         '어떤 부분에서 막혔는지 하나씩 나눠 볼까요?',
     )
+    await p.waitForFunction(() => document.querySelector('#indicator').textContent === '014999')
     await snap('chat')
     if (width === 390) {
       const exchange = async (q, expected) => {
