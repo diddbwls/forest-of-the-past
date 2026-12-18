@@ -22,6 +22,15 @@ try {
   const closed = () => p.waitForSelector('#sheet[open]', { state: 'detached' })
   await p.goto(process.env.TOUCH_TEST_URL || 'http://localhost:8787/')
   await p.waitForSelector('#forest.arrived')
+  for (const place of ['.hut', '.stump']) {
+    const button = await rect(place + ' span')
+    await touch('Start', button.x + button.width / 2, button.y + button.height / 2)
+    await p.waitForSelector(place + ' [role="tooltip"]')
+    await delay(250)
+    await touch('End')
+    await p.waitForSelector(place + ' [role="tooltip"]', { state: 'hidden' })
+    assert.equal(await p.isVisible('#sheet'), false, 'holding previews without opening')
+  }
   const entry = await rect('.stump span')
   await touch('Start', entry.x + entry.width / 2, entry.y + entry.height / 2)
   await delay(100)

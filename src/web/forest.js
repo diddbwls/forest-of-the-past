@@ -1,5 +1,6 @@
 import { $ } from './ui.js'
 import './sound.js'
+import { spring } from './motion.js'
 
 // Visual depth is independent of the two hit regions. Both move with the world.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -226,3 +227,83 @@ function placeLights() {
 }
 placeLights()
 tall.addEventListener('change', placeLights)
+
+// Only one scroll at a time, even when a pointer and keyboard share the scene.
+let preview
+function positionPreview() {
+  if (!preview) return
+  const { place, hint } = preview
+  const label = hint.parentElement
+  const bounds = label.getBoundingClientRect()
+  const scale = bounds.width / label.offsetWidth
+  const margin = (hint.offsetWidth * scale) / 2 + 14
+  const center = bounds.left + bounds.width / 2
+  const clamped = Math.max(margin, Math.min(innerWidth - margin, center))
+  hint.style.setProperty('--hint-shift', (clamped - center) / scale + 'px')
+
+  // The two labels are staggered in the portrait artwork.
+  const hut = $('.hut span').getBoundingClientRect()
+  const overlapsHut = place.matches('.stump') && clamped - margin < hut.right
+  const lift = overlapsHut ? Math.max(0, bounds.top - hut.top) / scale : 0
+  hint.style.setProperty('--hint-lift', lift + 'px')
+}
+
+for (const place of forest.querySelectorAll('.place')) {
+  const hint = place.querySelector('.place-hint')
+  const lift = spring((value) => {
+    const progress = ease(value / 100)
+    hint.style.opacity = progress
+    hint.style.transform = `translateY(${8 * (1 - progress)}px) scale(${0.965 + 0.035 * progress})`
+  })
+  function hide() {
+    if (preview?.place !== place) return
+    preview = null
+    lift.to(0, () => delete place.dataset.hint, undefined, 0.17)
+  }
+  function reveal() {
+    if (preview?.place === place || $('#sheet').open) return
+    preview?.hide()
+    preview = { place, hint, hide }
+    positionPreview()
+    place.dataset.hint = ''
+    lift.to(100, undefined, undefined, 0.24)
+  }
+
+  place.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') reveal()
+  })
+  place.addEventListener('pointerleave', hide)
+  place.addEventListener('focus', () => {
+    if (place.matches(':focus-visible')) reveal()
+  })
+  place.addEventListener('blur', hide)
+
+  // A quick tap still opens the room immediately. A hold previews it until release.
+  let hold,
+    held = false
+  place.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return
+    held = false
+    if (event.pointerType === 'mouse') return
+    hold = setTimeout(() => {
+      if (!place.hasAttribute('data-pressed')) return
+      held = true
+      reveal()
+    }, 350)
+  })
+  function endHold() {
+    clearTimeout(hold)
+    if (held) hide()
+  }
+  place.addEventListener('pointerup', endHold)
+  place.addEventListener('pointercancel', endHold)
+  place.addEventListener('click', (event) => {
+    if (held && event.detail) event.stopPropagation()
+    held = false
+    hide()
+  })
+}
+addEventListener('resize', positionPreview)
+addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') preview?.hide()
+})

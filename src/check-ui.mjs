@@ -151,8 +151,22 @@ try {
         JSON.stringify({ width, box }),
       )
     }
+    if (width === 1440) {
+      for (const place of ['.hut', '.stump']) {
+        await p.hover(place)
+        const hint = p.locator(place + ' [role="tooltip"]')
+        await hint.waitFor({ state: 'visible' })
+        await delay(260)
+        assert.equal(await p.locator('[role="tooltip"]:visible').count(), 1)
+        await screenshot(place.slice(1) + '-preview')
+        await esc()
+        await hint.waitFor({ state: 'hidden' })
+      }
+      await p.mouse.move(0, 0)
+    }
     await p.keyboard.press('Tab')
     assert(await p.locator('.hut').evaluate((e) => e.matches(':focus-visible')))
+    await p.locator('#people-hint').waitFor({ state: 'visible' })
     await p.keyboard.press('Enter')
     if ([549, 1440].includes(width)) {
       await delay(310)

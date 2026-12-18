@@ -235,6 +235,7 @@ footer svg {
   width: 12px;
 }
 .place {
+  -webkit-touch-callout: none;
   pointer-events: auto;
   position: absolute;
   display: flex;
@@ -438,6 +439,71 @@ footer svg {
   }
   .place span:before {
     display: none;
+  }
+}
+/* The scroll follows the label, including its parallax and keyboard lift. */
+.place-hint {
+  position: absolute;
+  bottom: calc(100% + 36px + var(--hint-lift, 0px));
+  left: calc(50% + var(--hint-shift, 0px));
+  width: min(420px, 89vw);
+  padding: 38px 38px 32px;
+  /* Nine-slice the scroll; neither corners nor the separate sun stretch with the copy. */
+  border-image: url(/assets/papyrus.svg) 36 64 fill / 36px 64px;
+  filter: drop-shadow(0 3px 3px #3418045c) drop-shadow(0 10px 17px #28120466);
+  color: #43260f;
+  white-space: normal;
+  text-wrap: balance;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform-origin: calc(50% - var(--hint-shift, 0px)) bottom;
+  translate: -50% 0;
+}
+.place-hint::before,
+.place-hint::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+.place-hint::before {
+  top: 5px;
+  width: 124px;
+  height: 28px;
+  background: url(/assets/winged-sun.svg) center / contain no-repeat;
+}
+.place-hint::after {
+  bottom: 14px;
+  width: 10px;
+  height: 10px;
+  rotate: 45deg;
+  background: #23615b;
+  border: 1px solid #97581f;
+  box-sizing: border-box;
+}
+.place-hint strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #19483f;
+  font-weight: 700;
+}
+.place[data-hint] {
+  z-index: 1;
+}
+.arrived:not([data-destination]) .place[data-hint] .place-hint {
+  visibility: visible;
+}
+@media (max-width: 530px), (max-height: 480px) {
+  .place-hint {
+    bottom: calc(100% + 28px + var(--hint-lift, 0px));
+    font-size: 0.8125rem;
+    padding: 34px 34px 30px;
+    line-height: 1.5;
   }
 }
 /* Cabin and reading room */

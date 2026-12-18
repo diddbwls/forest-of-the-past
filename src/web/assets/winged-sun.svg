@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -14 124 28" stroke="#97581f" fill="none">
+  <g id="wing" transform="translate(-210 -19)">
+    <path d="M202 17C188 24 172 12 151 17C161 17 166 35 202 25Z" fill="#24615b"/>
+    <path d="M160 19Q180 27 201 21M167 25l3-4m4 6 3-5m4 6 3-5m4 4 3-4m4 3 2-4" stroke="#f9c971"/>
+  </g>
+  <use href="#wing" transform="scale(-1 1)"/>
+  <circle r="10" fill="#f6cc72" stroke="#99511d"/>
+  <circle r="7" fill="#b24820" stroke="#843a16"/>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="154" viewBox="0 0 420 154">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#ce9046"/>
+      <stop offset=".1" stop-color="#f7dda5"/>
+      <stop offset=".36" stop-color="#fff3d2"/>
+      <stop offset=".7" stop-color="#fff0c8"/>
+      <stop offset=".93" stop-color="#f2d191"/>
+      <stop offset="1" stop-color="#ce8c43"/>
+    </linearGradient>
+    <linearGradient id="curl">
+      <stop stop-color="#723306" stop-opacity=".66"/>
+      <stop offset=".045" stop-color="#ffd993" stop-opacity=".35"/>
+      <stop offset=".12" stop-color="#fff6e0" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#fff6e0" stop-opacity="0"/>
+      <stop offset=".955" stop-color="#ffd993" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#723306" stop-opacity=".66"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#7b400e"/>
+      <stop offset=".28" stop-color="#f3c161"/>
+      <stop offset=".44" stop-color="#fff1a7"/>
+      <stop offset=".65" stop-color="#de9235"/>
+      <stop offset="1" stop-color="#743813"/>
+    </linearGradient>
+    <pattern id="reed" width="9" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 1H9M2 0V7M0 5H9" stroke="#aa6728" stroke-opacity=".08" stroke-width=".6"/>
+    </pattern>
+    <path id="sheet" d="M14 10Q110 15 210 10T406 10V144Q316 139 210 144T14 144Z"/>
+    <g id="rod" stroke="#673914" stroke-width="1.2">
+      <rect x="10" y="1" width="10" height="152" rx="5" fill="url(#gold)"/>
+      <rect x="6" y="9" width="18" height="136" rx="5" fill="url(#gold)"/>
+      <path d="M7 17H23V24H7ZM7 130H23V137H7Z" fill="#195753"/>
+      <path d="M6 20H24M6 134H24" stroke="#f6be63"/>
+      <path d="M15 28V126" stroke="#fff1b5" stroke-width="2"/>
+      <path d="M5 10H25V15H5ZM5 139H25V144H5Z" fill="url(#gold)"/>
+    </g>
+    <g id="ornament" stroke="#97581f" fill="none" stroke-width="1">
+      <path d="M29 17V123Q29 135 41 135H210M29 31Q29 19 41 19H210M29 137V124"/>
+      <path d="M29 34Q44 34 44 19M29 120Q44 120 44 135"/>
+      <path fill="#a16324" d="M51 19l4-3 4 3-4 3ZM51 135l4-3 4 3-4 3Z"/>
+    </g>
+  </defs>
+  <use href="#sheet" fill="url(#paper)" stroke="#7e4617" stroke-width="2"/>
+  <use href="#sheet" fill="url(#curl)"/>
+  <use href="#sheet" fill="url(#reed)"/>
+  <use href="#rod"/>
+  <use href="#rod" x="390"/>
+  <use href="#ornament"/>
+  <use href="#ornament" transform="translate(420 0) scale(-1 1)"/>
+</svg>
