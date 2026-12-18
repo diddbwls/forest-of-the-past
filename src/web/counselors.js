@@ -89,20 +89,23 @@ export function createCounselors(people, relations) {
       'chat',
       '고민상담소',
       `
-      <div class="profile">
-        ${portrait(p)}
-        <div><h3>${esc(p.name)}</h3><small>${esc(p.era)} · ${esc(p.kind)}</small></div>
-        ${btn('evidence', '인물과 기록')}
-      </div>
       <div id="log" role="log" aria-label="대화"></div>
       <form>
         <div class="compose">
-          <textarea aria-label="고민" placeholder="어떤 고민이 있나요?" rows="2" maxlength="500"></textarea>
+          <textarea aria-label="고민" placeholder="어떤 고민이 있나요?" rows="1" maxlength="500"></textarea>
           <small id="count"></small>
           <button id="sendBtn" aria-label="보내기">${icon('send')}</button>
         </div>
       </form>`,
       'people',
+      `<div class="profile">
+        ${portrait(p)}
+        <div class="profile-name">
+          <h2 id="title" tabindex="-1" aria-label="고민상담소 · ${esc(p.name)}">${esc(p.name)}</h2>
+          <small>${esc(p.era)}<span> · ${esc(p.kind)}</span></small>
+        </div>
+        ${btn('evidence', '인물과 기록')}
+      </div>`,
     )
     const input = $('textarea'),
       form = $('form')

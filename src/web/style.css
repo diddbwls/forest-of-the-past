@@ -715,65 +715,134 @@ small,
   display: flex;
   flex-direction: column;
   padding: 0;
-  height: min(610px, 76dvh);
+  height: min(680px, 80dvh);
   overflow: hidden;
+}
+.chat .bar {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  border-bottom: 1px solid var(--faint);
 }
 .profile {
   display: flex;
-  gap: 16px;
+  gap: 11px;
   align-items: center;
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--faint);
+  padding: 0 6px;
 }
 .profile .face {
-  width: 62px;
+  width: 34px;
+}
+.profile-name {
+  min-width: 0;
 }
 .profile .text {
   margin-left: auto;
+  width: auto;
   flex: none;
+  background: none;
+  font-size: 13px;
 }
-.profile h3 {
-  font-size: 18px;
-  margin: 0;
+.chat .profile h2 {
+  font-size: 16px;
+  text-align: left;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 365px) {
+  .chat .profile {
+    gap: 6px;
+    padding: 0 2px;
+  }
+  .chat .profile h2 {
+    font-size: 14px;
+  }
+  .chat .profile .face {
+    width: 26px;
+  }
+}
+.profile small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 #log {
   flex: 1;
-  min-height: 76px;
+  min-height: 0;
   overflow: auto;
-  padding: 20px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
   background: #f4eddd;
 }
 .line {
+  flex: none;
   font-size: 13px;
-  line-height: 1.6;
-  padding: 11px 15px;
+  line-height: 1.5;
+  padding: 8px 12px;
   align-self: start;
   background: #fffdf5;
-  border-radius: 6px 20px 20px 20px;
-  white-space: pre-wrap;
-  max-width: 84%;
+  border-radius: 5px 16px 16px;
+  max-width: min(84%, 31em);
   overflow-wrap: anywhere;
+}
+.words {
+  display: block;
+  white-space: pre-wrap;
+  text-wrap: pretty;
+}
+.words.folded {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.line .expand[hidden] {
+  display: none;
+}
+.line .expand {
+  display: flex;
+  min-height: 32px;
+  min-width: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--tea);
+  margin-bottom: -5px;
+}
+.line.user .expand {
+  color: inherit;
+}
+.line:not(.user) + .line:not(.user),
+.line.user + .line.user {
+  margin-top: -5px;
 }
 .line .chat-source {
   display: block;
-  margin-top: 8px;
+  margin-top: 5px;
   border-top: 1px solid #e6d9be;
-  padding-top: 6px;
+  padding-top: 4px;
   font-size: 12px;
   overflow-wrap: anywhere;
   white-space: normal;
 }
 .line .chat-source a {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: inherit;
 }
 .line.user {
   align-self: end;
   background: #2f5142;
   color: #fffdf7;
-  border-radius: 20px 6px 20px 20px;
+  border-radius: 16px 5px 16px 16px;
 }
 .typing,
 .fail {
@@ -781,25 +850,29 @@ small,
   color: var(--tea);
 }
 form {
-  padding: 16px 22px;
+  padding: 8px 12px;
 }
 .compose {
   display: flex;
   align-items: center;
   background: white;
   border: 1px solid var(--faint);
-  border-radius: 22px;
-  padding: 9px;
-  gap: 9px;
+  border-radius: 24px;
+  padding: 1px 2px 1px 13px;
+  gap: 6px;
 }
 .compose small {
   font-size: 11px;
   white-space: nowrap;
-  align-self: end;
+}
+textarea:placeholder-shown + small {
+  display: none;
 }
 textarea {
   resize: none;
-  padding: 4px;
+  line-height: 22px;
+  max-height: 72px;
+  padding: 3px 0;
   font-size: 16px;
   border: 0;
   background: none;
@@ -819,7 +892,9 @@ textarea:focus {
   color: white;
 }
 #sendBtn {
+  flex: none;
   width: 44px;
+  border: 4px solid white;
   border-radius: 50%;
 }
 .solid {
@@ -951,30 +1026,22 @@ textarea:focus {
     padding: 19px;
   }
   .profile {
-    padding: 12px;
-    gap: 11px;
+    gap: 9px;
   }
   .profile .face {
-    width: 46px;
+    width: 30px;
   }
   .profile .text {
-    font-size: 13px;
+    font-size: 12px;
   }
-  .profile small {
-    font-size: 11px;
-  }
-  .profile h3 {
-    font-size: 16px;
-  }
-  .chat .body {
-    height: 82dvh;
-    overflow: auto;
+  .profile small span {
+    display: none;
   }
   #log {
-    padding: 16px 12px;
+    padding: 12px;
   }
   form {
-    padding: 10px 12px;
+    padding: 6px 10px;
   }
   .reader .body {
     padding: 14px;

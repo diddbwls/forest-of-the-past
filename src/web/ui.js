@@ -23,7 +23,7 @@ export const link = (url, label) =>
 export const btn = (key, label, cls = 'text') =>
   '<button class="' + cls + '" data-open="' + esc(key) + '">' + label + '</button>'
 
-export function frame(type, title, body, back = '') {
+export function frame(type, title, body, back = '', heading = '') {
   const sheet = $('#sheet'),
     shell = $('#shell')
   sheet.querySelector('.folio')?.remove()
@@ -36,7 +36,7 @@ export function frame(type, title, body, back = '') {
   shell.innerHTML = `
     <div class="bar">
       ${backButton}
-      <h2 id="title" tabindex="-1">${esc(title)}</h2>
+      ${heading || `<h2 id="title" tabindex="-1">${esc(title)}</h2>`}
       <button aria-label="숲으로 돌아가기" data-open="close">${icon('close')}</button>
     </div>
     <div class="body">${body}</div>`

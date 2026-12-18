@@ -83,7 +83,7 @@ try {
         assert.equal(json.messages.at(-1).content, '조세르는 누구였어?')
         return route.fulfill({
           json: {
-            reply: '조세르는 이집트의 왕이었어요.',
+            reply: '조세르는 이집트의 왕이었어요.'.repeat(15),
             source: { title: '위키백과 · Djoser', url: 'https://en.wikipedia.org/wiki/Djoser' },
           },
         })
@@ -251,7 +251,7 @@ try {
       const profiles = await (await ctx.request.get(devUrl + 'data/personas.json')).json()
       for (const person of profiles) {
         await click('.person[data-person="' + person.id + '"]')
-        assert.equal(await p.textContent('.profile h3'), person.name)
+        assert.equal(await p.textContent('.profile h2'), person.name)
         assert.equal(await p.textContent('.greeting'), person.greeting)
         assert.equal(await p.textContent('.invitation'), person.invitation)
         if (person.id === 'cleopatra-vii') await snap('cleopatra')
@@ -265,7 +265,12 @@ try {
     await snap('evidence')
     await click('[data-open=chat]')
     if (width === 390) {
+      const single = (await p.locator('textarea').boundingBox()).height
+      await p.fill('textarea', '아직 보내지 않은 고민'.repeat(15))
+      const multi = (await p.locator('textarea').boundingBox()).height
+      assert(multi > single && multi <= 72)
       await p.fill('textarea', '아직 보내지 않은 고민')
+      assert.equal((await p.locator('textarea').boundingBox()).height, single)
       await click('.bar [data-open=people]')
       await click('.person[data-person=plato]')
       assert.equal(await p.inputValue('textarea'), '')
@@ -327,7 +332,15 @@ try {
     await p.fill('textarea', '조세르는 누구였어?')
     await click('#sendBtn')
     const source = p.locator('.chat-source a')
-    await source.waitFor()
+    await source.waitFor({ timeout: 11000 })
+    const expand = p.locator('.assistant .expand').last()
+    assert.equal(await expand.getAttribute('aria-expanded'), 'false')
+    const words = p.locator('.assistant .words').last()
+    const short = (await words.boundingBox()).height
+    await expand.click()
+    assert((await words.boundingBox()).height > short)
+    await expand.click()
+    assert.equal((await words.boundingBox()).height, short)
     assert.equal(await source.getAttribute('href'), 'https://en.wikipedia.org/wiki/Djoser')
     await esc()
     if (width === 390)
