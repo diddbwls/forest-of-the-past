@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 
 const browser = await webkit.launch()
 try {
-  for (const firstTap of ['#soundBtn', '.hut', '.stump', '#forest']) {
+  for (const firstTap of ['#soundBtn', '.hut', '.stump', '.hut span', '.stump span', '#forest']) {
     const page = await browser.newPage({ ...devices['iPhone 13'], reducedMotion: 'reduce' })
     page.setDefaultTimeout(8000)
     const button = page.locator('#soundBtn')
@@ -33,6 +33,10 @@ try {
     else await page.locator(firstTap).tap()
     await expectPlayback()
     if (['.hut', '.stump'].includes(firstTap)) {
+      assert(!(await page.isVisible('[role=tooltip]')))
+      assert(!(await page.isVisible('#sheet')))
+    }
+    if (firstTap.endsWith(' span')) {
       await page.locator('dialog[open] [data-open=close]').first().tap()
     }
     await button.tap()

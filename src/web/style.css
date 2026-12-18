@@ -229,6 +229,17 @@ footer {
   letter-spacing: 0.06em;
   text-shadow: 0 1px 6px #160d00;
 }
+.touch-guide {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .touch-guide {
+    display: inline;
+  }
+  .mouse-guide {
+    display: none;
+  }
+}
 footer svg {
   fill: #ffdb93;
   color: #ffdb93;

@@ -23,17 +23,23 @@ try {
   await p.goto(process.env.TOUCH_TEST_URL || 'http://localhost:8787/')
   await p.waitForSelector('#forest.arrived')
   for (const place of ['.hut', '.stump']) {
-    const button = await rect(place + ' span')
-    await touch('Start', button.x + button.width / 2, button.y + button.height / 2)
-    await p.waitForSelector(place + ' [role="tooltip"]')
-    await delay(250)
-    await touch('End')
-    await p.waitForSelector(place + ' [role="tooltip"]', { state: 'hidden' })
-    assert.equal(await p.isVisible('#sheet'), false, 'holding previews without opening')
+    const art = await rect(place)
+    const x = art.x + art.width / 2,
+      y = art.y + art.height / 3
+    const hint = p.locator(place + ' [role="tooltip"]')
+    for (const end of ['End', 'Cancel']) {
+      await touch('Start', x, y)
+      assert(await hint.isVisible(), 'artwork previews on contact')
+      await touch(end)
+      assert(!(await hint.isVisible()), 'release hides immediately')
+      await delay(150)
+      assert.equal(await p.isVisible('#sheet'), false, 'artwork must not enter the room')
+    }
   }
   const entry = await rect('.stump span')
   await touch('Start', entry.x + entry.width / 2, entry.y + entry.height / 2)
-  await delay(100)
+  await delay(400)
+  assert(!(await p.isVisible('#book-hint')), 'holding the label does not preview')
   assert(
     await p.locator('.stump span').evaluate((el) => parseFloat(getComputedStyle(el).scale) < 1),
     'touch-down feedback',
@@ -107,7 +113,7 @@ try {
   await p.keyboard.press('Escape')
   await closed()
   await p.emulateMedia({ reducedMotion: 'reduce' })
-  await p.tap('.stump')
+  await p.tap('.stump span')
   await p.tap('.ritual .cover')
   assert(await p.isVisible('blockquote'))
   assert.equal(await p.locator('.folio').count(), 0)

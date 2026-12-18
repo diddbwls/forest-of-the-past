@@ -721,7 +721,7 @@ button:not(.place, .person, .cover),
     transform 0.22s ease-out;
 }
 button:enabled:not(.place, .person, .cover):is(:active, [data-pressed]),
-.place:is(:active, [data-pressed]) span,
+.place:not([data-artwork]):is(:active, [data-pressed]) span,
 .plot .person:is(:active, [data-pressed]) .face {
   scale: 0.95;
   transition-duration: 65ms;
@@ -730,7 +730,7 @@ button:enabled:not(.place, .person, .cover):is(:active, [data-pressed]),
 .plot .person:is(:active, [data-pressed]) .face {
   scale: 0.89;
 }
-.place:is(:active, [data-pressed]) span {
+.place:not([data-artwork]):is(:active, [data-pressed]) span {
   transform: translateY(1px);
 }
 .world:has(.hut:is(:active, [data-pressed])) .cottage,
@@ -763,7 +763,7 @@ button:enabled:not(.place, .person, .cover):is(:active, [data-pressed]),
 @media (prefers-reduced-motion: reduce) {
   button:enabled:not(.place, .person, .cover):is(:active, [data-pressed]),
   .plot .person:is(:active, [data-pressed]) .face,
-  .place:is(:active, [data-pressed]) span,
+  .place:not([data-artwork]):is(:active, [data-pressed]) span,
   .place:hover span,
   .place:focus-visible span {
     scale: 1;

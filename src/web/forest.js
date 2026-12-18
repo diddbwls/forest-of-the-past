@@ -232,7 +232,7 @@ tall.addEventListener('change', placeLights)
 let preview
 function positionPreview() {
   if (!preview) return
-  const { place, hint } = preview
+  const { place, hint, touchY } = preview
   const label = hint.parentElement
   const bounds = label.getBoundingClientRect()
   const scale = bounds.width / label.offsetWidth
@@ -244,7 +244,13 @@ function positionPreview() {
   // The two labels are staggered in the portrait artwork.
   const hut = $('.hut span').getBoundingClientRect()
   const overlapsHut = place.matches('.stump') && clamped - margin < hut.right
-  const lift = overlapsHut ? Math.max(0, bounds.top - hut.top) / scale : 0
+  let lift = overlapsHut ? Math.max(0, bounds.top - hut.top) / scale : 0
+  if (touchY != null) {
+    // Keep the copy above a fingertip when there's room below the forest title.
+    const top = $('.intro').getBoundingClientRect().bottom + 12
+    const space = (bounds.top - top) / scale - hint.offsetHeight - 36
+    lift = Math.max(lift, Math.min(space, (bounds.top - touchY) / scale + 12))
+  }
   hint.style.setProperty('--hint-lift', lift + 'px')
 }
 
@@ -257,16 +263,21 @@ for (const place of forest.querySelectorAll('.place')) {
   })
   function hide() {
     if (preview?.place !== place) return
+    const touching = preview.touchY != null
     preview = null
-    lift.to(0, () => delete place.dataset.hint, undefined, 0.17)
+    if (touching) {
+      lift.set(0)
+      delete place.dataset.hint
+    } else lift.to(0, () => delete place.dataset.hint, undefined, 0.17)
   }
-  function reveal() {
+  function reveal(touchY) {
     if (preview?.place === place || $('#sheet').open) return
     preview?.hide()
-    preview = { place, hint, hide }
+    preview = { place, hint, hide, touchY }
     positionPreview()
     place.dataset.hint = ''
-    lift.to(100, undefined, undefined, 0.24)
+    if (touchY != null) lift.set(100)
+    else lift.to(100, undefined, undefined, 0.24)
   }
 
   place.addEventListener('pointerenter', (event) => {
@@ -278,28 +289,27 @@ for (const place of forest.querySelectorAll('.place')) {
   })
   place.addEventListener('blur', hide)
 
-  // A quick tap still opens the room immediately. A hold previews it until release.
-  let hold,
-    held = false
+  // A touch on the artwork is only a preview. The pill and its icons still enter the room.
+  // Remember the initial target until the synthetic click that follows pointerup.
+  let artworkTouch = false
   place.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0) return
-    held = false
-    if (event.pointerType === 'mouse') return
-    hold = setTimeout(() => {
-      if (!place.hasAttribute('data-pressed')) return
-      held = true
-      reveal()
-    }, 350)
+    artworkTouch = event.pointerType !== 'mouse' && event.target === place
+    if (artworkTouch) {
+      place.dataset.artwork = ''
+      reveal(event.clientY)
+    }
   })
-  function endHold() {
-    clearTimeout(hold)
-    if (held) hide()
+  function release(event) {
+    if (!event.isPrimary || !artworkTouch) return
+    delete place.dataset.artwork
+    hide()
   }
-  place.addEventListener('pointerup', endHold)
-  place.addEventListener('pointercancel', endHold)
+  place.addEventListener('pointerup', release)
+  place.addEventListener('pointercancel', release)
   place.addEventListener('click', (event) => {
-    if (held && event.detail) event.stopPropagation()
-    held = false
+    if (artworkTouch && event.detail) event.stopPropagation()
+    artworkTouch = false
     hide()
   })
 }
