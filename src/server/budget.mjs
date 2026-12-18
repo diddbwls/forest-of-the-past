@@ -8,11 +8,15 @@ export const SERVICE_TIER = 'default'
 export const LIMIT = 2_000_000_000
 
 const bytes = new TextEncoder()
-export function estimateReservation(payload) {
+export const INPUT_LIMIT = 24_000
+export function inputSize(payload) {
   // UTF-8 bytes are a deliberately conservative token estimate for plain text.
-  const maxInput =
-    bytes.encode(payload.instructions + payload.input + JSON.stringify(payload.text)).length + 2048
-  if (maxInput > 24_000) return null
+  return bytes.encode(payload.instructions + payload.input + JSON.stringify(payload.text)).length + 2048
+}
+
+export function estimateReservation(payload) {
+  const maxInput = inputSize(payload)
+  if (maxInput > INPUT_LIMIT) return null
   return maxInput * INPUT + payload.max_output_tokens * OUTPUT
 }
 

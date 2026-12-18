@@ -11,6 +11,7 @@ async function sendMessage(personaId, chat, messages, sent) {
       personaId,
       messages,
       proof: chat.proof,
+      roomId: chat.roomId,
       identityFollowUp: chat.identityFollowUp,
     }),
     signal: AbortSignal.timeout(41000),
@@ -80,7 +81,7 @@ export function createCounselors(people, relations) {
   function chatView() {
     const p = active
     if (!chats.has(p.id)) {
-      const first = { messages: [], context: [], draft: '' }
+      const first = { roomId: crypto.randomUUID?.(), messages: [], context: [], draft: '' }
       reveal(first, p.greeting, performance.now(), p.invitation)
       chats.set(p.id, first)
     }

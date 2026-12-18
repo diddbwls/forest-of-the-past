@@ -120,7 +120,7 @@ year는 정렬용 대표 연도다. 기원전은 음수로 입력했다. 생년,
 - 옥타비아 · 아우구스투스 · [누나와 동생](https://www.livius.org/articles/person/octavia-minor/) — 옥타비아는 훗날 아우구스투스가 되는 옥타비아누스의 누나다.
 - 안토니우스 · 아우구스투스 · [동맹과 대립](https://www.livius.org/articles/person/mark-antony/) — 제2차 삼두정치에서 권력을 나눴던 두 사람은 이후 악티움에서 맞섰다.
 - 안토니우스 · 클레오파트라 7세 · [정치·군사 동맹](https://www.livius.org/articles/person/mark-antony/) — 안토니우스와 클레오파트라 7세는 기원전 31년 악티움 전역에서 함께 옥타비아누스 측에 맞섰다.
-- 아우구스투스 · 클레오파트라 7세 · [악티움 전역의 적수](https://www.livius.org/articles/person/mark-antony/) — 옥타비아누스의 군대는 클레오파트라와 안토니우스 측을 상대했다. 옥타비아누스는 훗날 아우구스투스라는 칭호를 받았다.
+- 아우구스투스 · 클레오파트라 7세 · [악티움 전역의 적수](https://www.livius.org/articles/person/mark-antony/) — 기원전 31년 악티움에서 옥타비아누스의 군대는 클레오파트라와 안토니우스의 연합군에 맞섰다. 옥타비아누스는 훗날 아우구스투스라는 칭호를 받았다.
 
 ## 출전과 재집계
 

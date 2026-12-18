@@ -304,7 +304,7 @@ function mockWorker(send) {
   return { env, seen }
 }
 
-test('only server-authenticated exchanges survive in history, at most three pairs', async () => {
+test('only server-authenticated exchanges survive in history, including exchanges older than three pairs', async () => {
   const { env, seen } = mockWorker(() => result('마음이 무거우셨겠어요.'))
   let turns = [],
     proof
@@ -313,7 +313,7 @@ test('only server-authenticated exchanges survive in history, at most three pair
     const r = await (await route(request({ messages: sent, proof }), env)).json()
     assert.deepEqual(seen.at(-1), sent)
     assert.ok(r.proof)
-    assert.equal(r.historySize, Math.min(n * 2, 6))
+    assert.equal(r.historySize, n * 2)
     proof = r.proof
     turns = [...sent, { role: 'assistant', content: r.reply }].slice(-r.historySize)
   }
@@ -515,4 +515,96 @@ test('the history follow-up cannot spend an unreserved second call', async () =>
   assert.equal((await r.json()).code, 'BUDGET')
   assert.equal(paid, 1)
   assert.equal(reservations, 2)
+})
+
+test('room history survives mobile network switches and stays isolated by room and persona', async () => {
+  const { env, seen } = mockWorker(() => result('그때 무슨 일이 있었나요?'))
+  const roomId = crypto.randomUUID()
+  const first = user('이직이 고민이에요')
+  const r = await (await route(request({ roomId, messages: [first] }), env)).json()
+  const current = user('아까 뭐가 고민이라고 했지?')
+  const body = {
+    roomId,
+    proof: r.proof,
+    messages: [first, { role: 'assistant', content: r.reply }, current],
+  }
+  await route(request(body), { ...env, ip: '192.0.2.22' })
+  assert.deepEqual(seen.at(-1), body.messages)
+  for (const change of [
+    { roomId: crypto.randomUUID() },
+    { personaId: 'another' },
+    { proof: 'broken' },
+  ]) {
+    await route(request({ ...body, ...change }), env)
+    assert.deepEqual(seen.at(-1), [current])
+  }
+})
+
+test('long conversations keep the opening, relevant turns and newest replies within both call budgets', async () => {
+  const turns = Array.from({ length: 60 }, (_, i) => [
+    user((i === 4 ? '졸업논문 ' : '') + i + '고민'.repeat(230)),
+    { role: 'assistant', content: '답'.repeat(300) },
+  ]).flat()
+  const current = user('졸업논문은 어떻게 하지?')
+  const { personas } = await readPeople()
+  const p = personas.find((p) => p.id === 'cleopatra-vii')
+  let calls = 0
+  const res = await counsel(localLedger(memory()), 'mock', p, [...turns, current], async (url, opts) => {
+    if (url.includes('wikipedia.org')) throw Error('offline')
+    const { history, current: question } = JSON.parse(JSON.parse(opts.body).input)
+    assert.equal(question, current.content)
+    assert.deepEqual(history.slice(0, 2), turns.slice(0, 2))
+    assert.ok(history.some((m) => m.content === turns[8].content))
+    assert.deepEqual(history.slice(-4), turns.slice(-4))
+    assert.ok(history.length < turns.length)
+    assert.equal(history.length % 2, 0)
+    return ++calls === 1 ? result('Cleopatra|Egypt', 'history') : result('답변', 'source0')
+  })
+  assert.equal(res.status, 200)
+  assert.equal(calls, 2)
+})
+
+test('Cleopatra resolves 너네 둘 after several turns, without a second model call or Wikipedia', async () => {
+  const { personas } = await readPeople()
+  const roomId = crypto.randomUUID()
+  let messages = [],
+    proof,
+    calls = 0
+  const env = {
+    personas: async () => personas,
+    OPENAI_API_KEY: 'mock',
+    dispatch: ({ persona, messages }) =>
+      counsel(localLedger(memory()), 'mock', persona, messages, async (url, opts) => {
+        calls++
+        const payload = JSON.parse(opts.body)
+        const { records, current } = JSON.parse(payload.input)
+        if (!records) {
+          assert.doesNotMatch(current, /뭔사이|너랑 아우구스투스 사이/)
+          return result('이야기를 듣고 있어요.')
+        }
+        assert.equal(records.length, 1)
+        assert.match(payload.instructions, /클레오파트라 7세 및 아우구스투스/)
+        assert.match(records[0].detail, /악티움/)
+        return current.startsWith('둘이')
+          ? result('', 'unknown')
+          : result('아우구스투스는 저와 안토니우스의 적수였어요.', 'source0')
+      }),
+  }
+  const send = async (text) => {
+    const body = { roomId, personaId: 'cleopatra-vii', messages: [...messages, user(text)], proof }
+    const r = await (await route(request(body), env)).json()
+    assert.ok(r.proof)
+    proof = r.proof
+    messages = [...body.messages, { role: 'assistant', content: r.reply }].slice(-r.historySize)
+    return r
+  }
+  await send('옥타비아누스가 궁금해')
+  for (let i = 0; i < 5; i++) await send('음')
+  for (const text of ['너네둘은 뭔사이야', '둘이 뭔사이였냐고', '너랑 아우구스투스 사이']) {
+    const r = await send(text)
+    assert.equal(r.source.url, 'https://www.livius.org/articles/person/mark-antony/')
+    assert.match(r.reply, /적수|악티움/)
+  }
+  assert.equal((await send('나랑 남자친구 사이가 걱정돼')).source, undefined)
+  assert.equal(calls, 10)
 })

@@ -10,9 +10,9 @@ import {
 
 import { lookupArticle, historyPayload } from './history.mjs'
 import { MODEL, SERVICE_TIER, TOKEN_LIMIT, estimateReservation, settlement } from './budget.mjs'
-const HISTORY_SIZE = 6
+import { MAX_BODY, fitContext, signedWindow } from './context.mjs'
+import { relationship } from './relations.mjs'
 const REPLY_LIMIT = 300
-const MAX_BODY = 32_768
 const bytes = new TextEncoder()
 const errors = {
   NO_KEY: [503, '아직 상담소 문을 열지 않았어요. 그동안 지혜의 책을 펼쳐 보세요.'],
@@ -55,13 +55,15 @@ async function readChat(req) {
     buffer.set(value, size)
     size += value.length
   }
-  const { personaId, messages, proof, identityFollowUp } = JSON.parse(
+  const { personaId, messages, proof, identityFollowUp, roomId } = JSON.parse(
     new TextDecoder('utf-8', { fatal: true }).decode(buffer.subarray(0, size)),
   )
   if (typeof personaId !== 'string' || !Array.isArray(messages) || messages.at(-1)?.role !== 'user')
     return
+  if (roomId !== undefined && (typeof roomId !== 'string' || !/^[a-f0-9-]{36}$/.test(roomId))) return
+  if (!roomId && size > 32_768) return
   const clean = []
-  for (const msg of messages.slice(-(HISTORY_SIZE + 1))) {
+  for (const msg of messages) {
     const { role, content } = msg
     if (
       !['assistant', 'user'].includes(role) ||
@@ -72,7 +74,7 @@ async function readChat(req) {
       return
     clean.push({ role, content: content.trim() })
   }
-  return { personaId, messages: clean, proof, identityFollowUp: identityFollowUp === true }
+  return { personaId, messages: clean, proof, roomId, identityFollowUp: identityFollowUp === true }
 }
 
 const risk =
@@ -93,8 +95,8 @@ async function visitor(ip, secret) {
   return Array.from(new Uint8Array(hash).slice(0, 16), (n) => n.toString(16).padStart(2, '0')).join('')
 }
 
-// The browser holds the transcript. Authenticate the exact last three pairs,
-// including the persona and the existing daily visitor ID. Nothing is persisted.
+// The browser holds the transcript. New tabs bind it to a random per-persona
+// room instead of an IP address, so a mobile network change preserves context.
 function historyBytes(client, personaId, turns) {
   return bytes.encode(JSON.stringify(['counsel-history-v1', client, personaId, turns]))
 }
@@ -109,7 +111,7 @@ async function verifiedMessages(chat, client, secret) {
       return chat.messages
     }
   }
-  // Also handles an old tab, a change of network or the start of a new UTC day.
+  // Unsigned or altered histories cannot introduce prior assistant messages.
   return chat.messages.slice(-1)
 }
 
@@ -123,7 +125,8 @@ export async function route(request, env) {
     return failure('FORBIDDEN')
   const chat = await readChat(request).catch(() => null)
   if (!chat) return failure('INVALID')
-  const persona = (await env.personas()).find((p) => p.id === chat.personaId)
+  const people = await env.personas()
+  const persona = people.find((p) => p.id === chat.personaId)
   if (!persona) return failure('INVALID')
   if (
     risk.test(
@@ -140,15 +143,19 @@ export async function route(request, env) {
   const key = env.OPENAI_API_KEY?.trim()
   if (!key) return failure('NO_KEY')
   const secret = await signingKey(key)
-  const client = await visitor(env.ip || 'local', secret)
+  const client = chat.roomId ? 'room/' + chat.roomId : await visitor(env.ip || 'local', secret)
   const messages = await verifiedMessages(chat, client, secret)
-  const response = await env.dispatch({ persona, messages })
+  const relation = relationship(persona, people, messages)
+  const response = await env.dispatch({
+    persona: relation ? { ...persona, relation } : persona,
+    messages,
+  })
   if (!response.ok) return response
   const data = await response.json()
   if (data.introduction) return json(introductionReply(persona))
   if (data.identity) return json(identityReply(persona, chat.identityFollowUp))
   if (data.redirect || data.safety) return json(data)
-  const turns = [...messages, { role: 'assistant', content: data.reply }].slice(-HISTORY_SIZE)
+  const turns = signedWindow([...messages, { role: 'assistant', content: data.reply }], chat.roomId)
   const tag = await crypto.subtle.sign('HMAC', secret, historyBytes(client, persona.id, turns))
   return json({
     reply: data.reply,
@@ -237,6 +244,7 @@ function limitReply(text) {
 }
 
 async function complete(ledger, key, payload, send, timeout) {
+  payload = fitContext(payload)
   const amount = estimateReservation(payload)
   if (amount === null) return failure('INVALID')
   const block = await ledger.reserve(amount)
@@ -262,9 +270,29 @@ async function complete(ledger, key, payload, send, timeout) {
   return result
 }
 
+function sourcedPayload(payload, persona, messages, sources) {
+  const { instructions, input, decisions } = historyPayload(persona, messages, sources)
+  const format = structuredClone(replyFormat)
+  format.schema.properties.decision.enum = decisions
+  return { ...payload, instructions, input, text: { format } }
+}
+
 export async function counsel(ledger, key, persona, messages, send = fetch) {
   const payload = makePayload(persona, messages)
   const deadline = Date.now() + 35_000
+  if (persona.relation) {
+    const source = persona.relation
+    const direct = sourcedPayload(payload, persona, messages, [source])
+    const result = await complete(ledger, key, direct, send, 25_000)
+    if (result instanceof Response) return result
+    const answer = readDecision(result, direct.instructions, [source])
+    if (answer?.safety) return json({ reply: support, safety: true })
+    if (answer?.identity) return json({ identity: true })
+    return json({
+      reply: limitReply(answer?.reply || source.detail),
+      source: { title: source.title, url: source.url },
+    })
+  }
   const result = await complete(ledger, key, payload, send, 25_000)
   if (result instanceof Response) return result
   let answer = readDecision(result, payload.instructions)
@@ -274,13 +302,10 @@ export async function counsel(ledger, key, persona, messages, send = fetch) {
     if (article) sources.push(article)
     const timeout = Math.min(16_000, deadline - Date.now() - 5000)
     if (sources.length && timeout > 0) {
-      const { instructions, input, decisions } = historyPayload(persona, messages, sources)
-      const format = structuredClone(replyFormat)
-      format.schema.properties.decision.enum = decisions
-      const followUp = { ...payload, instructions, input, text: { format } }
+      const followUp = sourcedPayload(payload, persona, messages, sources)
       const second = await complete(ledger, key, followUp, send, timeout)
       if (second instanceof Response) return second
-      answer = readDecision(second, instructions, sources)
+      answer = readDecision(second, followUp.instructions, sources)
     } else answer = { unknown: true }
     if (answer?.unknown)
       return json({
