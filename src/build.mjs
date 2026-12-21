@@ -90,6 +90,20 @@ async function copyFonts() {
 await rm(dist(), { recursive: true, force: true })
 await copyPublicFiles('', /^(?:index\.html|_headers|[\w-]+\.(?:js|css))$/)
 await copyPublicFiles('assets', /^[\w-]+\.(?:svg|webp|mp3)$/)
+// Keep local runs and preview deployments out of the production visitor count.
+if (process.env.VERCEL_ENV === 'production') {
+  await copyFile(new URL(import.meta.resolve('@vercel/analytics')), dist('vercel-analytics.js'))
+  await copyFile(
+    projectPath('node_modules/@vercel/analytics/LICENSE'),
+    dist('vercel-analytics-LICENSE.txt'),
+  )
+  await copyFile(projectPath('src/visits.js'), dist('visits.js'))
+  const html = await readFile(dist('index.html'), 'utf8')
+  await writeFile(
+    dist('index.html'),
+    html.replace('</head>', '<script type="module" src="/visits.js"></script>\n  </head>'),
+  )
+}
 await mkdir(dist('data'))
 for (const [name, rows] of Object.entries({ cards, personas, relations })) {
   await writeFile(dist('data', name + '.json'), JSON.stringify(rows))
